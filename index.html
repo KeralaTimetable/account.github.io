@@ -30,7 +30,7 @@
         }
         .animate-fade-up { animation: fadeUpEntry 0.44s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
 
-        /* Fixed High-Specificity Selected Pills (Beats components.js !important rules) */
+        /* High-Specificity Selected Pills (Beats components.js !important rules) */
         .choice-pill {
             transition: transform 0.12s ease, background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
         }
@@ -79,7 +79,7 @@
             box-shadow: 0 0 0 2.5px rgba(255, 255, 255, 0.9), 0 0 24px 2px rgba(99, 102, 241, 0.55);
         }
 
-        /* Color Swatches (Protected from components.js button overrides) */
+        /* Color Swatches */
         .kt-swatch {
             width: 30px;
             height: 30px;
@@ -192,10 +192,10 @@
                             <span>Unique @username for Q&A Hub</span>
                         </div>
                         <div class="flex items-center gap-3 text-xs font-bold text-slate-700">
-                            <span class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
-                                <i class="fas fa-sliders-h text-[11px]"></i>
+                            <span class="w-8 h-8 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+                                <i class="fas fa-trophy text-[11px]"></i>
                             </span>
-                            <span>Optional scheme, semester & branch</span>
+                            <span>Upload notes & Top Contributors Rank</span>
                         </div>
                     </div>
                 </div>
@@ -244,8 +244,8 @@
                             <p class="text-[10px] font-bold text-slate-600 leading-tight">Q&A Handle</p>
                         </div>
                         <div class="p-2.5 rounded-xl inner-glass">
-                            <i class="fas fa-eye-slash text-emerald-500 text-xs mb-1"></i>
-                            <p class="text-[10px] font-bold text-slate-600 leading-tight">Private Photo</p>
+                            <i class="fas fa-trophy text-amber-500 text-xs mb-1"></i>
+                            <p class="text-[10px] font-bold text-slate-600 leading-tight">Top Rank</p>
                         </div>
                     </div>
 
@@ -399,59 +399,106 @@
         <!-- ======================================================= -->
         <section id="view-dashboard" class="hidden w-full max-w-5xl animate-fade-up space-y-5">
 
-            <!-- Rich Profile Cover Card -->
+            <!-- Rich Profile Cover Card (Zero Overlap on Mobile & Desktop) -->
             <div class="real-glass rounded-[2.25rem] overflow-hidden">
                 <!-- Dynamic Cover Banner Matching Avatar Gradient -->
                 <div id="dash-cover-banner" class="h-24 sm:h-28 w-full relative overflow-hidden" style="background: linear-gradient(135deg, #6366f1, #8b5cf6);">
                     <div class="absolute inset-0 banner-pattern opacity-70"></div>
-                    <div class="absolute top-3.5 right-4 flex items-center gap-2">
+                    <div class="absolute top-3.5 right-4">
                         <button type="button" id="open-avatar-studio-btn" class="px-3 py-1.5 rounded-full bg-black/25 hover:bg-black/40 backdrop-blur-md text-white text-[11px] font-extrabold flex items-center gap-1.5 border border-white/20 transition active:scale-95">
                             <i class="fas fa-wand-magic-sparkles text-[10px]"></i> Customize Avatar
                         </button>
                     </div>
                 </div>
 
-                <!-- Profile Info Row -->
-                <div class="px-6 sm:px-8 pb-6 sm:pb-7">
-                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 -mt-11 sm:-mt-12">
-                        <div class="flex items-end gap-4 min-w-0">
-                            <!-- Clickable Custom Avatar -->
-                            <button type="button" id="dash-avatar-trigger" title="Customize avatar" class="relative group shrink-0 focus:outline-none">
-                                <div id="dash-avatar-box" class="kt-avatar-box kt-avatar-frame-glass w-20 h-20 sm:w-24 sm:h-24 rounded-[1.5rem] group-hover:scale-[1.03]"></div>
-                                <span class="absolute -bottom-1 -right-1 w-7 h-7 rounded-xl bg-indigo-600 text-white flex items-center justify-center text-[11px] shadow-md border-2 border-white dark:border-slate-900 group-hover:scale-110 transition">
-                                    <i class="fas fa-pen"></i>
-                                </span>
-                            </button>
+                <!-- Profile Body -->
+                <div class="px-5 sm:px-8 pb-6 sm:pb-7">
+                    <!-- Row 1: ONLY the Avatar overlaps the banner; buttons sit cleanly below -->
+                    <div class="flex items-end justify-between gap-3">
+                        <button type="button" id="dash-avatar-trigger" title="Customize avatar" class="relative z-10 -mt-11 sm:-mt-12 group shrink-0 focus:outline-none">
+                            <div id="dash-avatar-box" class="kt-avatar-box kt-avatar-frame-glass w-20 h-20 sm:w-24 sm:h-24 rounded-[1.5rem] group-hover:scale-[1.03]"></div>
+                            <span class="absolute -bottom-1 -right-1 w-7 h-7 rounded-xl bg-indigo-600 text-white flex items-center justify-center text-[11px] shadow-md border-2 border-white dark:border-slate-900 group-hover:scale-110 transition">
+                                <i class="fas fa-pen"></i>
+                            </span>
+                        </button>
 
-                            <div class="min-w-0 pb-0.5">
-                                <div class="flex flex-wrap items-center gap-2">
-                                    <h1 id="dash-name" class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight truncate">User</h1>
-                                    <button id="copy-handle-btn" title="Copy username" class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-600 text-xs font-extrabold hover:bg-indigo-600 hover:text-white transition">
-                                        @<span id="dash-username">handle</span>
-                                    </button>
-                                </div>
-                                <p id="dash-email" class="text-xs font-medium text-slate-500 mt-0.5 truncate"></p>
-                            </div>
-                        </div>
-
-                        <div class="flex flex-wrap items-center gap-2 shrink-0">
-                            <button id="open-edit-modal-btn" class="px-4 py-2.5 rounded-xl result-glass text-xs font-extrabold text-slate-700 flex items-center gap-2">
-                                <i class="fas fa-sliders-h text-[11px] text-indigo-500"></i> Edit Profile
+                        <div class="flex items-center gap-2 pt-3 shrink-0">
+                            <button id="open-edit-modal-btn" class="px-3.5 py-2 rounded-xl result-glass text-xs font-extrabold text-slate-700 flex items-center gap-1.5">
+                                <i class="fas fa-sliders-h text-[11px] text-indigo-500"></i> <span>Edit</span>
                             </button>
-                            <a id="dash-sync-main-btn" href="https://keralatimetable.in/" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-md shadow-indigo-500/20 flex items-center gap-2 transition active:scale-95">
-                                <span>Go to Home</span>
+                            <a id="dash-sync-main-btn" href="https://keralatimetable.in/" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-md shadow-indigo-500/20 flex items-center gap-1.5 transition active:scale-95">
+                                <span>Home</span>
                                 <i class="fas fa-arrow-right text-[10px]"></i>
                             </a>
-                            <button type="button" class="js-signout-btn px-3.5 py-2.5 rounded-xl bg-rose-50 text-rose-600 hover:bg-rose-600 hover:text-white text-xs font-extrabold flex items-center gap-1.5 transition active:scale-95">
-                                <i class="fas fa-sign-out-alt text-[11px]"></i> Sign Out
+                            <button type="button" title="Sign Out" aria-label="Sign Out" class="js-signout-btn w-9 h-9 sm:w-auto sm:px-3.5 sm:py-2 rounded-xl bg-rose-50 text-rose-600 hover:bg-rose-600 hover:text-white text-xs font-extrabold flex items-center justify-center gap-1.5 transition active:scale-95">
+                                <i class="fas fa-sign-out-alt text-xs"></i>
+                                <span class="hidden sm:inline">Sign Out</span>
                             </button>
                         </div>
                     </div>
 
-                    <!-- Academic & Member Badges -->
+                    <!-- Row 2: Name, @handle, and Email cleanly below the avatar -->
+                    <div class="mt-3.5 min-w-0">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <h1 id="dash-name" class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">User</h1>
+                            <button id="copy-handle-btn" title="Copy username" class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-600 text-xs font-extrabold hover:bg-indigo-600 hover:text-white transition">
+                                @<span id="dash-username">handle</span>
+                            </button>
+                        </div>
+                        <p id="dash-email" class="text-xs font-medium text-slate-500 mt-1 truncate"></p>
+                    </div>
+
+                    <!-- Row 3: Academic & Member Badges -->
                     <div class="mt-5 pt-4 border-t border-slate-200/60 dark:border-white/10 flex flex-wrap items-center justify-between gap-3">
                         <div id="dash-academic-badges" class="flex flex-wrap items-center gap-2"></div>
                         <span id="dash-joined-date" class="text-[11px] font-bold text-slate-400"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Upload Notes & Top Contributors Rank Card -->
+            <div class="real-glass rounded-[2.25rem] p-6 sm:p-7">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                    <!-- Left: Upload Notes CTA + Your Rank -->
+                    <div class="lg:col-span-6 space-y-4">
+                        <div class="flex items-center gap-3">
+                            <span class="w-11 h-11 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-base shrink-0">
+                                <i class="fas fa-trophy"></i>
+                            </span>
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <h2 class="text-base font-black text-slate-900 tracking-tight">Upload Notes</h2>
+                                    <span id="dash-user-rank-badge" class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-600 text-[10px] font-black uppercase tracking-wider">Contributor</span>
+                                </div>
+                                <p class="text-xs font-medium text-slate-500 mt-0.5">Share your study notes & climb the Top Contributors Rank.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <a id="dash-upload-notes-btn" href="https://keralatimetable.in/upload-notes/" class="px-5 py-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white text-xs font-extrabold shadow-lg shadow-indigo-500/25 flex items-center gap-2 transition active:scale-95">
+                                <i class="fas fa-cloud-upload-alt text-sm"></i>
+                                <span>Upload Notes</span>
+                            </a>
+                            <div class="px-3.5 py-2.5 rounded-2xl inner-glass text-xs font-extrabold text-slate-700 flex items-center gap-2">
+                                <i class="fas fa-medal text-amber-500"></i>
+                                <span id="dash-user-uploads-text">0 Uploads</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Top Contributors Leaderboard -->
+                    <div class="lg:col-span-6 p-4 rounded-[1.5rem] inner-glass">
+                        <div class="flex items-center justify-between mb-3 px-1">
+                            <span class="text-[11px] font-black uppercase tracking-wider text-slate-600 flex items-center gap-1.5">
+                                <i class="fas fa-crown text-amber-500"></i> Top Contributors Rank
+                            </span>
+                            <a href="https://keralatimetable.in/upload-notes/" class="text-[11px] font-extrabold text-indigo-600 hover:underline">Join board</a>
+                        </div>
+                        <div id="dash-contributors-list" class="space-y-2">
+                            <div class="h-10 rounded-xl bg-slate-200/50 dark:bg-white/5 animate-pulse"></div>
+                            <div class="h-10 rounded-xl bg-slate-200/50 dark:bg-white/5 animate-pulse"></div>
+                            <div class="h-10 rounded-xl bg-slate-200/50 dark:bg-white/5 animate-pulse"></div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -581,7 +628,7 @@
                 </button>
             </div>
 
-            <!-- Mode Tabs (Shown on Dashboard, hidden during onboarding-only avatar customization) -->
+            <!-- Mode Tabs -->
             <div id="studio-tabs-bar" class="grid grid-cols-2 gap-1.5 p-1.5 rounded-2xl inner-glass mb-5">
                 <button type="button" id="tab-avatar-btn" data-active="true" class="studio-tab py-2 rounded-xl text-xs font-extrabold text-slate-600">
                     <i class="fas fa-palette mr-1.5 text-[11px]"></i> Avatar Studio
@@ -593,7 +640,6 @@
 
             <!-- TAB 1: AVATAR STUDIO -->
             <div id="panel-avatar-studio" class="space-y-5">
-                <!-- Live Large Preview -->
                 <div class="flex flex-col items-center p-5 rounded-[1.5rem] inner-glass">
                     <div id="studio-avatar-preview" class="kt-avatar-box kt-avatar-frame-glass w-24 h-24 sm:w-28 sm:h-28 rounded-[1.75rem]"></div>
                     <div class="flex items-center gap-2 mt-4">
@@ -603,25 +649,21 @@
                     </div>
                 </div>
 
-                <!-- Avatar Style Picker -->
                 <div>
                     <p class="text-[11px] font-extrabold text-slate-600 uppercase tracking-wider mb-2 ml-1">Avatar Style</p>
                     <div id="studio-style-grid" class="grid grid-cols-3 sm:grid-cols-4 gap-2"></div>
                 </div>
 
-                <!-- Background Gradient Picker -->
                 <div>
                     <p class="text-[11px] font-extrabold text-slate-600 uppercase tracking-wider mb-2 ml-1">Backdrop & Banner Theme</p>
                     <div id="studio-bg-grid" class="flex items-center gap-2.5 flex-wrap px-1"></div>
                 </div>
 
-                <!-- Frame Style Picker -->
                 <div>
                     <p class="text-[11px] font-extrabold text-slate-600 uppercase tracking-wider mb-2 ml-1">Frame</p>
                     <div id="studio-frame-grid" class="grid grid-cols-4 gap-2"></div>
                 </div>
 
-                <!-- Custom Seed Input -->
                 <div>
                     <label for="studio-seed-input" class="block text-[11px] font-extrabold text-slate-600 uppercase tracking-wider mb-1.5 ml-1">Custom Seed (Changes Face/Shape)</label>
                     <input id="studio-seed-input" type="text" maxlength="24" placeholder="Type any word..."
@@ -705,7 +747,7 @@
         }
     </script>
 
-    <!-- Firebase Auth + RTDB + Custom Avatar Studio Engine -->
+    <!-- Firebase Auth + RTDB + Custom Avatar Studio + Top Contributors Engine -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
         import { getAuth, signInWithPopup, GoogleAuthProvider, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
@@ -810,7 +852,7 @@
         let isUsernameAvailable = false;
         let usernameDebounce = null;
         let draftAvatar = normalizeAvatar(null);
-        let studioContext = 'dashboard'; // 'onboarding' | 'dashboard'
+        let studioContext = 'dashboard';
 
         const views = {
             loading: document.getElementById('view-loading'),
@@ -850,7 +892,6 @@
             return true;
         }
 
-        // Pill Group Helper (used in both Onboarding and Edit Profile)
         function setupPillGroup(groupId, hiddenInputId) {
             const group = document.getElementById(groupId);
             const hidden = document.getElementById(hiddenInputId);
@@ -1070,7 +1111,6 @@
             onboardSubmitBtn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> Saving...';
             notify('loading', 'Creating account...');
 
-            // Notice: photoURL is intentionally NOT stored
             const profileData = {
                 name,
                 username: handle,
@@ -1139,6 +1179,13 @@
             mainBtn.href = latestGoogleIdToken
                 ? `https://keralatimetable.in/#kt_auth_token=${encodeURIComponent(latestGoogleIdToken)}`
                 : 'https://keralatimetable.in/';
+
+            const uploadBtn = document.getElementById('dash-upload-notes-btn');
+            if (uploadBtn && profile.username) {
+                uploadBtn.href = `https://keralatimetable.in/upload-notes/?by=${encodeURIComponent('@' + profile.username)}`;
+            }
+
+            loadTopContributors(profile);
         }
 
         document.getElementById('copy-handle-btn').addEventListener('click', () => {
@@ -1178,6 +1225,74 @@
             }
         }
 
+        async function loadTopContributors(profile) {
+            const listEl = document.getElementById('dash-contributors-list');
+            const rankBadge = document.getElementById('dash-user-rank-badge');
+            const uploadsText = document.getElementById('dash-user-uploads-text');
+            if (!listEl) return;
+
+            try {
+                const snap = await get(ref(db, 'contributors'));
+                let board = [];
+                if (snap.exists()) {
+                    const raw = snap.val();
+                    board = Object.keys(raw)
+                        .map(key => ({ username: key, ...raw[key] }))
+                        .filter(item => (item.uploads || 0) > 0)
+                        .sort((a, b) => (b.uploads || 0) - (a.uploads || 0));
+                }
+
+                const myHandle = (profile?.username || '').toLowerCase();
+                const myIndex = board.findIndex(c => (c.username || '').toLowerCase() === myHandle);
+                const myUploads = myIndex >= 0 ? (board[myIndex].uploads || 0) : (profile?.uploadsCount || 0);
+
+                uploadsText.textContent = `${myUploads} ${myUploads === 1 ? 'Upload' : 'Uploads'}`;
+                rankBadge.textContent = myIndex >= 0 ? `Rank #${myIndex + 1}` : 'Unranked';
+
+                if (board.length === 0) {
+                    listEl.innerHTML = `
+                        <div class="text-center py-3 px-2">
+                            <p class="text-xs font-bold text-slate-600">Be the first #1 Contributor!</p>
+                            <p class="text-[11px] font-medium text-slate-400 mt-0.5">Upload verified notes to appear on the leaderboard.</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                const medalColors = [
+                    'bg-amber-100 text-amber-600',
+                    'bg-slate-200/80 text-slate-600',
+                    'bg-orange-100 text-orange-600'
+                ];
+
+                listEl.innerHTML = board.slice(0, 3).map((c, idx) => `
+                    <div class="flex items-center justify-between gap-2.5 px-3 py-2 rounded-xl bg-white/60 dark:bg-white/5 border border-white/60 dark:border-white/10">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <span class="w-6 h-6 rounded-lg ${medalColors[idx] || 'bg-indigo-50 text-indigo-600'} text-[11px] font-black flex items-center justify-center shrink-0">
+                                #${idx + 1}
+                            </span>
+                            <div class="min-w-0">
+                                <p class="text-xs font-extrabold text-slate-900 truncate">${escapeHTML(c.name || c.username)}</p>
+                                <p class="text-[10px] font-bold text-indigo-500 truncate">@${escapeHTML(c.username)}</p>
+                            </div>
+                        </div>
+                        <span class="px-2 py-0.5 rounded-lg bg-indigo-50 text-indigo-600 text-[10px] font-extrabold shrink-0">
+                            ${c.uploads} ${c.uploads === 1 ? 'Note' : 'Notes'}
+                        </span>
+                    </div>
+                `).join('');
+            } catch (err) {
+                uploadsText.textContent = `${profile?.uploadsCount || 0} Uploads`;
+                rankBadge.textContent = 'Contributor';
+                listEl.innerHTML = `
+                    <div class="text-center py-3 px-2">
+                        <p class="text-xs font-bold text-slate-600">Top Contributors Rank</p>
+                        <p class="text-[11px] font-medium text-slate-400 mt-0.5">Upload notes to earn your spot on the leaderboard.</p>
+                    </div>
+                `;
+            }
+        }
+
         // ======================================================================
         // AVATAR STUDIO & EDIT PROFILE MODAL
         // ======================================================================
@@ -1207,7 +1322,6 @@
             renderAvatarInto(document.getElementById('studio-avatar-preview'), draftAvatar, activeName);
             studioSeedInput.value = draftAvatar.seed;
 
-            // Style Grid
             const styleGrid = document.getElementById('studio-style-grid');
             styleGrid.innerHTML = AVATAR_STYLES.map(s => `
                 <button type="button" data-style="${s.id}" data-selected="${draftAvatar.style === s.id}"
@@ -1222,7 +1336,6 @@
                 });
             });
 
-            // Background Swatches
             const bgGrid = document.getElementById('studio-bg-grid');
             bgGrid.innerHTML = AVATAR_BACKGROUNDS.map(bg => `
                 <button type="button" data-bg="${bg.id}" data-selected="${draftAvatar.bg === bg.id}"
@@ -1235,7 +1348,6 @@
                 });
             });
 
-            // Frame Grid
             const frameGrid = document.getElementById('studio-frame-grid');
             frameGrid.innerHTML = AVATAR_FRAMES.map(f => `
                 <button type="button" data-frame="${f.id}" data-selected="${draftAvatar.frame === f.id}"
@@ -1319,7 +1431,6 @@
             }
         });
 
-        // Save Profile Details
         panelProfile.addEventListener('submit', async (e) => {
             e.preventDefault();
             if (!currentUser) return;
