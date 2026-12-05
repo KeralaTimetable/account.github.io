@@ -113,6 +113,70 @@
             background-image: radial-gradient(rgba(255, 255, 255, 0.26) 1px, transparent 1px);
             background-size: 16px 16px;
         }
+
+        /* Rich Abstract Coming Soon Showcase Card */
+        .kt-abstract-stage {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 52%, #0f172a 100%) !important;
+            box-shadow:
+                inset 1px 1px 0 rgba(255, 255, 255, 0.22),
+                inset -1px -1px 0 rgba(255, 255, 255, 0.08),
+                0 20px 45px -12px rgba(30, 27, 75, 0.42) !important;
+        }
+        .kt-abstract-orb-1 {
+            position: absolute;
+            top: -45%;
+            right: -12%;
+            width: 300px;
+            height: 300px;
+            border-radius: 9999px;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.52) 0%, rgba(168, 85, 247, 0.18) 45%, transparent 72%);
+            pointer-events: none;
+        }
+        .kt-abstract-orb-2 {
+            position: absolute;
+            bottom: -55%;
+            left: -10%;
+            width: 280px;
+            height: 280px;
+            border-radius: 9999px;
+            background: radial-gradient(circle, rgba(14, 165, 233, 0.38) 0%, rgba(16, 185, 129, 0.14) 45%, transparent 72%);
+            pointer-events: none;
+        }
+        .kt-abstract-grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+            background-size: 28px 28px;
+            mask-image: radial-gradient(ellipse at 70% 30%, black 20%, transparent 80%);
+            -webkit-mask-image: radial-gradient(ellipse at 70% 30%, black 20%, transparent 80%);
+            pointer-events: none;
+        }
+        .kt-tease-tile {
+            background: rgba(255, 255, 255, 0.06) !important;
+            border: 1px solid rgba(255, 255, 255, 0.12) !important;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease;
+        }
+        .kt-tease-tile:hover {
+            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.10) !important;
+            border-color: rgba(165, 180, 252, 0.38) !important;
+        }
+        .kt-early-btn {
+            background: rgba(255, 255, 255, 0.12) !important;
+            border: 1px solid rgba(255, 255, 255, 0.22) !important;
+            color: #ffffff !important;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        .kt-early-btn:hover:not(:disabled) {
+            background: rgba(255, 255, 255, 0.22) !important;
+        }
     </style>
 </head>
 
@@ -146,7 +210,7 @@
         <section id="view-login" class="hidden w-full max-w-[430px] lg:max-w-[860px] animate-fade-up">
             <div class="real-glass rounded-[2.25rem] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
 
-                <!-- Left Visual Showcase (Desktop) -->
+                <!-- Left Value Showcase (Desktop) -->
                 <div class="hidden lg:flex lg:col-span-5 flex-col justify-between p-9 bg-gradient-to-br from-indigo-600/[0.07] via-purple-600/[0.05] to-transparent border-r border-slate-200/60 dark:border-white/10">
                     <div>
                         <div class="inline-flex items-center gap-2.5 mb-8">
@@ -171,31 +235,31 @@
                         </div>
 
                         <h2 class="text-2xl font-black text-slate-900 tracking-tight leading-snug">
-                            Your profile, your avatar.
+                            More than a login.
                         </h2>
                         <p class="text-xs font-medium text-slate-500 mt-2 leading-relaxed">
-                            Your Google photo stays private. Pick a custom avatar, claim a unique @username, and save your semester shortcuts.
+                            Unlock member-only online quizzes, save your semester setup across devices, and claim your @username.
                         </p>
                     </div>
 
                     <div class="space-y-3 mt-8">
                         <div class="flex items-center gap-3 text-xs font-bold text-slate-700">
                             <span class="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
-                                <i class="fas fa-palette text-[11px]"></i>
+                                <i class="fas fa-bolt text-[11px]"></i>
                             </span>
-                            <span>Custom avatar & theme studio</span>
+                            <span>Member-only online quizzes & certificates</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-xs font-bold text-slate-700">
+                            <span class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                                <i class="fas fa-cloud text-[11px]"></i>
+                            </span>
+                            <span>Cloud-synced semester & study tools</span>
                         </div>
                         <div class="flex items-center gap-3 text-xs font-bold text-slate-700">
                             <span class="w-8 h-8 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center shrink-0">
-                                <i class="fas fa-at text-[11px]"></i>
+                                <i class="fas fa-user-shield text-[11px]"></i>
                             </span>
-                            <span>Unique @username for Q&A Hub</span>
-                        </div>
-                        <div class="flex items-center gap-3 text-xs font-bold text-slate-700">
-                            <span class="w-8 h-8 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
-                                <i class="fas fa-trophy text-[11px]"></i>
-                            </span>
-                            <span>Upload notes & Top Contributors Rank</span>
+                            <span>Unique @username & private custom avatar</span>
                         </div>
                     </div>
                 </div>
@@ -236,16 +300,16 @@
                     <!-- Mobile Mini Feature Row -->
                     <div class="grid grid-cols-3 gap-2 mt-6 pt-5 border-t border-slate-200/70 dark:border-white/10 lg:hidden text-center">
                         <div class="p-2.5 rounded-xl inner-glass">
-                            <i class="fas fa-palette text-indigo-500 text-xs mb-1"></i>
-                            <p class="text-[10px] font-bold text-slate-600 leading-tight">Custom Avatar</p>
+                            <i class="fas fa-bolt text-indigo-500 text-xs mb-1"></i>
+                            <p class="text-[10px] font-bold text-slate-600 leading-tight">Live Quizzes</p>
                         </div>
                         <div class="p-2.5 rounded-xl inner-glass">
-                            <i class="fas fa-at text-purple-500 text-xs mb-1"></i>
-                            <p class="text-[10px] font-bold text-slate-600 leading-tight">Q&A Handle</p>
+                            <i class="fas fa-cloud text-emerald-500 text-xs mb-1"></i>
+                            <p class="text-[10px] font-bold text-slate-600 leading-tight">Cloud Sync</p>
                         </div>
                         <div class="p-2.5 rounded-xl inner-glass">
-                            <i class="fas fa-trophy text-amber-500 text-xs mb-1"></i>
-                            <p class="text-[10px] font-bold text-slate-600 leading-tight">Top Rank</p>
+                            <i class="fas fa-user-shield text-purple-500 text-xs mb-1"></i>
+                            <p class="text-[10px] font-bold text-slate-600 leading-tight">Private ID</p>
                         </div>
                     </div>
 
@@ -399,7 +463,7 @@
         <!-- ======================================================= -->
         <section id="view-dashboard" class="hidden w-full max-w-5xl animate-fade-up space-y-5">
 
-            <!-- Rich Profile Cover Card (Zero Overlap on Mobile & Desktop) -->
+            <!-- 1. Rich Profile Cover Card (Zero Overlap on Mobile & Desktop) -->
             <div class="real-glass rounded-[2.25rem] overflow-hidden">
                 <!-- Dynamic Cover Banner Matching Avatar Gradient -->
                 <div id="dash-cover-banner" class="h-24 sm:h-28 w-full relative overflow-hidden" style="background: linear-gradient(135deg, #6366f1, #8b5cf6);">
@@ -456,7 +520,75 @@
                 </div>
             </div>
 
-            <!-- Upload Notes & Top Contributors Rank Card -->
+            <!-- 2. Rich Abstract "Coming Soon" Member Perks Teaser -->
+            <div class="kt-abstract-stage rounded-[2.25rem] p-6 sm:p-7 text-white">
+                <div class="kt-abstract-orb-1"></div>
+                <div class="kt-abstract-orb-2"></div>
+                <div class="kt-abstract-grid"></div>
+
+                <div class="relative z-10">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+                        <div>
+                            <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-[10px] font-black uppercase tracking-widest text-indigo-200 mb-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+                                <span>Unlocking Soon for Members</span>
+                            </div>
+                            <h2 class="text-lg sm:text-xl font-black tracking-tight text-white">What’s coming to your account</h2>
+                        </div>
+
+                        <button type="button" id="early-access-btn" class="kt-early-btn self-start sm:self-center px-4 py-2.5 rounded-2xl text-xs font-extrabold flex items-center gap-2 transition active:scale-95 shrink-0">
+                            <i class="fas fa-wand-magic-sparkles text-amber-300 text-xs"></i>
+                            <span id="early-access-label">Get Early Access</span>
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                        <!-- Tease 1: Online Quizzes -->
+                        <div class="kt-tease-tile rounded-2xl p-4 flex flex-col justify-between gap-3">
+                            <div class="flex items-center justify-between">
+                                <span class="w-9 h-9 rounded-xl bg-indigo-500/25 border border-indigo-400/30 text-indigo-200 flex items-center justify-center text-sm">
+                                    <i class="fas fa-bolt"></i>
+                                </span>
+                                <span class="px-2 py-0.5 rounded-full bg-indigo-500/25 border border-indigo-400/30 text-[9px] font-black uppercase tracking-wider text-indigo-200">Next Drop</span>
+                            </div>
+                            <div>
+                                <p class="font-extrabold text-sm text-white">Online Quizzes & Certificates</p>
+                                <p class="text-[11px] font-medium text-slate-300/90 mt-1 leading-relaxed">Member-only timed quizzes, live rankings, and verifiable e-certificates.</p>
+                            </div>
+                        </div>
+
+                        <!-- Tease 2: Cloud Sync -->
+                        <div class="kt-tease-tile rounded-2xl p-4 flex flex-col justify-between gap-3">
+                            <div class="flex items-center justify-between">
+                                <span class="w-9 h-9 rounded-xl bg-sky-500/25 border border-sky-400/30 text-sky-200 flex items-center justify-center text-sm">
+                                    <i class="fas fa-cloud-arrow-up"></i>
+                                </span>
+                                <span class="px-2 py-0.5 rounded-full bg-white/10 border border-white/15 text-[9px] font-black uppercase tracking-wider text-slate-200">In Progress</span>
+                            </div>
+                            <div>
+                                <p class="font-extrabold text-sm text-white">Cloud Activity Points & Saves</p>
+                                <p class="text-[11px] font-medium text-slate-300/90 mt-1 leading-relaxed">Sync your 100-point tracker and bookmarked PDFs across every device.</p>
+                            </div>
+                        </div>
+
+                        <!-- Tease 3: Exam Checklist -->
+                        <div class="kt-tease-tile rounded-2xl p-4 flex flex-col justify-between gap-3">
+                            <div class="flex items-center justify-between">
+                                <span class="w-9 h-9 rounded-xl bg-emerald-500/25 border border-emerald-400/30 text-emerald-200 flex items-center justify-center text-sm">
+                                    <i class="fas fa-list-check"></i>
+                                </span>
+                                <span class="px-2 py-0.5 rounded-full bg-white/10 border border-white/15 text-[9px] font-black uppercase tracking-wider text-slate-200">Coming Soon</span>
+                            </div>
+                            <div>
+                                <p class="font-extrabold text-sm text-white">Exam & Module 1–5 Tracker</p>
+                                <p class="text-[11px] font-medium text-slate-300/90 mt-1 leading-relaxed">Pin regular + supply papers with personal countdowns and revision progress.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Upload Notes & Top Contributors Rank Card -->
             <div class="real-glass rounded-[2.25rem] p-6 sm:p-7">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
                     <!-- Left: Upload Notes CTA + Your Rank -->
@@ -503,7 +635,7 @@
                 </div>
             </div>
 
-            <!-- Bento Grid -->
+            <!-- 4. Bento Grid: Shortcuts & Latest Updates -->
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
 
                 <!-- Shortcuts -->
@@ -747,7 +879,7 @@
         }
     </script>
 
-    <!-- Firebase Auth + RTDB + Custom Avatar Studio + Top Contributors Engine -->
+    <!-- Firebase Auth + RTDB + Custom Avatar Studio + Early Access + Top Contributors Engine -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
         import { getAuth, signInWithPopup, GoogleAuthProvider, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
@@ -1185,6 +1317,16 @@
                 uploadBtn.href = `https://keralatimetable.in/upload-notes/?by=${encodeURIComponent('@' + profile.username)}`;
             }
 
+            // Early Access state
+            const earlyBtn = document.getElementById('early-access-btn');
+            const earlyLabel = document.getElementById('early-access-label');
+            if (earlyBtn && earlyLabel) {
+                const joined = Boolean(profile.earlyAccess);
+                earlyLabel.textContent = joined ? 'Early Access Active ✓' : 'Get Early Access';
+                earlyBtn.disabled = joined;
+                earlyBtn.classList.toggle('opacity-80', joined);
+            }
+
             loadTopContributors(profile);
         }
 
@@ -1192,6 +1334,26 @@
             if (!currentProfile?.username) return;
             navigator.clipboard?.writeText(`@${currentProfile.username}`);
             notify('success', `Copied @${currentProfile.username}`);
+        });
+
+        document.getElementById('early-access-btn')?.addEventListener('click', async () => {
+            if (!currentUser || currentProfile?.earlyAccess) return;
+            const btn = document.getElementById('early-access-btn');
+            const label = document.getElementById('early-access-label');
+            btn.disabled = true;
+            try {
+                await update(ref(db, `users/${currentUser.uid}`), {
+                    earlyAccess: true,
+                    earlyAccessAt: Date.now()
+                });
+                currentProfile.earlyAccess = true;
+                label.textContent = 'Early Access Active ✓';
+                btn.classList.add('opacity-80');
+                notify('success', 'You are on the Early Access list!');
+            } catch (err) {
+                btn.disabled = false;
+                notify('error', 'Could not save preference');
+            }
         });
 
         async function loadNotices() {
