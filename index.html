@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="google-site-verification" content="cPHgzg8741NBFQ5HszgVIPA3EMrKJLlj7IHcyLGM2Lo" />
     
-    <title>Sign in | Kerala Timetable</title>
+    <title>Account | Kerala Timetable</title>
     <meta name="description" content="Sign in or create a Kerala Timetable account.">
     <meta name="robots" content="noindex, nofollow">
     
@@ -19,27 +19,99 @@
         .bg-mesh {
             background-color: #f1f5f9;
             background-image:
-                radial-gradient(at 10% 10%, rgba(99, 102, 241, 0.11) 0px, transparent 50%),
-                radial-gradient(at 90% 15%, rgba(168, 85, 247, 0.09) 0px, transparent 48%),
-                radial-gradient(at 50% 95%, rgba(56, 189, 248, 0.08) 0px, transparent 52%);
+                radial-gradient(at 8% 8%, rgba(99, 102, 241, 0.13) 0px, transparent 48%),
+                radial-gradient(at 92% 14%, rgba(168, 85, 247, 0.11) 0px, transparent 46%),
+                radial-gradient(at 50% 96%, rgba(14, 165, 233, 0.09) 0px, transparent 52%);
         }
 
         @keyframes fadeUpEntry {
-            0% { opacity: 0; transform: translateY(14px); }
-            100% { opacity: 1; transform: translateY(0); }
+            0% { opacity: 0; transform: translateY(14px) scale(0.99); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
         }
-        .animate-fade-up { animation: fadeUpEntry 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .animate-fade-up { animation: fadeUpEntry 0.44s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
 
-        /* Selectable pill chips for Scheme & Semester */
+        /* Fixed High-Specificity Selected Pills (Beats components.js !important rules) */
         .choice-pill {
-            transition: transform 0.12s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+            transition: transform 0.12s ease, background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
         }
         .choice-pill:active { transform: scale(0.95); }
-        .choice-pill[data-selected="true"] {
+
+        html body .choice-pill.inner-glass[data-selected="true"],
+        html.dark body .choice-pill.inner-glass[data-selected="true"] {
+            background: linear-gradient(135deg, #4f46e5, #6366f1) !important;
+            background-color: #4f46e5 !important;
+            color: #ffffff !important;
+            border-color: transparent !important;
+            box-shadow: 0 8px 18px -5px rgba(79, 70, 229, 0.55) !important;
+        }
+
+        /* Custom Avatar Surface & Frames */
+        .kt-avatar-box {
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            user-select: none;
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+        }
+        .kt-avatar-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .kt-avatar-frame-clean {
+            box-shadow: 0 10px 24px -6px rgba(15, 23, 42, 0.22);
+        }
+        .kt-avatar-frame-glass {
+            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.85), 0 12px 26px -6px rgba(15, 23, 42, 0.25);
+        }
+        html.dark .kt-avatar-frame-glass {
+            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.22), 0 14px 28px -6px rgba(0, 0, 0, 0.6);
+        }
+        .kt-avatar-frame-ring {
+            box-shadow: 0 0 0 3px #ffffff, 0 0 0 6px #6366f1, 0 12px 26px -6px rgba(79, 70, 229, 0.35);
+        }
+        html.dark .kt-avatar-frame-ring {
+            box-shadow: 0 0 0 3px #0f172a, 0 0 0 6px #818cf8, 0 12px 26px -6px rgba(99, 102, 241, 0.45);
+        }
+        .kt-avatar-frame-glow {
+            box-shadow: 0 0 0 2.5px rgba(255, 255, 255, 0.9), 0 0 24px 2px rgba(99, 102, 241, 0.55);
+        }
+
+        /* Color Swatches (Protected from components.js button overrides) */
+        .kt-swatch {
+            width: 30px;
+            height: 30px;
+            border-radius: 9999px;
+            border: 2px solid transparent;
+            transition: transform 0.16s ease, box-shadow 0.16s ease;
+            cursor: pointer;
+        }
+        .kt-swatch:hover { transform: scale(1.1); }
+        .kt-swatch[data-selected="true"] {
+            transform: scale(1.12);
+            box-shadow: 0 0 0 2.5px #ffffff, 0 0 0 4.5px #4f46e5;
+        }
+        html.dark .kt-swatch[data-selected="true"] {
+            box-shadow: 0 0 0 2.5px #0f172a, 0 0 0 4.5px #818cf8;
+        }
+
+        /* Modal Segmented Tabs */
+        .studio-tab {
+            transition: all 0.2s ease;
+        }
+        html body .studio-tab[data-active="true"],
+        html.dark body .studio-tab[data-active="true"] {
             background: #4f46e5 !important;
             color: #ffffff !important;
-            border-color: #4f46e5 !important;
-            box-shadow: 0 6px 14px -4px rgba(79, 70, 229, 0.45);
+            box-shadow: 0 6px 14px -4px rgba(79, 70, 229, 0.45) !important;
+        }
+
+        /* Subtle Dot Pattern on Dashboard Cover Banner */
+        .banner-pattern {
+            background-image: radial-gradient(rgba(255, 255, 255, 0.26) 1px, transparent 1px);
+            background-size: 16px 16px;
         }
     </style>
 </head>
@@ -49,112 +121,139 @@
     <!-- Shared components.js Liquid Glass Top Bar -->
     <div id="navigation-container" class="relative z-50"></div>
 
-    <!-- Subtle Ambient Orbs (Auto-softened in Dark Mode by components.js) -->
+    <!-- Ambient Orbs -->
     <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
-        <div class="ambient-orb absolute top-16 -left-24 w-72 h-72 md:w-[26rem] md:h-[26rem] bg-indigo-400/35 rounded-full mix-blend-multiply filter blur-[85px]"></div>
-        <div class="ambient-orb absolute bottom-10 -right-24 w-80 h-80 md:w-[28rem] md:h-[28rem] bg-purple-400/30 rounded-full mix-blend-multiply filter blur-[95px]"></div>
+        <div class="ambient-orb absolute top-14 -left-24 w-72 h-72 md:w-[28rem] md:h-[28rem] bg-indigo-400/35 rounded-full mix-blend-multiply filter blur-[85px]"></div>
+        <div class="ambient-orb absolute bottom-8 -right-24 w-80 h-80 md:w-[30rem] md:h-[30rem] bg-purple-400/30 rounded-full mix-blend-multiply filter blur-[95px]"></div>
     </div>
 
-    <!-- Main Content -->
+    <!-- Main Container -->
     <main class="flex-grow flex items-center justify-center w-full px-4 py-8 sm:py-12 relative z-10">
 
         <!-- ======================================================= -->
         <!-- VIEW 0: LOADING                                         -->
         <!-- ======================================================= -->
         <section id="view-loading" class="text-center py-16">
-            <div class="w-11 h-11 rounded-2xl real-glass mx-auto flex items-center justify-center text-indigo-600 mb-3">
+            <div class="w-12 h-12 rounded-2xl real-glass mx-auto flex items-center justify-center text-indigo-600 mb-3">
                 <i class="fas fa-circle-notch fa-spin text-lg"></i>
             </div>
             <p class="text-xs font-bold text-slate-500">Loading account...</p>
         </section>
 
         <!-- ======================================================= -->
-        <!-- VIEW 1: LOGIN / SIGN UP (Mobile Card / Desktop Split)   -->
+        <!-- VIEW 1: LOGIN / SIGN UP                                 -->
         <!-- ======================================================= -->
-        <section id="view-login" class="hidden w-full max-w-[420px] lg:max-w-[820px] animate-fade-up">
-            <div class="real-glass rounded-[2rem] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+        <section id="view-login" class="hidden w-full max-w-[430px] lg:max-w-[860px] animate-fade-up">
+            <div class="real-glass rounded-[2.25rem] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
 
-                <!-- Left Info Pane (Desktop Only) -->
-                <div class="hidden lg:flex lg:col-span-5 flex-col justify-between p-9 bg-indigo-600/[0.04] dark:bg-white/[0.02] border-r border-slate-200/60 dark:border-white/10">
+                <!-- Left Visual Showcase (Desktop) -->
+                <div class="hidden lg:flex lg:col-span-5 flex-col justify-between p-9 bg-gradient-to-br from-indigo-600/[0.07] via-purple-600/[0.05] to-transparent border-r border-slate-200/60 dark:border-white/10">
                     <div>
-                        <div class="inline-flex items-center gap-2.5 mb-7">
+                        <div class="inline-flex items-center gap-2.5 mb-8">
                             <img src="https://keralatimetable.in/k.png" alt="Kerala Timetable" class="kt-brand-logo w-7 h-7 object-contain">
                             <span class="text-base font-extrabold tracking-tight text-slate-900">Kerala <span class="text-indigo-600">Timetable</span></span>
                         </div>
 
+                        <!-- Mini Preview of Custom Avatars -->
+                        <div class="flex items-center -space-x-2.5 mb-5">
+                            <div class="w-11 h-11 rounded-2xl border-2 border-white dark:border-slate-900 shadow-md overflow-hidden" style="background: linear-gradient(135deg, #6366f1, #8b5cf6);">
+                                <img src="https://api.dicebear.com/9.x/notionists/svg?seed=arjun" alt="" class="w-full h-full">
+                            </div>
+                            <div class="w-11 h-11 rounded-2xl border-2 border-white dark:border-slate-900 shadow-md overflow-hidden" style="background: linear-gradient(135deg, #0ea5e9, #2563eb);">
+                                <img src="https://api.dicebear.com/9.x/lorelei/svg?seed=meera" alt="" class="w-full h-full">
+                            </div>
+                            <div class="w-11 h-11 rounded-2xl border-2 border-white dark:border-slate-900 shadow-md overflow-hidden" style="background: linear-gradient(135deg, #f43f5e, #fb923c);">
+                                <img src="https://api.dicebear.com/9.x/adventurer/svg?seed=karthik" alt="" class="w-full h-full">
+                            </div>
+                            <div class="w-11 h-11 rounded-2xl border-2 border-white dark:border-slate-900 shadow-md overflow-hidden" style="background: linear-gradient(135deg, #10b981, #0d9488);">
+                                <img src="https://api.dicebear.com/9.x/bottts-neutral/svg?seed=ktu" alt="" class="w-full h-full">
+                            </div>
+                        </div>
+
                         <h2 class="text-2xl font-black text-slate-900 tracking-tight leading-snug">
-                            One account across the site.
+                            Your profile, your avatar.
                         </h2>
-                        <p class="text-xs font-medium text-slate-500 mt-2.5 leading-relaxed">
-                            Keep your semester preferences, shortcuts, and community handle in one place.
+                        <p class="text-xs font-medium text-slate-500 mt-2 leading-relaxed">
+                            Your Google photo stays private. Pick a custom avatar, claim a unique @username, and save your semester shortcuts.
                         </p>
                     </div>
 
                     <div class="space-y-3 mt-8">
                         <div class="flex items-center gap-3 text-xs font-bold text-slate-700">
                             <span class="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
-                                <i class="fas fa-sliders-h text-[11px]"></i>
+                                <i class="fas fa-palette text-[11px]"></i>
                             </span>
-                            <span>Saved scheme, semester & branch</span>
+                            <span>Custom avatar & theme studio</span>
                         </div>
                         <div class="flex items-center gap-3 text-xs font-bold text-slate-700">
                             <span class="w-8 h-8 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center shrink-0">
                                 <i class="fas fa-at text-[11px]"></i>
                             </span>
-                            <span>Unique username for Q&A Hub</span>
+                            <span>Unique @username for Q&A Hub</span>
                         </div>
                         <div class="flex items-center gap-3 text-xs font-bold text-slate-700">
                             <span class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
-                                <i class="fas fa-bolt text-[11px]"></i>
+                                <i class="fas fa-sliders-h text-[11px]"></i>
                             </span>
-                            <span>Quick access to notes & timetables</span>
+                            <span>Optional scheme, semester & branch</span>
                         </div>
                     </div>
                 </div>
 
-                <!-- Right Auth Pane (Full width on Mobile) -->
+                <!-- Right Auth Card -->
                 <div class="lg:col-span-7 p-7 sm:p-10 flex flex-col justify-center">
-                    <!-- Brand mark on Mobile -->
-                    <div class="flex lg:hidden items-center justify-center w-12 h-12 rounded-2xl inner-glass mx-auto mb-5">
-                        <img src="https://keralatimetable.in/k.png" alt="Kerala Timetable" class="kt-brand-logo w-6 h-6 object-contain">
+                    <!-- Mobile Avatar Cluster -->
+                    <div class="flex lg:hidden items-center justify-center -space-x-2 mb-5">
+                        <div class="w-10 h-10 rounded-xl border-2 border-white dark:border-slate-900 shadow-sm overflow-hidden" style="background: linear-gradient(135deg, #6366f1, #8b5cf6);">
+                            <img src="https://api.dicebear.com/9.x/notionists/svg?seed=arjun" alt="" class="w-full h-full">
+                        </div>
+                        <div class="w-11 h-11 rounded-2xl border-2 border-white dark:border-slate-900 shadow-md overflow-hidden z-10" style="background: linear-gradient(135deg, #0ea5e9, #2563eb);">
+                            <img src="https://api.dicebear.com/9.x/lorelei/svg?seed=meera" alt="" class="w-full h-full">
+                        </div>
+                        <div class="w-10 h-10 rounded-xl border-2 border-white dark:border-slate-900 shadow-sm overflow-hidden" style="background: linear-gradient(135deg, #f43f5e, #fb923c);">
+                            <img src="https://api.dicebear.com/9.x/adventurer/svg?seed=karthik" alt="" class="w-full h-full">
+                        </div>
                     </div>
 
                     <div class="text-center lg:text-left">
-                        <span class="inline-block text-[10px] font-extrabold uppercase tracking-widest text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-full mb-3">
+                        <span class="inline-block text-[10px] font-extrabold uppercase tracking-widest text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full mb-3">
                             Login / Sign up
                         </span>
-                        <h1 class="text-2xl sm:text-[26px] font-black text-slate-900 tracking-tight leading-tight">
+                        <h1 class="text-2xl sm:text-[28px] font-black text-slate-900 tracking-tight leading-tight">
                             Welcome to Kerala Timetable
                         </h1>
                         <p class="text-slate-500 font-medium text-sm mt-1.5">
-                            Sign in or create an account with Google.
+                            Continue with Google to sign in or create an account.
                         </p>
                     </div>
 
                     <button id="google-login-btn"
-                            class="mt-7 w-full bg-white hover:bg-slate-50 border border-slate-200/90 text-slate-800 font-extrabold text-sm py-3.5 px-5 rounded-2xl shadow-sm transition-all transform hover:-translate-y-0.5 active:scale-[0.98] flex items-center justify-center gap-3">
+                            class="mt-7 w-full bg-white hover:bg-slate-50 border border-slate-200/90 text-slate-800 font-extrabold text-sm py-4 px-5 rounded-2xl shadow-sm transition-all transform hover:-translate-y-0.5 active:scale-[0.98] flex items-center justify-center gap-3">
                         <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google" class="w-5 h-5 shrink-0">
                         <span>Continue with Google</span>
                     </button>
 
-                    <!-- Mobile Compact Feature Strip -->
+                    <!-- Mobile Mini Feature Row -->
                     <div class="grid grid-cols-3 gap-2 mt-6 pt-5 border-t border-slate-200/70 dark:border-white/10 lg:hidden text-center">
-                        <div class="p-2 rounded-xl inner-glass">
-                            <i class="fas fa-at text-indigo-500 text-xs mb-1"></i>
+                        <div class="p-2.5 rounded-xl inner-glass">
+                            <i class="fas fa-palette text-indigo-500 text-xs mb-1"></i>
+                            <p class="text-[10px] font-bold text-slate-600 leading-tight">Custom Avatar</p>
+                        </div>
+                        <div class="p-2.5 rounded-xl inner-glass">
+                            <i class="fas fa-at text-purple-500 text-xs mb-1"></i>
                             <p class="text-[10px] font-bold text-slate-600 leading-tight">Q&A Handle</p>
                         </div>
-                        <div class="p-2 rounded-xl inner-glass">
-                            <i class="fas fa-sliders-h text-purple-500 text-xs mb-1"></i>
-                            <p class="text-[10px] font-bold text-slate-600 leading-tight">Saved Sem</p>
-                        </div>
-                        <div class="p-2 rounded-xl inner-glass">
-                            <i class="fas fa-shield-alt text-emerald-500 text-xs mb-1"></i>
-                            <p class="text-[10px] font-bold text-slate-600 leading-tight">No Password</p>
+                        <div class="p-2.5 rounded-xl inner-glass">
+                            <i class="fas fa-eye-slash text-emerald-500 text-xs mb-1"></i>
+                            <p class="text-[10px] font-bold text-slate-600 leading-tight">Private Photo</p>
                         </div>
                     </div>
 
                     <p class="mt-6 text-[11px] text-slate-400 font-medium text-center lg:text-left leading-relaxed">
-                        First time here? Your account will be created automatically after choosing a username.
+                        By continuing, you agree to our
+                        <a href="https://keralatimetable.in/terms.html" target="_blank" rel="noopener noreferrer" class="text-indigo-500 hover:underline font-semibold">Terms of Service</a>
+                        and
+                        <a href="https://keralatimetable.in/privacy.html" target="_blank" rel="noopener noreferrer" class="text-indigo-500 hover:underline font-semibold">Privacy Policy</a>.
                     </p>
                 </div>
 
@@ -162,57 +261,78 @@
         </section>
 
         <!-- ======================================================= -->
-        <!-- VIEW 2: FIRST-TIME SIGN UP (Profile Setup)              -->
+        <!-- VIEW 2: FIRST-TIME SIGN UP + CUSTOM AVATAR STUDIO       -->
         <!-- ======================================================= -->
-        <section id="view-onboarding" class="hidden w-full max-w-lg animate-fade-up">
-            <div class="real-glass rounded-[2rem] p-6 sm:p-9">
+        <section id="view-onboarding" class="hidden w-full max-w-xl animate-fade-up">
+            <div class="real-glass rounded-[2.25rem] p-6 sm:p-9">
                 <div class="flex items-center justify-between gap-3 mb-6">
-                    <div class="flex items-center gap-3.5 min-w-0">
-                        <img id="onboard-avatar" src="" alt="Profile" class="w-12 h-12 rounded-2xl object-cover border-2 border-white dark:border-white/20 shadow-sm shrink-0 bg-indigo-100">
-                        <div class="min-w-0">
-                            <h2 class="text-xl font-black text-slate-900 tracking-tight truncate">Create your profile</h2>
-                            <p class="text-xs font-medium text-slate-500">Pick a name and username to finish signing up.</p>
-                        </div>
+                    <div>
+                        <span class="text-[10px] font-extrabold uppercase tracking-widest text-indigo-600">Sign up</span>
+                        <h2 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">Set up your profile</h2>
                     </div>
-                    <button type="button" class="js-signout-btn text-[11px] font-bold text-slate-500 hover:text-rose-500 shrink-0 transition">
-                        Switch
+                    <button type="button" class="js-signout-btn px-3 py-1.5 rounded-xl inner-glass text-[11px] font-bold text-slate-500 hover:text-rose-500 shrink-0 transition">
+                        Switch account
                     </button>
                 </div>
 
+                <!-- Interactive Avatar Preview Strip -->
+                <div class="p-4 rounded-[1.5rem] inner-glass mb-6">
+                    <div class="flex flex-col sm:flex-row items-center gap-4">
+                        <div id="onboard-avatar-preview" class="kt-avatar-box kt-avatar-frame-glass w-20 h-20 rounded-[1.35rem] shrink-0"></div>
+
+                        <div class="flex-grow text-center sm:text-left min-w-0">
+                            <p class="text-sm font-extrabold text-slate-900">Your Custom Avatar</p>
+                            <p class="text-[11px] font-medium text-slate-500 mt-0.5">We never show your real Google photo.</p>
+                            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 mt-3">
+                                <button type="button" id="onboard-shuffle-btn" class="px-3 py-1.5 rounded-xl bg-indigo-50 text-indigo-600 hover:bg-indigo-600 hover:text-white text-xs font-extrabold flex items-center gap-1.5 transition active:scale-95">
+                                    <i class="fas fa-dice text-[11px]"></i> Shuffle
+                                </button>
+                                <button type="button" id="onboard-customize-btn" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-indigo-600 hover:text-white text-xs font-extrabold flex items-center gap-1.5 transition active:scale-95">
+                                    <i class="fas fa-sliders-h text-[10px]"></i> Customize Studio
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Color Swatch Bar -->
+                    <div id="onboard-swatch-bar" class="flex items-center justify-center sm:justify-start gap-2 mt-4 pt-3.5 border-t border-slate-200/60 dark:border-white/10 flex-wrap"></div>
+                </div>
+
                 <form id="onboarding-form" class="space-y-5">
-                    <!-- Display Name -->
-                    <div>
-                        <label for="onboard-name" class="block text-[11px] font-extrabold text-slate-600 uppercase tracking-wider mb-1.5 ml-1">
-                            Name <span class="text-rose-500">*</span>
-                        </label>
-                        <input id="onboard-name" type="text" required maxlength="40" placeholder="Your name"
-                               class="glass-input inner-glass w-full text-slate-800 font-bold text-sm rounded-2xl px-4 py-3.5">
-                    </div>
-
-                    <!-- Unique @username -->
-                    <div>
-                        <div class="flex items-center justify-between mb-1.5 px-1">
-                            <label for="onboard-username" class="text-[11px] font-extrabold text-slate-600 uppercase tracking-wider">
-                                Username <span class="text-rose-500">*</span>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <!-- Name -->
+                        <div>
+                            <label for="onboard-name" class="block text-[11px] font-extrabold text-slate-600 uppercase tracking-wider mb-1.5 ml-1">
+                                Name <span class="text-rose-500">*</span>
                             </label>
-                            <span id="username-status" class="text-[11px] font-bold text-slate-400">a-z, 0-9, _ (3–20)</span>
+                            <input id="onboard-name" type="text" required maxlength="40" placeholder="Your name"
+                                   class="glass-input inner-glass w-full text-slate-800 font-bold text-sm rounded-2xl px-4 py-3.5">
                         </div>
-                        <div class="relative">
-                            <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-indigo-500 font-black text-base pointer-events-none">@</span>
-                            <input id="onboard-username" type="text" required minlength="3" maxlength="20" autocomplete="off" placeholder="username"
-                                   class="glass-input inner-glass w-full text-slate-800 font-extrabold text-sm rounded-2xl pl-9 pr-10 py-3.5 lowercase">
-                            <span id="username-icon" class="absolute inset-y-0 right-0 pr-4 flex items-center text-sm"></span>
+
+                        <!-- Unique @username -->
+                        <div>
+                            <div class="flex items-center justify-between mb-1.5 px-1">
+                                <label for="onboard-username" class="text-[11px] font-extrabold text-slate-600 uppercase tracking-wider">
+                                    Username <span class="text-rose-500">*</span>
+                                </label>
+                                <span id="username-status" class="text-[10px] font-bold text-slate-400">3–20 chars</span>
+                            </div>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-indigo-500 font-black text-base pointer-events-none">@</span>
+                                <input id="onboard-username" type="text" required minlength="3" maxlength="20" autocomplete="off" placeholder="username"
+                                       class="glass-input inner-glass w-full text-slate-800 font-extrabold text-sm rounded-2xl pl-9 pr-10 py-3.5 lowercase">
+                                <span id="username-icon" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-sm"></span>
+                            </div>
                         </div>
                     </div>
 
-                    <!-- Optional Academic Preferences (Interactive Pills + Branch) -->
+                    <!-- Optional Academic Details -->
                     <div class="pt-4 border-t border-slate-200/70 dark:border-white/10 space-y-4">
                         <div class="flex items-center justify-between px-1">
                             <span class="text-[11px] font-extrabold text-slate-600 uppercase tracking-wider">Academic Details</span>
-                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-500">Optional</span>
+                            <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-500">Optional</span>
                         </div>
 
-                        <!-- Scheme Pills -->
                         <div>
                             <p class="text-[11px] font-bold text-slate-500 mb-2 ml-1">Scheme</p>
                             <div class="grid grid-cols-2 gap-2" id="onboard-scheme-group">
@@ -222,7 +342,6 @@
                             <input type="hidden" id="onboard-scheme" value="">
                         </div>
 
-                        <!-- Semester Pills -->
                         <div>
                             <p class="text-[11px] font-bold text-slate-500 mb-2 ml-1">Semester</p>
                             <div class="grid grid-cols-4 gap-2" id="onboard-sem-group">
@@ -238,7 +357,6 @@
                             <input type="hidden" id="onboard-sem" value="">
                         </div>
 
-                        <!-- Branch Select -->
                         <div>
                             <label for="onboard-branch" class="block text-[11px] font-bold text-slate-500 mb-1.5 ml-1">Branch</label>
                             <select id="onboard-branch" class="glass-input inner-glass w-full text-slate-800 font-bold text-xs rounded-xl px-3.5 py-3">
@@ -256,8 +374,19 @@
                         </div>
                     </div>
 
+                    <!-- Privacy & Terms Consent -->
+                    <label for="onboard-agree" class="flex items-start gap-3 p-3.5 rounded-2xl inner-glass cursor-pointer select-none">
+                        <input id="onboard-agree" type="checkbox" required class="mt-0.5 w-4 h-4 rounded accent-indigo-600 shrink-0 cursor-pointer">
+                        <span class="text-xs font-medium text-slate-600 leading-relaxed">
+                            I agree to the
+                            <a href="https://keralatimetable.in/terms.html" target="_blank" rel="noopener noreferrer" class="font-bold text-indigo-600 hover:underline">Terms of Service</a>
+                            and
+                            <a href="https://keralatimetable.in/privacy.html" target="_blank" rel="noopener noreferrer" class="font-bold text-indigo-600 hover:underline">Privacy Policy</a>.
+                        </span>
+                    </label>
+
                     <button id="onboard-submit-btn" type="submit" disabled
-                            class="w-full mt-2 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-45 disabled:cursor-not-allowed text-white font-extrabold text-sm py-3.5 px-6 rounded-2xl shadow-lg shadow-indigo-500/25 transition-all active:scale-[0.98] flex items-center justify-center gap-2">
+                            class="w-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 disabled:opacity-45 disabled:cursor-not-allowed text-white font-extrabold text-sm py-4 px-6 rounded-2xl shadow-lg shadow-indigo-500/25 transition-all active:scale-[0.98] flex items-center justify-center gap-2">
                         <span>Complete Sign Up</span>
                         <i class="fas fa-arrow-right text-xs"></i>
                     </button>
@@ -266,37 +395,64 @@
         </section>
 
         <!-- ======================================================= -->
-        <!-- VIEW 3: ACCOUNT DASHBOARD                               -->
+        <!-- VIEW 3: PREMIUM ACCOUNT DASHBOARD                       -->
         <!-- ======================================================= -->
         <section id="view-dashboard" class="hidden w-full max-w-5xl animate-fade-up space-y-5">
 
-            <!-- Profile Header Card -->
-            <div class="real-glass rounded-[2rem] p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
-                <div class="flex items-center gap-4 min-w-0">
-                    <img id="dash-avatar" src="" alt="Avatar" class="w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-2xl object-cover border-2 border-white dark:border-white/20 shadow-md shrink-0 bg-indigo-100">
-                    <div class="min-w-0">
-                        <div class="flex flex-wrap items-center gap-2">
-                            <h1 id="dash-name" class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight truncate">User</h1>
-                            <button id="copy-handle-btn" title="Copy username" class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-600 text-xs font-extrabold hover:bg-indigo-600 hover:text-white transition">
-                                @<span id="dash-username">handle</span>
-                            </button>
-                        </div>
-                        <p id="dash-email" class="text-xs font-medium text-slate-500 mt-0.5 truncate"></p>
-                        <div id="dash-academic-badges" class="flex flex-wrap items-center gap-1.5 mt-2.5"></div>
+            <!-- Rich Profile Cover Card -->
+            <div class="real-glass rounded-[2.25rem] overflow-hidden">
+                <!-- Dynamic Cover Banner Matching Avatar Gradient -->
+                <div id="dash-cover-banner" class="h-24 sm:h-28 w-full relative overflow-hidden" style="background: linear-gradient(135deg, #6366f1, #8b5cf6);">
+                    <div class="absolute inset-0 banner-pattern opacity-70"></div>
+                    <div class="absolute top-3.5 right-4 flex items-center gap-2">
+                        <button type="button" id="open-avatar-studio-btn" class="px-3 py-1.5 rounded-full bg-black/25 hover:bg-black/40 backdrop-blur-md text-white text-[11px] font-extrabold flex items-center gap-1.5 border border-white/20 transition active:scale-95">
+                            <i class="fas fa-wand-magic-sparkles text-[10px]"></i> Customize Avatar
+                        </button>
                     </div>
                 </div>
 
-                <div class="flex flex-wrap items-center gap-2 shrink-0">
-                    <button id="open-edit-modal-btn" class="px-4 py-2.5 rounded-xl result-glass text-xs font-extrabold text-slate-700 flex items-center gap-2">
-                        <i class="fas fa-pen text-[10px] text-indigo-500"></i> Edit Profile
-                    </button>
-                    <a id="dash-sync-main-btn" href="https://keralatimetable.in/" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-md shadow-indigo-500/20 flex items-center gap-2 transition active:scale-95">
-                        <span>Go to Home</span>
-                        <i class="fas fa-arrow-right text-[10px]"></i>
-                    </a>
-                    <button type="button" class="js-signout-btn px-3.5 py-2.5 rounded-xl bg-rose-50 text-rose-600 hover:bg-rose-600 hover:text-white text-xs font-extrabold flex items-center gap-1.5 transition active:scale-95">
-                        <i class="fas fa-sign-out-alt text-[11px]"></i> Sign Out
-                    </button>
+                <!-- Profile Info Row -->
+                <div class="px-6 sm:px-8 pb-6 sm:pb-7">
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 -mt-11 sm:-mt-12">
+                        <div class="flex items-end gap-4 min-w-0">
+                            <!-- Clickable Custom Avatar -->
+                            <button type="button" id="dash-avatar-trigger" title="Customize avatar" class="relative group shrink-0 focus:outline-none">
+                                <div id="dash-avatar-box" class="kt-avatar-box kt-avatar-frame-glass w-20 h-20 sm:w-24 sm:h-24 rounded-[1.5rem] group-hover:scale-[1.03]"></div>
+                                <span class="absolute -bottom-1 -right-1 w-7 h-7 rounded-xl bg-indigo-600 text-white flex items-center justify-center text-[11px] shadow-md border-2 border-white dark:border-slate-900 group-hover:scale-110 transition">
+                                    <i class="fas fa-pen"></i>
+                                </span>
+                            </button>
+
+                            <div class="min-w-0 pb-0.5">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <h1 id="dash-name" class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight truncate">User</h1>
+                                    <button id="copy-handle-btn" title="Copy username" class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-600 text-xs font-extrabold hover:bg-indigo-600 hover:text-white transition">
+                                        @<span id="dash-username">handle</span>
+                                    </button>
+                                </div>
+                                <p id="dash-email" class="text-xs font-medium text-slate-500 mt-0.5 truncate"></p>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2 shrink-0">
+                            <button id="open-edit-modal-btn" class="px-4 py-2.5 rounded-xl result-glass text-xs font-extrabold text-slate-700 flex items-center gap-2">
+                                <i class="fas fa-sliders-h text-[11px] text-indigo-500"></i> Edit Profile
+                            </button>
+                            <a id="dash-sync-main-btn" href="https://keralatimetable.in/" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-md shadow-indigo-500/20 flex items-center gap-2 transition active:scale-95">
+                                <span>Go to Home</span>
+                                <i class="fas fa-arrow-right text-[10px]"></i>
+                            </a>
+                            <button type="button" class="js-signout-btn px-3.5 py-2.5 rounded-xl bg-rose-50 text-rose-600 hover:bg-rose-600 hover:text-white text-xs font-extrabold flex items-center gap-1.5 transition active:scale-95">
+                                <i class="fas fa-sign-out-alt text-[11px]"></i> Sign Out
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Academic & Member Badges -->
+                    <div class="mt-5 pt-4 border-t border-slate-200/60 dark:border-white/10 flex flex-wrap items-center justify-between gap-3">
+                        <div id="dash-academic-badges" class="flex flex-wrap items-center gap-2"></div>
+                        <span id="dash-joined-date" class="text-[11px] font-bold text-slate-400"></span>
+                    </div>
                 </div>
             </div>
 
@@ -304,16 +460,19 @@
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
 
                 <!-- Shortcuts -->
-                <div class="lg:col-span-2 real-glass rounded-[2rem] p-6">
+                <div class="lg:col-span-2 real-glass rounded-[2.25rem] p-6">
                     <div class="flex items-center justify-between mb-4">
                         <h2 class="text-base font-black text-slate-900 tracking-tight">Shortcuts</h2>
                         <span class="text-[11px] font-bold text-slate-400">keralatimetable.in</span>
                     </div>
 
-                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                        <a href="https://keralatimetable.in/timetable.html" class="result-glass rounded-2xl p-4 flex flex-col justify-between gap-3.5 group">
-                            <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-sm group-hover:scale-105 transition">
-                                <i class="fas fa-calendar-day"></i>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3.5">
+                        <a href="https://keralatimetable.in/timetable.html" class="result-glass rounded-2xl p-4 flex flex-col justify-between gap-4 group">
+                            <div class="flex items-center justify-between">
+                                <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-sm group-hover:scale-105 transition">
+                                    <i class="fas fa-calendar-day"></i>
+                                </div>
+                                <i class="fas fa-arrow-up-right-from-square text-[10px] text-slate-300 group-hover:text-indigo-500 transition"></i>
                             </div>
                             <div>
                                 <p class="font-extrabold text-sm text-slate-900">Timetables</p>
@@ -321,9 +480,12 @@
                             </div>
                         </a>
 
-                        <a href="https://keralatimetable.in/notes.html" class="result-glass rounded-2xl p-4 flex flex-col justify-between gap-3.5 group">
-                            <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-sm group-hover:scale-105 transition">
-                                <i class="fas fa-book-open"></i>
+                        <a href="https://keralatimetable.in/notes.html" class="result-glass rounded-2xl p-4 flex flex-col justify-between gap-4 group">
+                            <div class="flex items-center justify-between">
+                                <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-sm group-hover:scale-105 transition">
+                                    <i class="fas fa-book-open"></i>
+                                </div>
+                                <i class="fas fa-arrow-up-right-from-square text-[10px] text-slate-300 group-hover:text-blue-500 transition"></i>
                             </div>
                             <div>
                                 <p class="font-extrabold text-sm text-slate-900">Study Notes</p>
@@ -331,9 +493,12 @@
                             </div>
                         </a>
 
-                        <a href="https://keralatimetable.in/pyq.html" class="result-glass rounded-2xl p-4 flex flex-col justify-between gap-3.5 group">
-                            <div class="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-sm group-hover:scale-105 transition">
-                                <i class="fas fa-file-alt"></i>
+                        <a href="https://keralatimetable.in/pyq.html" class="result-glass rounded-2xl p-4 flex flex-col justify-between gap-4 group">
+                            <div class="flex items-center justify-between">
+                                <div class="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-sm group-hover:scale-105 transition">
+                                    <i class="fas fa-file-alt"></i>
+                                </div>
+                                <i class="fas fa-arrow-up-right-from-square text-[10px] text-slate-300 group-hover:text-purple-500 transition"></i>
                             </div>
                             <div>
                                 <p class="font-extrabold text-sm text-slate-900">PYQs</p>
@@ -341,9 +506,12 @@
                             </div>
                         </a>
 
-                        <a href="https://keralatimetable.in/activitypoints.html" class="result-glass rounded-2xl p-4 flex flex-col justify-between gap-3.5 group">
-                            <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-sm group-hover:scale-105 transition">
-                                <i class="fas fa-award"></i>
+                        <a href="https://keralatimetable.in/activitypoints.html" class="result-glass rounded-2xl p-4 flex flex-col justify-between gap-4 group">
+                            <div class="flex items-center justify-between">
+                                <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-sm group-hover:scale-105 transition">
+                                    <i class="fas fa-award"></i>
+                                </div>
+                                <i class="fas fa-arrow-up-right-from-square text-[10px] text-slate-300 group-hover:text-amber-500 transition"></i>
                             </div>
                             <div>
                                 <p class="font-extrabold text-sm text-slate-900">Activity Points</p>
@@ -351,9 +519,12 @@
                             </div>
                         </a>
 
-                        <a href="https://keralatimetable.in/doubts.html" class="result-glass rounded-2xl p-4 flex flex-col justify-between gap-3.5 group">
-                            <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-sm group-hover:scale-105 transition">
-                                <i class="fas fa-comments"></i>
+                        <a href="https://keralatimetable.in/doubts.html" class="result-glass rounded-2xl p-4 flex flex-col justify-between gap-4 group">
+                            <div class="flex items-center justify-between">
+                                <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-sm group-hover:scale-105 transition">
+                                    <i class="fas fa-comments"></i>
+                                </div>
+                                <i class="fas fa-arrow-up-right-from-square text-[10px] text-slate-300 group-hover:text-emerald-500 transition"></i>
                             </div>
                             <div>
                                 <p class="font-extrabold text-sm text-slate-900">Q&A Hub</p>
@@ -361,9 +532,12 @@
                             </div>
                         </a>
 
-                        <a href="https://keralatimetable.in/updates.html" class="result-glass rounded-2xl p-4 flex flex-col justify-between gap-3.5 group">
-                            <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center text-sm group-hover:scale-105 transition">
-                                <i class="fas fa-bullhorn"></i>
+                        <a href="https://keralatimetable.in/updates.html" class="result-glass rounded-2xl p-4 flex flex-col justify-between gap-4 group">
+                            <div class="flex items-center justify-between">
+                                <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center text-sm group-hover:scale-105 transition">
+                                    <i class="fas fa-bullhorn"></i>
+                                </div>
+                                <i class="fas fa-arrow-up-right-from-square text-[10px] text-slate-300 group-hover:text-rose-500 transition"></i>
                             </div>
                             <div>
                                 <p class="font-extrabold text-sm text-slate-900">Notice Board</p>
@@ -374,7 +548,7 @@
                 </div>
 
                 <!-- Latest Updates Feed -->
-                <div class="real-glass rounded-[2rem] p-6 flex flex-col">
+                <div class="real-glass rounded-[2.25rem] p-6 flex flex-col">
                     <div class="flex items-center justify-between mb-4">
                         <div class="flex items-center gap-2">
                             <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
@@ -395,63 +569,118 @@
 
     </main>
 
-    <!-- Edit Profile Modal -->
-    <div id="edit-modal" class="hidden fixed inset-0 z-[80] flex items-center justify-center p-4 bg-slate-900/45 backdrop-blur-sm">
-        <div id="notice-modal-content" class="real-glass rounded-[2rem] w-full max-w-md p-6 sm:p-7 animate-fade-up">
+    <!-- ======================================================= -->
+    <!-- UNIFIED STUDIO MODAL: AVATAR STUDIO + EDIT PROFILE      -->
+    <!-- ======================================================= -->
+    <div id="studio-modal" class="hidden fixed inset-0 z-[85] flex items-center justify-center p-4 bg-slate-900/55 backdrop-blur-md">
+        <div id="notice-modal-content" class="real-glass rounded-[2.25rem] w-full max-w-lg max-h-[90dvh] overflow-y-auto p-6 sm:p-7 animate-fade-up">
             <div class="flex items-center justify-between mb-5">
-                <h3 class="text-lg font-black text-slate-900">Edit Profile</h3>
-                <button id="close-edit-modal-btn" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center hover:text-rose-500 transition">
+                <h3 id="studio-modal-title" class="text-lg font-black text-slate-900">Avatar Studio</h3>
+                <button id="close-studio-modal-btn" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center hover:text-rose-500 transition">
                     <i class="fas fa-times text-xs"></i>
                 </button>
             </div>
 
-            <form id="edit-profile-form" class="space-y-4">
+            <!-- Mode Tabs (Shown on Dashboard, hidden during onboarding-only avatar customization) -->
+            <div id="studio-tabs-bar" class="grid grid-cols-2 gap-1.5 p-1.5 rounded-2xl inner-glass mb-5">
+                <button type="button" id="tab-avatar-btn" data-active="true" class="studio-tab py-2 rounded-xl text-xs font-extrabold text-slate-600">
+                    <i class="fas fa-palette mr-1.5 text-[11px]"></i> Avatar Studio
+                </button>
+                <button type="button" id="tab-profile-btn" data-active="false" class="studio-tab py-2 rounded-xl text-xs font-extrabold text-slate-600">
+                    <i class="fas fa-user-pen mr-1.5 text-[11px]"></i> Profile Details
+                </button>
+            </div>
+
+            <!-- TAB 1: AVATAR STUDIO -->
+            <div id="panel-avatar-studio" class="space-y-5">
+                <!-- Live Large Preview -->
+                <div class="flex flex-col items-center p-5 rounded-[1.5rem] inner-glass">
+                    <div id="studio-avatar-preview" class="kt-avatar-box kt-avatar-frame-glass w-24 h-24 sm:w-28 sm:h-28 rounded-[1.75rem]"></div>
+                    <div class="flex items-center gap-2 mt-4">
+                        <button type="button" id="studio-shuffle-btn" class="px-3.5 py-2 rounded-xl bg-indigo-50 text-indigo-600 hover:bg-indigo-600 hover:text-white text-xs font-extrabold flex items-center gap-1.5 transition active:scale-95">
+                            <i class="fas fa-dice text-[11px]"></i> Randomize Look
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Avatar Style Picker -->
+                <div>
+                    <p class="text-[11px] font-extrabold text-slate-600 uppercase tracking-wider mb-2 ml-1">Avatar Style</p>
+                    <div id="studio-style-grid" class="grid grid-cols-3 sm:grid-cols-4 gap-2"></div>
+                </div>
+
+                <!-- Background Gradient Picker -->
+                <div>
+                    <p class="text-[11px] font-extrabold text-slate-600 uppercase tracking-wider mb-2 ml-1">Backdrop & Banner Theme</p>
+                    <div id="studio-bg-grid" class="flex items-center gap-2.5 flex-wrap px-1"></div>
+                </div>
+
+                <!-- Frame Style Picker -->
+                <div>
+                    <p class="text-[11px] font-extrabold text-slate-600 uppercase tracking-wider mb-2 ml-1">Frame</p>
+                    <div id="studio-frame-grid" class="grid grid-cols-4 gap-2"></div>
+                </div>
+
+                <!-- Custom Seed Input -->
+                <div>
+                    <label for="studio-seed-input" class="block text-[11px] font-extrabold text-slate-600 uppercase tracking-wider mb-1.5 ml-1">Custom Seed (Changes Face/Shape)</label>
+                    <input id="studio-seed-input" type="text" maxlength="24" placeholder="Type any word..."
+                           class="glass-input inner-glass w-full text-slate-800 font-bold text-xs rounded-xl px-3.5 py-2.5">
+                </div>
+
+                <button type="button" id="studio-apply-avatar-btn" class="w-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-extrabold text-sm py-3.5 rounded-2xl shadow-lg shadow-indigo-500/25 transition active:scale-[0.98]">
+                    Save Avatar
+                </button>
+            </div>
+
+            <!-- TAB 2: PROFILE DETAILS -->
+            <form id="edit-profile-form" class="hidden space-y-4">
                 <div>
                     <label for="edit-name" class="block text-[11px] font-extrabold text-slate-600 uppercase tracking-wider mb-1.5 ml-1">Name</label>
                     <input id="edit-name" type="text" required maxlength="40" class="glass-input inner-glass w-full text-slate-800 font-bold text-sm rounded-2xl px-4 py-3">
                 </div>
 
-                <div class="grid grid-cols-3 gap-2.5">
-                    <div>
-                        <label for="edit-scheme" class="block text-[10px] font-bold text-slate-500 mb-1 ml-1">Scheme</label>
-                        <select id="edit-scheme" class="glass-input inner-glass w-full text-slate-800 font-bold text-xs rounded-xl px-2.5 py-3">
-                            <option value="">Not set</option>
-                            <option value="2024">2024</option>
-                            <option value="2019">2019</option>
-                        </select>
+                <div>
+                    <p class="text-[11px] font-bold text-slate-500 mb-2 ml-1">Scheme</p>
+                    <div class="grid grid-cols-2 gap-2" id="edit-scheme-group">
+                        <button type="button" data-value="2024" class="choice-pill inner-glass py-2.5 rounded-xl text-xs font-extrabold text-slate-700 border border-transparent">2024 Scheme</button>
+                        <button type="button" data-value="2019" class="choice-pill inner-glass py-2.5 rounded-xl text-xs font-extrabold text-slate-700 border border-transparent">2019 Scheme</button>
                     </div>
-                    <div>
-                        <label for="edit-sem" class="block text-[10px] font-bold text-slate-500 mb-1 ml-1">Semester</label>
-                        <select id="edit-sem" class="glass-input inner-glass w-full text-slate-800 font-bold text-xs rounded-xl px-2.5 py-3">
-                            <option value="">Not set</option>
-                            <option value="S1">S1</option>
-                            <option value="S2">S2</option>
-                            <option value="S3">S3</option>
-                            <option value="S4">S4</option>
-                            <option value="S5">S5</option>
-                            <option value="S6">S6</option>
-                            <option value="S7">S7</option>
-                            <option value="S8">S8</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label for="edit-branch" class="block text-[10px] font-bold text-slate-500 mb-1 ml-1">Branch</label>
-                        <select id="edit-branch" class="glass-input inner-glass w-full text-slate-800 font-bold text-xs rounded-xl px-2.5 py-3">
-                            <option value="">Not set</option>
-                            <option value="CSE">CSE</option>
-                            <option value="ECE">ECE</option>
-                            <option value="EEE">EEE</option>
-                            <option value="ME">ME</option>
-                            <option value="CE">CE</option>
-                            <option value="IT">IT</option>
-                            <option value="AI&DS">AI & DS</option>
-                            <option value="CSBS">CSBS / Cyber</option>
-                            <option value="OTHER">Other</option>
-                        </select>
-                    </div>
+                    <input type="hidden" id="edit-scheme" value="">
                 </div>
 
-                <button id="edit-save-btn" type="submit" class="w-full mt-2 bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm py-3.5 rounded-2xl shadow-md transition active:scale-[0.98]">
+                <div>
+                    <p class="text-[11px] font-bold text-slate-500 mb-2 ml-1">Semester</p>
+                    <div class="grid grid-cols-4 gap-2" id="edit-sem-group">
+                        <button type="button" data-value="S1" class="choice-pill inner-glass py-2 rounded-xl text-xs font-extrabold text-slate-700 border border-transparent">S1</button>
+                        <button type="button" data-value="S2" class="choice-pill inner-glass py-2 rounded-xl text-xs font-extrabold text-slate-700 border border-transparent">S2</button>
+                        <button type="button" data-value="S3" class="choice-pill inner-glass py-2 rounded-xl text-xs font-extrabold text-slate-700 border border-transparent">S3</button>
+                        <button type="button" data-value="S4" class="choice-pill inner-glass py-2 rounded-xl text-xs font-extrabold text-slate-700 border border-transparent">S4</button>
+                        <button type="button" data-value="S5" class="choice-pill inner-glass py-2 rounded-xl text-xs font-extrabold text-slate-700 border border-transparent">S5</button>
+                        <button type="button" data-value="S6" class="choice-pill inner-glass py-2 rounded-xl text-xs font-extrabold text-slate-700 border border-transparent">S6</button>
+                        <button type="button" data-value="S7" class="choice-pill inner-glass py-2 rounded-xl text-xs font-extrabold text-slate-700 border border-transparent">S7</button>
+                        <button type="button" data-value="S8" class="choice-pill inner-glass py-2 rounded-xl text-xs font-extrabold text-slate-700 border border-transparent">S8</button>
+                    </div>
+                    <input type="hidden" id="edit-sem" value="">
+                </div>
+
+                <div>
+                    <label for="edit-branch" class="block text-[11px] font-bold text-slate-500 mb-1.5 ml-1">Branch</label>
+                    <select id="edit-branch" class="glass-input inner-glass w-full text-slate-800 font-bold text-xs rounded-xl px-3.5 py-3">
+                        <option value="">Not set</option>
+                        <option value="CSE">Computer Science (CSE)</option>
+                        <option value="ECE">Electronics & Comm. (ECE)</option>
+                        <option value="EEE">Electrical & Electronics (EEE)</option>
+                        <option value="ME">Mechanical (ME)</option>
+                        <option value="CE">Civil (CE)</option>
+                        <option value="IT">Information Technology (IT)</option>
+                        <option value="AI&DS">AI & Data Science</option>
+                        <option value="CSBS">CSBS / Cyber Security</option>
+                        <option value="OTHER">Other</option>
+                    </select>
+                </div>
+
+                <button id="edit-save-btn" type="submit" class="w-full mt-2 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-extrabold text-sm py-3.5 rounded-2xl shadow-lg shadow-indigo-500/25 transition active:scale-[0.98]">
                     Save Changes
                 </button>
             </form>
@@ -459,7 +688,13 @@
     </div>
 
     <footer class="mt-auto border-t border-slate-200/60 bg-white/50 py-5 text-center relative z-10">
-        <p class="text-slate-400 text-xs font-semibold">Kerala Timetable</p>
+        <div class="flex items-center justify-center gap-4 text-xs font-semibold text-slate-400">
+            <span>Kerala Timetable</span>
+            <span>·</span>
+            <a href="https://keralatimetable.in/privacy.html" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-600 transition">Privacy</a>
+            <span>·</span>
+            <a href="https://keralatimetable.in/terms.html" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-600 transition">Terms</a>
+        </div>
     </footer>
 
     <!-- Shared components.js from main domain -->
@@ -468,31 +703,9 @@
         if (typeof loadNavigation === 'function') {
             loadNavigation('account', '', false);
         }
-
-        // Toggleable pill groups for Scheme & Semester
-        function setupPillGroup(groupId, hiddenInputId) {
-            const group = document.getElementById(groupId);
-            const hidden = document.getElementById(hiddenInputId);
-            if (!group || !hidden) return;
-
-            group.querySelectorAll('.choice-pill').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const isAlreadySelected = btn.dataset.selected === 'true';
-                    group.querySelectorAll('.choice-pill').forEach(b => b.dataset.selected = 'false');
-                    if (isAlreadySelected) {
-                        hidden.value = '';
-                    } else {
-                        btn.dataset.selected = 'true';
-                        hidden.value = btn.dataset.value;
-                    }
-                });
-            });
-        }
-        setupPillGroup('onboard-scheme-group', 'onboard-scheme');
-        setupPillGroup('onboard-sem-group', 'onboard-sem');
     </script>
 
-    <!-- Firebase Auth + Realtime Database Logic -->
+    <!-- Firebase Auth + RTDB + Custom Avatar Studio Engine -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
         import { getAuth, signInWithPopup, GoogleAuthProvider, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
@@ -515,14 +728,89 @@
         const auth = getAuth(app);
         const db = getDatabase(app);
         const provider = new GoogleAuthProvider();
-
         const notify = (state, msg) => window.KTUFlow?.capsule(state, msg);
 
+        // ======================================================================
+        // CUSTOM AVATAR ENGINE (Zero Google Photos)
+        // ======================================================================
+        const AVATAR_STYLES = [
+            { id: 'notionists',     label: 'Sketch' },
+            { id: 'lorelei',        label: 'Minimal' },
+            { id: 'adventurer',     label: 'Hero' },
+            { id: 'micah',          label: 'Modern' },
+            { id: 'bottts-neutral', label: 'Bot' },
+            { id: 'fun-emoji',      label: 'Emoji' },
+            { id: 'monogram',       label: 'Initials' }
+        ];
+
+        const AVATAR_BACKGROUNDS = [
+            { id: 'indigo',  css: 'linear-gradient(135deg, #4f46e5 0%, #8b5cf6 100%)' },
+            { id: 'ocean',   css: 'linear-gradient(135deg, #0284c7 0%, #2563eb 100%)' },
+            { id: 'aurora',  css: 'linear-gradient(135deg, #7c3aed 0%, #ec4899 100%)' },
+            { id: 'sunset',  css: 'linear-gradient(135deg, #f43f5e 0%, #fb923c 100%)' },
+            { id: 'emerald', css: 'linear-gradient(135deg, #059669 0%, #14b8a6 100%)' },
+            { id: 'amber',   css: 'linear-gradient(135deg, #d97706 0%, #f59e0b 100%)' },
+            { id: 'noir',    css: 'linear-gradient(135deg, #1e293b 0%, #0f172a 100%)' },
+            { id: 'frost',   css: 'linear-gradient(135deg, #64748b 0%, #94a3b8 100%)' }
+        ];
+
+        const AVATAR_FRAMES = [
+            { id: 'glass', label: 'Glass' },
+            { id: 'ring',  label: 'Ring' },
+            { id: 'glow',  label: 'Glow' },
+            { id: 'clean', label: 'Clean' }
+        ];
+
+        function getBgCss(bgId) {
+            return (AVATAR_BACKGROUNDS.find(b => b.id === bgId) || AVATAR_BACKGROUNDS[0]).css;
+        }
+
+        function getInitials(name = 'KT') {
+            const parts = name.trim().split(/\s+/).filter(Boolean);
+            if (parts.length === 0) return 'KT';
+            if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+            return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+        }
+
+        function randomSeed() {
+            const words = ['nova', 'orion', 'zen', 'kerala', 'spark', 'pixel', 'vibe', 'atlas', 'luna', 'echo', 'prism', 'flux'];
+            return `${words[Math.floor(Math.random() * words.length)]}_${Math.floor(100 + Math.random() * 899)}`;
+        }
+
+        function normalizeAvatar(raw, fallbackName = 'KT') {
+            return {
+                style: raw?.style || 'notionists',
+                seed: raw?.seed || (fallbackName || 'kt').toLowerCase().replace(/[^a-z0-9]/g, '') || 'ktu',
+                bg: raw?.bg || 'indigo',
+                frame: raw?.frame || 'glass'
+            };
+        }
+
+        function renderAvatarInto(el, avatarConfig, displayName = 'KT') {
+            if (!el) return;
+            const cfg = normalizeAvatar(avatarConfig, displayName);
+            el.style.background = getBgCss(cfg.bg);
+            el.classList.remove('kt-avatar-frame-clean', 'kt-avatar-frame-glass', 'kt-avatar-frame-ring', 'kt-avatar-frame-glow');
+            el.classList.add(`kt-avatar-frame-${cfg.frame}`);
+
+            if (cfg.style === 'monogram') {
+                el.innerHTML = `<span class="text-white font-black tracking-tight text-2xl sm:text-3xl drop-shadow-sm">${escapeHTML(getInitials(displayName))}</span>`;
+            } else {
+                const url = `https://api.dicebear.com/9.x/${encodeURIComponent(cfg.style)}/svg?seed=${encodeURIComponent(cfg.seed)}&backgroundType=solid&backgroundColor=transparent`;
+                el.innerHTML = `<img src="${url}" alt="Avatar" loading="eager" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'text-white font-black text-2xl',textContent:'${escapeHTML(getInitials(displayName))}'}))">`;
+            }
+        }
+
+        // ======================================================================
+        // APP STATE
+        // ======================================================================
         let currentUser = null;
         let currentProfile = null;
         let latestGoogleIdToken = null;
         let isUsernameAvailable = false;
         let usernameDebounce = null;
+        let draftAvatar = normalizeAvatar(null);
+        let studioContext = 'dashboard'; // 'onboarding' | 'dashboard'
 
         const views = {
             loading: document.getElementById('view-loading'),
@@ -533,6 +821,10 @@
 
         function showView(name) {
             Object.entries(views).forEach(([key, el]) => el.classList.toggle('hidden', key !== name));
+        }
+
+        function escapeHTML(str = '') {
+            return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
         }
 
         function getSafeRedirectUrl() {
@@ -558,15 +850,44 @@
             return true;
         }
 
-        function escapeHTML(str = '') {
-            return str.replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+        // Pill Group Helper (used in both Onboarding and Edit Profile)
+        function setupPillGroup(groupId, hiddenInputId) {
+            const group = document.getElementById(groupId);
+            const hidden = document.getElementById(hiddenInputId);
+            if (!group || !hidden) return;
+
+            group.querySelectorAll('.choice-pill').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const isAlreadySelected = btn.dataset.selected === 'true';
+                    group.querySelectorAll('.choice-pill').forEach(b => b.dataset.selected = 'false');
+                    if (isAlreadySelected) {
+                        hidden.value = '';
+                    } else {
+                        btn.dataset.selected = 'true';
+                        hidden.value = btn.dataset.value;
+                    }
+                });
+            });
         }
 
-        function fallbackAvatar(name) {
-            return `https://ui-avatars.com/api/?name=${encodeURIComponent(name || 'KT')}&background=4f46e5&color=fff&bold=true`;
+        function setPillGroupValue(groupId, hiddenInputId, value) {
+            const group = document.getElementById(groupId);
+            const hidden = document.getElementById(hiddenInputId);
+            if (!group || !hidden) return;
+            hidden.value = value || '';
+            group.querySelectorAll('.choice-pill').forEach(b => {
+                b.dataset.selected = (b.dataset.value === value) ? 'true' : 'false';
+            });
         }
 
-        // Google Login / Sign Up
+        setupPillGroup('onboard-scheme-group', 'onboard-scheme');
+        setupPillGroup('onboard-sem-group', 'onboard-sem');
+        setupPillGroup('edit-scheme-group', 'edit-scheme');
+        setupPillGroup('edit-sem-group', 'edit-sem');
+
+        // ======================================================================
+        // GOOGLE LOGIN
+        // ======================================================================
         const googleBtn = document.getElementById('google-login-btn');
         googleBtn.addEventListener('click', async () => {
             const original = googleBtn.innerHTML;
@@ -587,7 +908,9 @@
             }
         });
 
-        // Auth State Watcher
+        // ======================================================================
+        // AUTH STATE WATCHER
+        // ======================================================================
         onAuthStateChanged(auth, async (user) => {
             currentUser = user;
             if (!user) {
@@ -600,6 +923,7 @@
                 const snap = await get(ref(db, `users/${user.uid}`));
                 if (snap.exists() && snap.val().username) {
                     currentProfile = snap.val();
+                    currentProfile.avatar = normalizeAvatar(currentProfile.avatar, currentProfile.username);
                     if (redirectWithTokenIfNeeded()) return;
                     renderDashboard(user, currentProfile);
                     showView('dashboard');
@@ -615,27 +939,79 @@
             }
         });
 
-        // Onboarding + Live @username Availability
+        // ======================================================================
+        // ONBOARDING FLOW
+        // ======================================================================
         const onboardName = document.getElementById('onboard-name');
         const onboardUsername = document.getElementById('onboard-username');
+        const onboardAgree = document.getElementById('onboard-agree');
         const usernameStatus = document.getElementById('username-status');
         const usernameIcon = document.getElementById('username-icon');
         const onboardSubmitBtn = document.getElementById('onboard-submit-btn');
 
+        function syncSubmitState() {
+            onboardSubmitBtn.disabled = !(isUsernameAvailable && onboardAgree.checked);
+        }
+        onboardAgree.addEventListener('change', syncSubmitState);
+
+        function renderOnboardSwatchBar() {
+            const bar = document.getElementById('onboard-swatch-bar');
+            bar.innerHTML = AVATAR_BACKGROUNDS.map(bg => `
+                <button type="button" data-bg="${bg.id}" data-selected="${draftAvatar.bg === bg.id}"
+                        class="kt-swatch" style="background: ${bg.css};" aria-label="${bg.id} backdrop"></button>
+            `).join('');
+            bar.querySelectorAll('.kt-swatch').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    draftAvatar.bg = btn.dataset.bg;
+                    renderAvatarInto(document.getElementById('onboard-avatar-preview'), draftAvatar, onboardName.value);
+                    renderOnboardSwatchBar();
+                });
+            });
+        }
+
         function prepareOnboarding(user) {
-            document.getElementById('onboard-avatar').src = user.photoURL || fallbackAvatar(user.displayName);
             onboardName.value = user.displayName || '';
             onboardUsername.value = '';
-            document.getElementById('onboard-scheme').value = '';
-            document.getElementById('onboard-sem').value = '';
+            onboardAgree.checked = false;
+            setPillGroupValue('onboard-scheme-group', 'onboard-scheme', '');
+            setPillGroupValue('onboard-sem-group', 'onboard-sem', '');
             document.getElementById('onboard-branch').value = '';
-            document.querySelectorAll('.choice-pill').forEach(b => b.dataset.selected = 'false');
+
+            draftAvatar = normalizeAvatar({
+                style: 'notionists',
+                seed: randomSeed(),
+                bg: AVATAR_BACKGROUNDS[Math.floor(Math.random() * 5)].id,
+                frame: 'glass'
+            }, user.displayName);
+
+            renderAvatarInto(document.getElementById('onboard-avatar-preview'), draftAvatar, onboardName.value);
+            renderOnboardSwatchBar();
+
             isUsernameAvailable = false;
-            onboardSubmitBtn.disabled = true;
-            usernameStatus.textContent = 'a-z, 0-9, _ (3–20)';
-            usernameStatus.className = 'text-[11px] font-bold text-slate-400';
+            syncSubmitState();
+            usernameStatus.textContent = '3–20 chars';
+            usernameStatus.className = 'text-[10px] font-bold text-slate-400';
             usernameIcon.innerHTML = '';
         }
+
+        onboardName.addEventListener('input', () => {
+            if (draftAvatar.style === 'monogram') {
+                renderAvatarInto(document.getElementById('onboard-avatar-preview'), draftAvatar, onboardName.value);
+            }
+        });
+
+        document.getElementById('onboard-shuffle-btn').addEventListener('click', () => {
+            const styles = AVATAR_STYLES.filter(s => s.id !== 'monogram');
+            draftAvatar.style = styles[Math.floor(Math.random() * styles.length)].id;
+            draftAvatar.seed = randomSeed();
+            draftAvatar.bg = AVATAR_BACKGROUNDS[Math.floor(Math.random() * AVATAR_BACKGROUNDS.length)].id;
+            renderAvatarInto(document.getElementById('onboard-avatar-preview'), draftAvatar, onboardName.value);
+            renderOnboardSwatchBar();
+        });
+
+        document.getElementById('onboard-customize-btn').addEventListener('click', () => {
+            openStudioModal('onboarding', 'avatar');
+        });
 
         onboardUsername.addEventListener('input', () => {
             const clean = onboardUsername.value.toLowerCase().replace(/[^a-z0-9_]/g, '');
@@ -643,17 +1019,17 @@
 
             clearTimeout(usernameDebounce);
             isUsernameAvailable = false;
-            onboardSubmitBtn.disabled = true;
+            syncSubmitState();
 
             if (clean.length < 3) {
-                usernameStatus.textContent = 'Minimum 3 characters';
-                usernameStatus.className = 'text-[11px] font-bold text-slate-400';
+                usernameStatus.textContent = 'Min 3 chars';
+                usernameStatus.className = 'text-[10px] font-bold text-slate-400';
                 usernameIcon.innerHTML = '';
                 return;
             }
 
             usernameStatus.textContent = 'Checking...';
-            usernameStatus.className = 'text-[11px] font-bold text-sky-500';
+            usernameStatus.className = 'text-[10px] font-bold text-sky-500';
             usernameIcon.innerHTML = '<i class="fas fa-circle-notch fa-spin text-sky-500"></i>';
 
             usernameDebounce = setTimeout(async () => {
@@ -663,26 +1039,26 @@
 
                     if (snap.exists()) {
                         isUsernameAvailable = false;
-                        usernameStatus.textContent = `@${clean} is taken`;
-                        usernameStatus.className = 'text-[11px] font-bold text-rose-500';
+                        usernameStatus.textContent = 'Taken';
+                        usernameStatus.className = 'text-[10px] font-bold text-rose-500';
                         usernameIcon.innerHTML = '<i class="fas fa-times-circle text-rose-500"></i>';
                     } else {
                         isUsernameAvailable = true;
-                        usernameStatus.textContent = `@${clean} is available`;
-                        usernameStatus.className = 'text-[11px] font-bold text-emerald-500';
+                        usernameStatus.textContent = 'Available';
+                        usernameStatus.className = 'text-[10px] font-bold text-emerald-500';
                         usernameIcon.innerHTML = '<i class="fas fa-check-circle text-emerald-500"></i>';
-                        onboardSubmitBtn.disabled = false;
                     }
+                    syncSubmitState();
                 } catch (err) {
-                    usernameStatus.textContent = 'Check failed';
-                    usernameStatus.className = 'text-[11px] font-bold text-rose-500';
+                    usernameStatus.textContent = 'Error';
+                    usernameStatus.className = 'text-[10px] font-bold text-rose-500';
                 }
             }, 350);
         });
 
         document.getElementById('onboarding-form').addEventListener('submit', async (e) => {
             e.preventDefault();
-            if (!currentUser || !isUsernameAvailable) return;
+            if (!currentUser || !isUsernameAvailable || !onboardAgree.checked) return;
 
             const name = onboardName.value.trim();
             const handle = onboardUsername.value.trim().toLowerCase();
@@ -694,14 +1070,16 @@
             onboardSubmitBtn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> Saving...';
             notify('loading', 'Creating account...');
 
+            // Notice: photoURL is intentionally NOT stored
             const profileData = {
                 name,
                 username: handle,
                 email: currentUser.email || '',
-                photoURL: currentUser.photoURL || '',
+                avatar: { ...draftAvatar },
                 scheme: scheme || '',
                 sem: sem || '',
                 branch: branch || '',
+                acceptedTermsAt: Date.now(),
                 createdAt: Date.now()
             };
 
@@ -726,10 +1104,15 @@
             }
         });
 
-        // Dashboard Renderer
+        // ======================================================================
+        // DASHBOARD RENDERER
+        // ======================================================================
         function renderDashboard(user, profile) {
-            document.getElementById('dash-avatar').src = profile.photoURL || user.photoURL || fallbackAvatar(profile.name);
-            document.getElementById('dash-name').textContent = profile.name || user.displayName || 'User';
+            const avatarCfg = normalizeAvatar(profile.avatar, profile.username || profile.name);
+            document.getElementById('dash-cover-banner').style.background = getBgCss(avatarCfg.bg);
+            renderAvatarInto(document.getElementById('dash-avatar-box'), avatarCfg, profile.name);
+
+            document.getElementById('dash-name').textContent = profile.name || 'User';
             document.getElementById('dash-username').textContent = profile.username;
             document.getElementById('dash-email').textContent = user.email || '';
 
@@ -740,12 +1123,17 @@
             if (profile.branch) tags.push(`<span class="px-2.5 py-1 rounded-lg bg-purple-50 text-[11px] font-extrabold text-purple-600">${escapeHTML(profile.branch)}</span>`);
 
             if (tags.length === 0) {
-                tags.push(`<button id="add-acad-prompt" class="px-2.5 py-1 rounded-lg border border-dashed border-indigo-400/60 text-[11px] font-bold text-indigo-600 hover:bg-indigo-50 transition">+ Add Semester & Branch</button>`);
+                tags.push(`<button id="add-acad-prompt" class="px-3 py-1 rounded-lg border border-dashed border-indigo-400/70 text-[11px] font-bold text-indigo-600 hover:bg-indigo-50 transition">+ Add Semester & Branch</button>`);
             }
             badgesEl.innerHTML = tags.join('');
 
             const addPrompt = document.getElementById('add-acad-prompt');
-            if (addPrompt) addPrompt.addEventListener('click', openEditModal);
+            if (addPrompt) addPrompt.addEventListener('click', () => openStudioModal('dashboard', 'profile'));
+
+            if (profile.createdAt) {
+                const joined = new Date(profile.createdAt).toLocaleDateString('en-IN', { month: 'short', year: 'numeric' });
+                document.getElementById('dash-joined-date').textContent = `Joined ${joined}`;
+            }
 
             const mainBtn = document.getElementById('dash-sync-main-btn');
             mainBtn.href = latestGoogleIdToken
@@ -759,7 +1147,6 @@
             notify('success', `Copied @${currentProfile.username}`);
         });
 
-        // Latest Updates Feed
         async function loadNotices() {
             const listEl = document.getElementById('dash-notices-list');
             try {
@@ -791,21 +1178,149 @@
             }
         }
 
-        // Edit Profile Modal
-        const editModal = document.getElementById('edit-modal');
-        function openEditModal() {
-            if (!currentProfile) return;
-            document.getElementById('edit-name').value = currentProfile.name || '';
-            document.getElementById('edit-scheme').value = currentProfile.scheme || '';
-            document.getElementById('edit-sem').value = currentProfile.sem || '';
-            document.getElementById('edit-branch').value = currentProfile.branch || '';
-            editModal.classList.remove('hidden');
-        }
-        document.getElementById('open-edit-modal-btn').addEventListener('click', openEditModal);
-        document.getElementById('close-edit-modal-btn').addEventListener('click', () => editModal.classList.add('hidden'));
-        editModal.addEventListener('click', (e) => { if (e.target === editModal) editModal.classList.add('hidden'); });
+        // ======================================================================
+        // AVATAR STUDIO & EDIT PROFILE MODAL
+        // ======================================================================
+        const studioModal = document.getElementById('studio-modal');
+        const studioTabsBar = document.getElementById('studio-tabs-bar');
+        const tabAvatarBtn = document.getElementById('tab-avatar-btn');
+        const tabProfileBtn = document.getElementById('tab-profile-btn');
+        const panelAvatar = document.getElementById('panel-avatar-studio');
+        const panelProfile = document.getElementById('edit-profile-form');
+        const studioSeedInput = document.getElementById('studio-seed-input');
+        const studioApplyBtn = document.getElementById('studio-apply-avatar-btn');
 
-        document.getElementById('edit-profile-form').addEventListener('submit', async (e) => {
+        function switchStudioTab(tab) {
+            const isAvatar = tab === 'avatar';
+            tabAvatarBtn.dataset.active = String(isAvatar);
+            tabProfileBtn.dataset.active = String(!isAvatar);
+            panelAvatar.classList.toggle('hidden', !isAvatar);
+            panelProfile.classList.toggle('hidden', isAvatar);
+            document.getElementById('studio-modal-title').textContent = isAvatar ? 'Avatar Studio' : 'Edit Profile';
+        }
+
+        function renderStudioControls() {
+            const activeName = studioContext === 'onboarding'
+                ? onboardName.value
+                : (currentProfile?.name || 'User');
+
+            renderAvatarInto(document.getElementById('studio-avatar-preview'), draftAvatar, activeName);
+            studioSeedInput.value = draftAvatar.seed;
+
+            // Style Grid
+            const styleGrid = document.getElementById('studio-style-grid');
+            styleGrid.innerHTML = AVATAR_STYLES.map(s => `
+                <button type="button" data-style="${s.id}" data-selected="${draftAvatar.style === s.id}"
+                        class="choice-pill inner-glass py-2 px-2.5 rounded-xl text-[11px] font-extrabold text-slate-700 border border-transparent">
+                    ${s.label}
+                </button>
+            `).join('');
+            styleGrid.querySelectorAll('button').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    draftAvatar.style = btn.dataset.style;
+                    renderStudioControls();
+                });
+            });
+
+            // Background Swatches
+            const bgGrid = document.getElementById('studio-bg-grid');
+            bgGrid.innerHTML = AVATAR_BACKGROUNDS.map(bg => `
+                <button type="button" data-bg="${bg.id}" data-selected="${draftAvatar.bg === bg.id}"
+                        class="kt-swatch" style="background: ${bg.css};" aria-label="${bg.id}"></button>
+            `).join('');
+            bgGrid.querySelectorAll('button').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    draftAvatar.bg = btn.dataset.bg;
+                    renderStudioControls();
+                });
+            });
+
+            // Frame Grid
+            const frameGrid = document.getElementById('studio-frame-grid');
+            frameGrid.innerHTML = AVATAR_FRAMES.map(f => `
+                <button type="button" data-frame="${f.id}" data-selected="${draftAvatar.frame === f.id}"
+                        class="choice-pill inner-glass py-2 rounded-xl text-[11px] font-extrabold text-slate-700 border border-transparent">
+                    ${f.label}
+                </button>
+            `).join('');
+            frameGrid.querySelectorAll('button').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    draftAvatar.frame = btn.dataset.frame;
+                    renderStudioControls();
+                });
+            });
+        }
+
+        function openStudioModal(context, initialTab = 'avatar') {
+            studioContext = context;
+            studioTabsBar.classList.toggle('hidden', context === 'onboarding');
+            studioApplyBtn.textContent = context === 'onboarding' ? 'Use This Avatar' : 'Save Avatar';
+
+            if (context === 'dashboard' && currentProfile) {
+                draftAvatar = { ...normalizeAvatar(currentProfile.avatar, currentProfile.username) };
+                document.getElementById('edit-name').value = currentProfile.name || '';
+                setPillGroupValue('edit-scheme-group', 'edit-scheme', currentProfile.scheme || '');
+                setPillGroupValue('edit-sem-group', 'edit-sem', currentProfile.sem || '');
+                document.getElementById('edit-branch').value = currentProfile.branch || '';
+            }
+
+            renderStudioControls();
+            switchStudioTab(initialTab);
+            studioModal.classList.remove('hidden');
+        }
+
+        tabAvatarBtn.addEventListener('click', () => switchStudioTab('avatar'));
+        tabProfileBtn.addEventListener('click', () => switchStudioTab('profile'));
+
+        document.getElementById('open-edit-modal-btn').addEventListener('click', () => openStudioModal('dashboard', 'profile'));
+        document.getElementById('open-avatar-studio-btn').addEventListener('click', () => openStudioModal('dashboard', 'avatar'));
+        document.getElementById('dash-avatar-trigger').addEventListener('click', () => openStudioModal('dashboard', 'avatar'));
+        document.getElementById('close-studio-modal-btn').addEventListener('click', () => studioModal.classList.add('hidden'));
+        studioModal.addEventListener('click', (e) => { if (e.target === studioModal) studioModal.classList.add('hidden'); });
+
+        document.getElementById('studio-shuffle-btn').addEventListener('click', () => {
+            const styles = AVATAR_STYLES.filter(s => s.id !== 'monogram');
+            draftAvatar.style = styles[Math.floor(Math.random() * styles.length)].id;
+            draftAvatar.seed = randomSeed();
+            draftAvatar.bg = AVATAR_BACKGROUNDS[Math.floor(Math.random() * AVATAR_BACKGROUNDS.length)].id;
+            renderStudioControls();
+        });
+
+        studioSeedInput.addEventListener('input', () => {
+            draftAvatar.seed = studioSeedInput.value.trim() || 'ktu';
+            const activeName = studioContext === 'onboarding' ? onboardName.value : (currentProfile?.name || 'User');
+            renderAvatarInto(document.getElementById('studio-avatar-preview'), draftAvatar, activeName);
+        });
+
+        studioApplyBtn.addEventListener('click', async () => {
+            if (studioContext === 'onboarding') {
+                renderAvatarInto(document.getElementById('onboard-avatar-preview'), draftAvatar, onboardName.value);
+                renderOnboardSwatchBar();
+                studioModal.classList.add('hidden');
+                notify('success', 'Avatar updated');
+                return;
+            }
+
+            if (!currentUser) return;
+            studioApplyBtn.disabled = true;
+            studioApplyBtn.textContent = 'Saving...';
+
+            try {
+                await update(ref(db, `users/${currentUser.uid}`), { avatar: { ...draftAvatar } });
+                currentProfile.avatar = { ...draftAvatar };
+                renderDashboard(currentUser, currentProfile);
+                studioModal.classList.add('hidden');
+                notify('success', 'Avatar saved');
+            } catch (err) {
+                notify('error', 'Failed to save avatar');
+            } finally {
+                studioApplyBtn.disabled = false;
+                studioApplyBtn.textContent = 'Save Avatar';
+            }
+        });
+
+        // Save Profile Details
+        panelProfile.addEventListener('submit', async (e) => {
             e.preventDefault();
             if (!currentUser) return;
 
@@ -824,7 +1339,7 @@
                 await update(ref(db, `users/${currentUser.uid}`), patch);
                 currentProfile = { ...currentProfile, ...patch };
                 renderDashboard(currentUser, currentProfile);
-                editModal.classList.add('hidden');
+                studioModal.classList.add('hidden');
                 notify('success', 'Profile updated');
             } catch (err) {
                 notify('error', 'Failed to update profile');
