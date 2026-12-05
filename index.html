@@ -9,18 +9,11 @@
     <meta name="description" content="Sign in to your Kerala Timetable account to sync your KTU semester, branch, saved subjects, and student dashboard.">
     <meta name="robots" content="noindex, nofollow">
     
-    <!-- Make sure tailwind-local.js is in the root of your account repo -->
-    <script src="/tailwind-local.js"></script>
+    <!-- Shared assets directly from main domain -->
+    <script src="https://keralatimetable.in/tailwind-local.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     
-    <script>
-        // Apply saved theme immediately to prevent flash
-        if (localStorage.getItem('kt_theme') === 'dark') {
-            document.documentElement.classList.add('dark');
-        }
-    </script>
-
     <style>
         body { font-family: 'Plus Jakarta Sans', sans-serif; overflow-x: hidden; }
         .bg-mesh {
@@ -30,211 +23,29 @@
                 radial-gradient(at 100% 0%, rgba(168, 85, 247, 0.09) 0px, transparent 48%),
                 radial-gradient(at 50% 100%, rgba(56, 189, 248, 0.08) 0px, transparent 55%);
         }
-
-        /* OpenBlast Specular Glass System (Light Mode) */
-        html:not(.dark) .real-glass {
-            background-color: rgba(255, 255, 255, 0.56);
-            background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0) 50%);
-            -webkit-backdrop-filter: saturate(190%) blur(26px);
-            backdrop-filter: saturate(190%) blur(26px);
-            box-shadow:
-                inset 1.5px 1.5px 0 -0.5px #fffffff2,
-                inset -1.5px -1.5px 0 -0.5px #fff9,
-                inset 0 0 0 0.5px #00000014,
-                inset 0 0 14px #fff3,
-                0 14px 44px rgba(15, 23, 42, 0.10);
-        }
-
-        html:not(.dark) .result-glass {
-            background-color: rgba(255, 255, 255, 0.64);
-            background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.38) 0%, rgba(255, 255, 255, 0) 55%);
-            -webkit-backdrop-filter: saturate(190%) blur(18px);
-            backdrop-filter: saturate(190%) blur(18px);
-            box-shadow:
-                inset 1.5px 1.5px 0 -0.5px #fffffff2,
-                inset -1.5px -1.5px 0 -0.5px #fff9,
-                inset 0 0 0 0.5px #00000014,
-                inset 0 0 14px #fff3,
-                0 10px 28px -6px rgba(15, 23, 42, 0.08);
-            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, background-color 0.2s ease;
-        }
-        html:not(.dark) .result-glass:hover {
-            transform: translate3d(0, -3px, 0);
-            background-color: rgba(255, 255, 255, 0.86);
-            box-shadow:
-                inset 1.5px 1.5px 0 -0.5px #ffffff,
-                inset 0 0 0 1px rgba(79, 70, 229, 0.32),
-                0 16px 32px -8px rgba(79, 70, 229, 0.14);
-        }
-
-        html:not(.dark) .inner-glass {
-            background-color: rgba(255, 255, 255, 0.58);
-            box-shadow:
-                inset 1.5px 1.5px 0 -0.5px #fffffff2,
-                inset -1.5px -1.5px 0 -0.5px #fff9,
-                inset 0 0 0 0.5px #00000014;
-            transition: all 0.25s ease;
-        }
-        html:not(.dark) .inner-glass:focus {
-            background-color: #ffffff;
-            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.16), inset 0 0 0 1px #6366f1;
-            outline: none;
-        }
-
-        .kt-frosted-header {
-            background-color: rgba(248, 250, 252, 0.68);
-            -webkit-backdrop-filter: saturate(185%) blur(22px);
-            backdrop-filter: saturate(185%) blur(22px);
-            box-shadow:
-                inset 1.5px 1.5px 0 -0.5px #fffffff2,
-                inset -1.5px -1.5px 0 -0.5px #fff9,
-                inset 0 0 0 0.5px #00000014,
-                0 12px 32px rgba(15, 23, 42, 0.08);
-        }
-
-        /* 120FPS Dark Mode Engine (Matches components.js) */
-        html.dark, html.dark body.bg-mesh {
-            background-color: #060913 !important;
-            background-image:
-                radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.14) 0px, transparent 48%),
-                radial-gradient(at 100% 0%, rgba(16, 185, 129, 0.09) 0px, transparent 48%),
-                radial-gradient(at 50% 100%, rgba(99, 102, 241, 0.10) 0px, transparent 55%) !important;
-            color: #f1f5f9 !important;
-        }
-        html.dark .kt-frosted-header {
-            background-color: rgba(15, 23, 42, 0.72) !important;
-            box-shadow:
-                inset 1.5px 1.5px 0 -0.5px #ffffff38,
-                inset -1.5px -1.5px 0 -0.5px #ffffff1a,
-                0 14px 36px rgba(0, 0, 0, 0.55) !important;
-        }
-        html.dark .real-glass {
-            background: linear-gradient(145deg, rgba(22, 28, 46, 0.88) 0%, rgba(12, 16, 28, 0.92) 100%) !important;
-            backdrop-filter: none !important;
-            box-shadow:
-                inset 1.5px 1.5px 0 -0.5px #ffffff40,
-                inset -1.5px -1.5px 0 -0.5px #ffffff1f,
-                0 16px 40px -8px rgba(0, 0, 0, 0.65) !important;
-        }
-        html.dark .result-glass {
-            background: linear-gradient(145deg, rgba(24, 32, 52, 0.88) 0%, rgba(13, 19, 34, 0.94) 100%) !important;
-            backdrop-filter: none !important;
-            box-shadow:
-                inset 1.5px 1.5px 0 -0.5px #ffffff38,
-                inset -1.5px -1.5px 0 -0.5px #ffffff1a,
-                0 10px 26px -6px rgba(0, 0, 0, 0.55) !important;
-        }
-        html.dark .result-glass:hover {
-            transform: translate3d(0, -3px, 0);
-            background: linear-gradient(145deg, rgba(30, 40, 66, 0.94) 0%, rgba(17, 25, 44, 0.98) 100%) !important;
-            box-shadow:
-                inset 1.5px 1.5px 0 -0.5px #ffffff66,
-                inset -1.5px -1.5px 0 -0.5px #6366f166,
-                0 16px 32px -6px rgba(0, 0, 0, 0.72) !important;
-        }
-        html.dark .inner-glass {
-            background-color: rgba(9, 14, 26, 0.92) !important;
-            border: 1.5px solid rgba(255, 255, 255, 0.14) !important;
-            color: #f8fafc !important;
-        }
-        html.dark .inner-glass:focus {
-            border-color: #6366f1 !important;
-            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.22) !important;
-            outline: none;
-        }
-        html.dark select option { background-color: #0f172a; color: #f8fafc; }
-        html.dark .ambient-orb { display: none !important; }
-        html.dark .text-slate-900 { color: #ffffff !important; }
-        html.dark .text-slate-800 { color: #f1f5f9 !important; }
-        html.dark .text-slate-700 { color: #e2e8f0 !important; }
-        html.dark .text-slate-600 { color: #cbd5e1 !important; }
-        html.dark .text-slate-500 { color: #94a3b8 !important; }
-
-        /* ColorOS Live Capsule */
-        #coloros-live-capsule {
-            position: fixed;
-            top: 4.8rem;
-            left: 50%;
-            z-index: 90;
-            height: 38px;
-            border-radius: 9999px;
-            transform: translate3d(-50%, -10px, 0) scale(0.85);
-            opacity: 0;
-            pointer-events: none;
-            background: rgba(18, 18, 22, 0.88);
-            backdrop-filter: blur(16px) saturate(190%);
-            -webkit-backdrop-filter: blur(16px) saturate(190%);
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            color: #ffffff;
-            box-shadow: inset 1px 1px 0 rgba(255,255,255,0.35), 0 16px 36px -8px rgba(0, 0, 0, 0.5);
-            transition: transform 0.38s cubic-bezier(0.22, 1.25, 0.36, 1), opacity 0.25s ease;
-        }
-        #coloros-live-capsule.capsule-show {
-            transform: translate3d(-50%, 0, 0) scale(1);
-            opacity: 1;
-        }
-
-        /* Animations */
         @keyframes fadeUpEntry {
             0% { opacity: 0; transform: translateY(16px); }
             100% { opacity: 1; transform: translateY(0); }
         }
         .animate-fade-up { animation: fadeUpEntry 0.48s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-
-        .pill-btn-active {
-            background: linear-gradient(135deg, #4f46e5, #6366f1) !important;
-            color: #ffffff !important;
-            border-color: transparent !important;
-            box-shadow: 0 6px 16px -4px rgba(79, 70, 229, 0.45);
-        }
     </style>
 </head>
 
 <body class="bg-mesh text-slate-800 antialiased flex flex-col min-h-screen relative">
 
-    <!-- ColorOS Live Capsule -->
-    <div id="coloros-live-capsule" class="px-4 flex items-center gap-2.5 text-xs font-extrabold whitespace-nowrap">
-        <span id="capsule-icon"></span>
-        <span id="capsule-text" class="tracking-tight"></span>
-    </div>
+    <!-- Exact components.js Liquid Glass Top Bar mounts here -->
+    <div id="navigation-container" class="relative z-50"></div>
 
-    <!-- Ambient Orbs (Light Mode) -->
+    <!-- Ambient Orbs (Auto-handled in Dark Mode by components.js) -->
     <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
         <div class="ambient-orb absolute top-10 -left-20 w-72 h-72 md:w-96 md:h-96 bg-indigo-400/40 rounded-full mix-blend-multiply filter blur-[80px]"></div>
         <div class="ambient-orb absolute bottom-10 -right-20 w-80 h-80 md:w-[28rem] md:h-[28rem] bg-purple-400/35 rounded-full mix-blend-multiply filter blur-[90px]"></div>
     </div>
 
-    <!-- Sticky Liquid Glass Top Header -->
-    <div class="sticky top-0 z-50 w-full px-2 sm:px-4 pt-2">
-        <header class="kt-frosted-header max-w-5xl mx-auto rounded-[20px] px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
-            <a href="https://keralatimetable.in" class="flex items-center gap-2.5 hover:opacity-85 transition min-w-0">
-                <div class="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-black text-sm shadow-sm shrink-0">K</div>
-                <div class="leading-none truncate">
-                    <span class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900">Kerala <span class="text-indigo-600">Timetable</span></span>
-                    <span class="hidden sm:inline-block ml-1.5 text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-300">Account</span>
-                </div>
-            </a>
-
-            <div class="flex items-center gap-2 shrink-0">
-                <a href="https://keralatimetable.in" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold text-slate-600 hover:text-indigo-600 hover:bg-white/60 dark:hover:bg-white/10 transition">
-                    <i class="fas fa-arrow-left text-[10px]"></i> Main Site
-                </a>
-                <button id="theme-toggle-btn" aria-label="Toggle Theme" class="w-9 h-9 rounded-full flex items-center justify-center bg-slate-200/70 dark:bg-white/10 text-slate-700 dark:text-amber-300 hover:scale-105 active:scale-95 transition">
-                    <i id="theme-icon" class="fas fa-moon text-xs"></i>
-                </button>
-                <button id="header-signout-btn" class="hidden items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold bg-rose-500/10 text-rose-600 dark:text-rose-400 hover:bg-rose-500 hover:text-white transition active:scale-95">
-                    <i class="fas fa-sign-out-alt text-[11px]"></i> <span class="hidden sm:inline">Sign Out</span>
-                </button>
-            </div>
-        </header>
-    </div>
-
     <!-- Main Container -->
     <main class="flex-grow flex items-center justify-center w-full px-4 py-8 sm:py-12 relative z-10">
 
-        <!-- ======================================================= -->
-        <!-- VIEW 0: LOADING STATE                                   -->
-        <!-- ======================================================= -->
+        <!-- VIEW 0: LOADING -->
         <section id="view-loading" class="text-center py-16">
             <div class="w-12 h-12 rounded-2xl real-glass mx-auto flex items-center justify-center text-indigo-600 mb-3">
                 <i class="fas fa-circle-notch fa-spin text-xl"></i>
@@ -242,9 +53,7 @@
             <p class="text-xs font-bold text-slate-500 tracking-wide uppercase">Syncing your KTU Hub...</p>
         </section>
 
-        <!-- ======================================================= -->
-        <!-- VIEW 1: GOOGLE-ONLY LOGIN / SIGNUP                      -->
-        <!-- ======================================================= -->
+        <!-- VIEW 1: GOOGLE-ONLY LOGIN / SIGNUP -->
         <section id="view-login" class="hidden w-full max-w-md animate-fade-up">
             <div class="real-glass rounded-[2rem] p-8 sm:p-10 text-center">
                 <div class="inline-flex items-center justify-center w-16 h-16 bg-white/80 dark:bg-white/10 rounded-2xl mb-5 text-indigo-600 dark:text-indigo-400 shadow-sm border border-white/60 dark:border-white/10">
@@ -256,7 +65,7 @@
                     One account for your KTU timetables, saved notes, activity points, and Q&A Hub.
                 </p>
 
-                <button id="google-login-btn" class="mt-8 w-full bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 border border-slate-200 dark:border-white/15 text-slate-800 dark:text-white font-extrabold py-4 px-6 rounded-2xl shadow-sm transition-all transform hover:-translate-y-0.5 active:scale-[0.98] flex items-center justify-center gap-3">
+                <button id="google-login-btn" class="mt-8 w-full bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 font-extrabold py-4 px-6 rounded-2xl shadow-sm transition-all transform hover:-translate-y-0.5 active:scale-[0.98] flex items-center justify-center gap-3">
                     <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google" class="w-5 h-5">
                     <span>Continue with Google</span>
                 </button>
@@ -269,28 +78,27 @@
             </div>
         </section>
 
-        <!-- ======================================================= -->
-        <!-- VIEW 2: FIRST-TIME ONBOARDING                           -->
-        <!-- ======================================================= -->
+        <!-- VIEW 2: FIRST-TIME ONBOARDING -->
         <section id="view-onboarding" class="hidden w-full max-w-lg animate-fade-up">
             <div class="real-glass rounded-[2rem] p-7 sm:p-9">
-                <div class="flex items-center gap-3.5 mb-6">
-                    <img id="onboard-avatar" src="" alt="Profile" class="w-12 h-12 rounded-2xl object-cover border-2 border-white dark:border-white/20 shadow-sm bg-indigo-100">
-                    <div>
-                        <span class="text-[10px] font-black uppercase tracking-widest text-indigo-600 dark:text-indigo-400">First-Time Setup</span>
-                        <h2 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">Claim your KTU ID</h2>
+                <div class="flex items-center justify-between gap-3 mb-6">
+                    <div class="flex items-center gap-3.5">
+                        <img id="onboard-avatar" src="" alt="Profile" class="w-12 h-12 rounded-2xl object-cover border-2 border-white dark:border-white/20 shadow-sm bg-indigo-100">
+                        <div>
+                            <span class="text-[10px] font-black uppercase tracking-widest text-indigo-600 dark:text-indigo-400">First-Time Setup</span>
+                            <h2 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">Claim your KTU ID</h2>
+                        </div>
                     </div>
+                    <button type="button" class="js-signout-btn text-[11px] font-bold text-rose-500 hover:underline">Switch account</button>
                 </div>
 
                 <form id="onboarding-form" class="space-y-5">
-                    <!-- Display Name -->
                     <div>
                         <label class="block text-[11px] font-black text-slate-600 uppercase tracking-wider mb-1.5 ml-1">Full Name <span class="text-rose-500">*</span></label>
                         <input id="onboard-name" type="text" required maxlength="40" placeholder="Your name"
-                               class="inner-glass w-full text-slate-800 font-bold text-sm rounded-2xl px-4 py-3.5">
+                               class="glass-input inner-glass w-full text-slate-800 font-bold text-sm rounded-2xl px-4 py-3.5">
                     </div>
 
-                    <!-- Unique @username -->
                     <div>
                         <div class="flex items-center justify-between mb-1.5 ml-1 mr-1">
                             <label class="text-[11px] font-black text-slate-600 uppercase tracking-wider">Username <span class="text-rose-500">*</span></label>
@@ -299,22 +107,21 @@
                         <div class="relative">
                             <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-indigo-500 font-black text-base pointer-events-none">@</span>
                             <input id="onboard-username" type="text" required minlength="3" maxlength="20" autocomplete="off" placeholder="your_handle"
-                                   class="inner-glass w-full text-slate-800 font-extrabold text-sm rounded-2xl pl-9 pr-10 py-3.5 lowercase">
+                                   class="glass-input inner-glass w-full text-slate-800 font-extrabold text-sm rounded-2xl pl-9 pr-10 py-3.5 lowercase">
                             <span id="username-icon" class="absolute inset-y-0 right-0 pr-4 flex items-center text-sm"></span>
                         </div>
                     </div>
 
-                    <!-- Optional Academic Profile -->
                     <div class="pt-2 border-t border-slate-200/70 dark:border-white/10">
                         <div class="flex items-center justify-between mb-3 ml-1">
                             <span class="text-[11px] font-black text-slate-600 uppercase tracking-wider">Academic Details</span>
-                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-200/80 dark:bg-white/10 text-slate-500">Optional</span>
+                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-200/80 text-slate-500">Optional</span>
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                             <div>
                                 <label class="block text-[10px] font-bold text-slate-500 mb-1 ml-1">KTU Scheme</label>
-                                <select id="onboard-scheme" class="inner-glass w-full text-slate-800 font-bold text-xs rounded-xl px-3 py-3">
+                                <select id="onboard-scheme" class="glass-input inner-glass w-full text-slate-800 font-bold text-xs rounded-xl px-3 py-3">
                                     <option value="">Skip</option>
                                     <option value="2024">2024 Scheme</option>
                                     <option value="2019">2019 Scheme</option>
@@ -322,7 +129,7 @@
                             </div>
                             <div>
                                 <label class="block text-[10px] font-bold text-slate-500 mb-1 ml-1">Semester</label>
-                                <select id="onboard-sem" class="inner-glass w-full text-slate-800 font-bold text-xs rounded-xl px-3 py-3">
+                                <select id="onboard-sem" class="glass-input inner-glass w-full text-slate-800 font-bold text-xs rounded-xl px-3 py-3">
                                     <option value="">Skip</option>
                                     <option value="S1">S1</option>
                                     <option value="S2">S2</option>
@@ -336,7 +143,7 @@
                             </div>
                             <div>
                                 <label class="block text-[10px] font-bold text-slate-500 mb-1 ml-1">Branch</label>
-                                <select id="onboard-branch" class="inner-glass w-full text-slate-800 font-bold text-xs rounded-xl px-3 py-3">
+                                <select id="onboard-branch" class="glass-input inner-glass w-full text-slate-800 font-bold text-xs rounded-xl px-3 py-3">
                                     <option value="">Skip</option>
                                     <option value="CSE">CSE</option>
                                     <option value="ECE">ECE</option>
@@ -361,19 +168,17 @@
             </div>
         </section>
 
-        <!-- ======================================================= -->
-        <!-- VIEW 3: BENTO STUDENT DASHBOARD                         -->
-        <!-- ======================================================= -->
+        <!-- VIEW 3: BENTO STUDENT DASHBOARD -->
         <section id="view-dashboard" class="hidden w-full max-w-5xl animate-fade-up space-y-5">
 
-            <!-- Row 1: Identity Banner -->
+            <!-- Identity Banner -->
             <div class="real-glass rounded-[2rem] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
                 <div class="flex items-center gap-4 min-w-0">
                     <img id="dash-avatar" src="" alt="Avatar" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border-2 border-white dark:border-white/20 shadow-md shrink-0 bg-indigo-100">
                     <div class="min-w-0">
                         <div class="flex flex-wrap items-center gap-2">
                             <h1 id="dash-name" class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight truncate">Student</h1>
-                            <button id="copy-handle-btn" title="Copy username" class="px-2.5 py-0.5 rounded-full bg-indigo-500/12 dark:bg-indigo-500/25 text-indigo-600 dark:text-indigo-300 text-xs font-extrabold hover:bg-indigo-500 hover:text-white transition">
+                            <button id="copy-handle-btn" title="Copy username" class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-600 text-xs font-extrabold hover:bg-indigo-600 hover:text-white transition">
                                 @<span id="dash-username">handle</span>
                             </button>
                         </div>
@@ -382,33 +187,36 @@
                     </div>
                 </div>
 
-                <div class="flex items-center gap-2.5 shrink-0">
-                    <button id="open-edit-modal-btn" class="px-4 py-2.5 rounded-xl result-glass text-xs font-extrabold text-slate-700 dark:text-slate-200 flex items-center gap-2">
+                <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                    <button id="open-edit-modal-btn" class="px-4 py-2.5 rounded-xl result-glass text-xs font-extrabold text-slate-700 flex items-center gap-2">
                         <i class="fas fa-sliders-h text-indigo-500"></i> Edit Profile
                     </button>
                     <a id="dash-sync-main-btn" href="https://keralatimetable.in/" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-md shadow-indigo-500/25 flex items-center gap-2 transition active:scale-95">
-                        <span>Open Main Hub</span>
+                        <span>Main Hub</span>
                         <i class="fas fa-external-link-alt text-[10px]"></i>
                     </a>
+                    <button type="button" class="js-signout-btn px-3.5 py-2.5 rounded-xl bg-rose-50 text-rose-600 hover:bg-rose-600 hover:text-white text-xs font-extrabold flex items-center gap-1.5 transition active:scale-95">
+                        <i class="fas fa-sign-out-alt text-[11px]"></i> Sign Out
+                    </button>
                 </div>
             </div>
 
-            <!-- Row 2: Bento Grid -->
+            <!-- Bento Grid -->
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
 
-                <!-- Left 2 Cols: Quick Launch Hub -->
+                <!-- Quick Launch Hub -->
                 <div class="lg:col-span-2 real-glass rounded-[2rem] p-6">
                     <div class="flex items-center justify-between mb-4">
                         <div>
                             <h2 class="text-base font-black text-slate-900 tracking-tight">Quick Launch</h2>
                             <p class="text-xs text-slate-500 font-medium">Jump straight into your Kerala Timetable tools</p>
                         </div>
-                        <span class="text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-500/12 text-emerald-600 dark:text-emerald-400">Synced</span>
+                        <span class="text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-600">Synced</span>
                     </div>
 
                     <div class="grid grid-cols-2 sm:grid-cols-3 gap-3.5">
                         <a href="https://keralatimetable.in/timetable.html" class="result-glass rounded-2xl p-4 flex flex-col justify-between gap-4 group">
-                            <div class="w-10 h-10 rounded-xl bg-indigo-500/12 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-base group-hover:scale-110 transition">
+                            <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-base group-hover:scale-110 transition">
                                 <i class="fas fa-calendar-day"></i>
                             </div>
                             <div>
@@ -418,7 +226,7 @@
                         </a>
 
                         <a href="https://keralatimetable.in/notes.html" class="result-glass rounded-2xl p-4 flex flex-col justify-between gap-4 group">
-                            <div class="w-10 h-10 rounded-xl bg-sky-500/12 text-sky-600 dark:text-sky-400 flex items-center justify-center text-base group-hover:scale-110 transition">
+                            <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-base group-hover:scale-110 transition">
                                 <i class="fas fa-book-open"></i>
                             </div>
                             <div>
@@ -428,7 +236,7 @@
                         </a>
 
                         <a href="https://keralatimetable.in/pyq.html" class="result-glass rounded-2xl p-4 flex flex-col justify-between gap-4 group">
-                            <div class="w-10 h-10 rounded-xl bg-purple-500/12 text-purple-600 dark:text-purple-400 flex items-center justify-center text-base group-hover:scale-110 transition">
+                            <div class="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-base group-hover:scale-110 transition">
                                 <i class="fas fa-file-alt"></i>
                             </div>
                             <div>
@@ -438,7 +246,7 @@
                         </a>
 
                         <a href="https://keralatimetable.in/activitypoints.html" class="result-glass rounded-2xl p-4 flex flex-col justify-between gap-4 group">
-                            <div class="w-10 h-10 rounded-xl bg-amber-500/12 text-amber-600 dark:text-amber-400 flex items-center justify-center text-base group-hover:scale-110 transition">
+                            <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-base group-hover:scale-110 transition">
                                 <i class="fas fa-award"></i>
                             </div>
                             <div>
@@ -448,7 +256,7 @@
                         </a>
 
                         <a href="https://keralatimetable.in/doubts.html" class="result-glass rounded-2xl p-4 flex flex-col justify-between gap-4 group">
-                            <div class="w-10 h-10 rounded-xl bg-emerald-500/12 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-base group-hover:scale-110 transition">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-base group-hover:scale-110 transition">
                                 <i class="fas fa-comments"></i>
                             </div>
                             <div>
@@ -458,7 +266,7 @@
                         </a>
 
                         <a href="https://keralatimetable.in/updates.html" class="result-glass rounded-2xl p-4 flex flex-col justify-between gap-4 group">
-                            <div class="w-10 h-10 rounded-xl bg-rose-500/12 text-rose-600 dark:text-rose-400 flex items-center justify-center text-base group-hover:scale-110 transition">
+                            <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center text-base group-hover:scale-110 transition">
                                 <i class="fas fa-bullhorn"></i>
                             </div>
                             <div>
@@ -469,14 +277,14 @@
                     </div>
                 </div>
 
-                <!-- Right Col: Live KTU Alerts Feed -->
+                <!-- Live KTU Alerts Feed -->
                 <div class="real-glass rounded-[2rem] p-6 flex flex-col">
                     <div class="flex items-center justify-between mb-4">
                         <div class="flex items-center gap-2">
                             <span class="w-2.5 h-2.5 rounded-full bg-rose-500 animate-pulse"></span>
                             <h2 class="text-base font-black text-slate-900 tracking-tight">Latest KTU Alerts</h2>
                         </div>
-                        <a href="https://keralatimetable.in/updates.html" class="text-[11px] font-extrabold text-indigo-600 dark:text-indigo-400 hover:underline">View all</a>
+                        <a href="https://keralatimetable.in/updates.html" class="text-[11px] font-extrabold text-indigo-600 hover:underline">View all</a>
                     </div>
 
                     <div id="dash-notices-list" class="space-y-3 flex-grow">
@@ -493,10 +301,10 @@
 
     <!-- Edit Profile Modal -->
     <div id="edit-modal" class="hidden fixed inset-0 z-[80] flex items-center justify-center p-4 bg-slate-900/45 backdrop-blur-sm">
-        <div class="real-glass rounded-[2rem] w-full max-w-md p-6 sm:p-7 animate-fade-up">
+        <div id="notice-modal-content" class="real-glass rounded-[2rem] w-full max-w-md p-6 sm:p-7 animate-fade-up">
             <div class="flex items-center justify-between mb-5">
                 <h3 class="text-lg font-black text-slate-900">Edit Student Profile</h3>
-                <button id="close-edit-modal-btn" class="w-8 h-8 rounded-full bg-slate-200/70 dark:bg-white/10 text-slate-600 dark:text-slate-300 flex items-center justify-center hover:text-rose-500 transition">
+                <button id="close-edit-modal-btn" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center hover:text-rose-500 transition">
                     <i class="fas fa-times text-xs"></i>
                 </button>
             </div>
@@ -504,13 +312,13 @@
             <form id="edit-profile-form" class="space-y-4">
                 <div>
                     <label class="block text-[11px] font-black text-slate-600 uppercase tracking-wider mb-1.5 ml-1">Full Name</label>
-                    <input id="edit-name" type="text" required maxlength="40" class="inner-glass w-full text-slate-800 font-bold text-sm rounded-2xl px-4 py-3">
+                    <input id="edit-name" type="text" required maxlength="40" class="glass-input inner-glass w-full text-slate-800 font-bold text-sm rounded-2xl px-4 py-3">
                 </div>
 
                 <div class="grid grid-cols-3 gap-2.5">
                     <div>
                         <label class="block text-[10px] font-bold text-slate-500 mb-1 ml-1">Scheme</label>
-                        <select id="edit-scheme" class="inner-glass w-full text-slate-800 font-bold text-xs rounded-xl px-2.5 py-3">
+                        <select id="edit-scheme" class="glass-input inner-glass w-full text-slate-800 font-bold text-xs rounded-xl px-2.5 py-3">
                             <option value="">Not set</option>
                             <option value="2024">2024</option>
                             <option value="2019">2019</option>
@@ -518,7 +326,7 @@
                     </div>
                     <div>
                         <label class="block text-[10px] font-bold text-slate-500 mb-1 ml-1">Semester</label>
-                        <select id="edit-sem" class="inner-glass w-full text-slate-800 font-bold text-xs rounded-xl px-2.5 py-3">
+                        <select id="edit-sem" class="glass-input inner-glass w-full text-slate-800 font-bold text-xs rounded-xl px-2.5 py-3">
                             <option value="">Not set</option>
                             <option value="S1">S1</option>
                             <option value="S2">S2</option>
@@ -532,7 +340,7 @@
                     </div>
                     <div>
                         <label class="block text-[10px] font-bold text-slate-500 mb-1 ml-1">Branch</label>
-                        <select id="edit-branch" class="inner-glass w-full text-slate-800 font-bold text-xs rounded-xl px-2.5 py-3">
+                        <select id="edit-branch" class="glass-input inner-glass w-full text-slate-800 font-bold text-xs rounded-xl px-2.5 py-3">
                             <option value="">Not set</option>
                             <option value="CSE">CSE</option>
                             <option value="ECE">ECE</option>
@@ -554,50 +362,16 @@
         </div>
     </div>
 
-    <footer class="mt-auto border-t border-slate-200/60 dark:border-white/10 bg-white/40 dark:bg-slate-950/50 py-5 text-center relative z-10">
+    <footer class="mt-auto border-t border-slate-200/60 bg-white/50 py-5 text-center relative z-10">
         <p class="text-slate-400 text-xs font-semibold">Kerala Timetable Student Hub · Secure Google Authentication</p>
     </footer>
 
-    <!-- UI Helpers (Theme + Capsule) -->
+    <!-- Shared components.js from main domain (Top Bar, Liquid Glass, Dark Mode, Live Capsule) -->
+    <script src="https://keralatimetable.in/components.js?v=15"></script>
     <script>
-        const themeBtn = document.getElementById('theme-toggle-btn');
-        const themeIcon = document.getElementById('theme-icon');
-
-        function syncThemeIcon() {
-            const isDark = document.documentElement.classList.contains('dark');
-            themeIcon.className = isDark ? 'fas fa-sun text-xs text-amber-400' : 'fas fa-moon text-xs text-slate-700';
+        if (typeof loadNavigation === 'function') {
+            loadNavigation('account', '', false);
         }
-        syncThemeIcon();
-
-        themeBtn.addEventListener('click', () => {
-            document.documentElement.classList.toggle('dark');
-            const isDark = document.documentElement.classList.contains('dark');
-            localStorage.setItem('kt_theme', isDark ? 'dark' : 'light');
-            syncThemeIcon();
-            showCapsule(isDark ? 'success' : 'info', isDark ? 'Dark Theme enabled' : 'Light Theme enabled');
-        });
-
-        let capsuleTimer = null;
-        window.showCapsule = function(state, message) {
-            const el = document.getElementById('coloros-live-capsule');
-            const icon = document.getElementById('capsule-icon');
-            const text = document.getElementById('capsule-text');
-            clearTimeout(capsuleTimer);
-
-            const icons = {
-                loading: '<i class="fas fa-circle-notch fa-spin text-sky-400"></i>',
-                success: '<i class="fas fa-check-circle text-emerald-400"></i>',
-                error:   '<i class="fas fa-exclamation-circle text-rose-400"></i>',
-                info:    '<span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span>'
-            };
-            icon.innerHTML = icons[state] || icons.info;
-            text.textContent = message;
-            el.classList.add('capsule-show');
-
-            if (state !== 'loading') {
-                capsuleTimer = setTimeout(() => el.classList.remove('capsule-show'), 3000);
-            }
-        };
     </script>
 
     <!-- Firebase Auth + Realtime Database Logic -->
@@ -606,6 +380,7 @@
         import { getAuth, signInWithPopup, GoogleAuthProvider, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
         import { getDatabase, ref, get, update } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
 
+        // Swap to your keralatimetable-5e155 config if you merged rules into that project
         const firebaseConfig = {
             apiKey: "AIzaSyCQQdEQPqHebt9QCDzWIvZdRUk0g-2dCLs",
             authDomain: "kerala-timetable-db.firebaseapp.com",
@@ -623,31 +398,25 @@
         const db = getDatabase(app);
         const provider = new GoogleAuthProvider();
 
-        // State
+        const notify = (state, msg) => window.KTUFlow?.capsule(state, msg);
+
         let currentUser = null;
         let currentProfile = null;
         let latestGoogleIdToken = null;
         let isUsernameAvailable = false;
         let usernameDebounce = null;
 
-        // Views
         const views = {
             loading: document.getElementById('view-loading'),
             login: document.getElementById('view-login'),
             onboarding: document.getElementById('view-onboarding'),
             dashboard: document.getElementById('view-dashboard')
         };
-        const headerSignOutBtn = document.getElementById('header-signout-btn');
 
         function showView(name) {
-            Object.entries(views).forEach(([key, el]) => {
-                el.classList.toggle('hidden', key !== name);
-            });
-            headerSignOutBtn.classList.toggle('hidden', name === 'login' || name === 'loading');
-            headerSignOutBtn.classList.toggle('inline-flex', name === 'dashboard' || name === 'onboarding');
+            Object.entries(views).forEach(([key, el]) => el.classList.toggle('hidden', key !== name));
         }
 
-        // Safe ?redirect= check (only allows keralatimetable.in origins)
         function getSafeRedirectUrl() {
             const raw = new URLSearchParams(window.location.search).get('redirect');
             if (!raw) return null;
@@ -679,28 +448,28 @@
             return `https://ui-avatars.com/api/?name=${encodeURIComponent(name || 'KTU')}&background=4f46e5&color=fff&bold=true`;
         }
 
-        // 1. Google Login Handler
+        // Google Login
         const googleBtn = document.getElementById('google-login-btn');
         googleBtn.addEventListener('click', async () => {
             const original = googleBtn.innerHTML;
             googleBtn.innerHTML = '<i class="fas fa-circle-notch fa-spin text-indigo-600"></i> <span>Connecting to Google...</span>';
             googleBtn.disabled = true;
-            window.showCapsule('loading', 'Signing in with Google...');
+            notify('loading', 'Signing in with Google...');
 
             try {
                 const result = await signInWithPopup(auth, provider);
                 const cred = GoogleAuthProvider.credentialFromResult(result);
                 latestGoogleIdToken = cred?.idToken || null;
-                window.showCapsule('success', 'Authenticated!');
+                notify('success', 'Authenticated!');
             } catch (err) {
                 console.error(err);
-                window.showCapsule('error', err.code === 'auth/popup-closed-by-user' ? 'Sign-in cancelled' : 'Sign-in failed');
+                notify('error', err.code === 'auth/popup-closed-by-user' ? 'Sign-in cancelled' : 'Sign-in failed');
                 googleBtn.innerHTML = original;
                 googleBtn.disabled = false;
             }
         });
 
-        // 2. Auth State Watcher
+        // Auth State Watcher
         onAuthStateChanged(auth, async (user) => {
             currentUser = user;
             if (!user) {
@@ -723,12 +492,12 @@
                 }
             } catch (err) {
                 console.error("Profile fetch failed:", err);
-                window.showCapsule('error', 'Database access error. Check RTDB rules.');
+                notify('error', 'Database access error. Check RTDB rules.');
                 showView('login');
             }
         });
 
-        // 3. First-Time Onboarding + Live @username Check
+        // First-Time Onboarding + Live @username Check
         const onboardName = document.getElementById('onboard-name');
         const onboardUsername = document.getElementById('onboard-username');
         const usernameStatus = document.getElementById('username-status');
@@ -768,7 +537,7 @@
             usernameDebounce = setTimeout(async () => {
                 try {
                     const snap = await get(ref(db, `usernames/${clean}`));
-                    if (onboardUsername.value !== clean) return; // Ignore stale check
+                    if (onboardUsername.value !== clean) return;
 
                     if (snap.exists()) {
                         isUsernameAvailable = false;
@@ -801,7 +570,7 @@
 
             onboardSubmitBtn.disabled = true;
             onboardSubmitBtn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> Creating your hub...';
-            window.showCapsule('loading', 'Saving your profile...');
+            notify('loading', 'Saving your profile...');
 
             const profileData = {
                 name,
@@ -821,7 +590,7 @@
             try {
                 await update(ref(db), updates);
                 currentProfile = profileData;
-                window.showCapsule('success', `Welcome, @${handle}!`);
+                notify('success', `Welcome, @${handle}!`);
 
                 if (redirectWithTokenIfNeeded()) return;
                 renderDashboard(currentUser, currentProfile);
@@ -829,13 +598,13 @@
                 loadKTUNotices();
             } catch (err) {
                 console.error(err);
-                window.showCapsule('error', 'Username may have been taken. Try another.');
+                notify('error', 'Username may have been taken. Try another.');
                 onboardSubmitBtn.disabled = false;
                 onboardSubmitBtn.innerHTML = '<span>Enter Dashboard</span> <i class="fas fa-arrow-right text-xs"></i>';
             }
         });
 
-        // 4. Dashboard Renderer
+        // Dashboard Renderer
         function renderDashboard(user, profile) {
             document.getElementById('dash-avatar').src = profile.photoURL || user.photoURL || fallbackAvatar(profile.name);
             document.getElementById('dash-name').textContent = profile.name || user.displayName || 'Student';
@@ -844,33 +613,31 @@
 
             const badgesEl = document.getElementById('dash-academic-badges');
             const tags = [];
-            if (profile.scheme) tags.push(`<span class="px-2.5 py-1 rounded-lg bg-slate-200/70 dark:bg-white/10 text-[11px] font-extrabold text-slate-700 dark:text-slate-200">${escapeHTML(profile.scheme)} Scheme</span>`);
-            if (profile.sem) tags.push(`<span class="px-2.5 py-1 rounded-lg bg-indigo-500/12 text-[11px] font-extrabold text-indigo-600 dark:text-indigo-300">${escapeHTML(profile.sem)}</span>`);
-            if (profile.branch) tags.push(`<span class="px-2.5 py-1 rounded-lg bg-purple-500/12 text-[11px] font-extrabold text-purple-600 dark:text-purple-300">${escapeHTML(profile.branch)}</span>`);
+            if (profile.scheme) tags.push(`<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-[11px] font-extrabold text-slate-700">${escapeHTML(profile.scheme)} Scheme</span>`);
+            if (profile.sem) tags.push(`<span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-[11px] font-extrabold text-indigo-600">${escapeHTML(profile.sem)}</span>`);
+            if (profile.branch) tags.push(`<span class="px-2.5 py-1 rounded-lg bg-purple-50 text-[11px] font-extrabold text-purple-600">${escapeHTML(profile.branch)}</span>`);
 
             if (tags.length === 0) {
-                tags.push(`<button id="add-acad-prompt" class="px-2.5 py-1 rounded-lg border border-dashed border-indigo-400/60 text-[11px] font-bold text-indigo-600 dark:text-indigo-400 hover:bg-indigo-500/10 transition">+ Add Semester & Branch</button>`);
+                tags.push(`<button id="add-acad-prompt" class="px-2.5 py-1 rounded-lg border border-dashed border-indigo-400/60 text-[11px] font-bold text-indigo-600 hover:bg-indigo-50 transition">+ Add Semester & Branch</button>`);
             }
             badgesEl.innerHTML = tags.join('');
 
             const addPrompt = document.getElementById('add-acad-prompt');
             if (addPrompt) addPrompt.addEventListener('click', openEditModal);
 
-            // Append auth token to "Open Main Hub" button if available
             const mainBtn = document.getElementById('dash-sync-main-btn');
             mainBtn.href = latestGoogleIdToken
                 ? `https://keralatimetable.in/#kt_auth_token=${encodeURIComponent(latestGoogleIdToken)}`
                 : 'https://keralatimetable.in/';
         }
 
-        // Copy @username
         document.getElementById('copy-handle-btn').addEventListener('click', () => {
             if (!currentProfile?.username) return;
             navigator.clipboard?.writeText(`@${currentProfile.username}`);
-            window.showCapsule('success', `Copied @${currentProfile.username}`);
+            notify('success', `Copied @${currentProfile.username}`);
         });
 
-        // 5. Live KTU Notices Feed (Matches components.js endpoint)
+        // Live KTU Notices Feed
         async function loadKTUNotices() {
             const listEl = document.getElementById('dash-notices-list');
             try {
@@ -890,7 +657,7 @@
 
                 listEl.innerHTML = notices.map(n => `
                     <a href="https://keralatimetable.in/updates.html?id=${encodeURIComponent(n.id)}" class="block p-3.5 rounded-2xl result-glass group">
-                        <p class="text-xs font-extrabold text-slate-800 dark:text-slate-100 line-clamp-2 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition">${escapeHTML(n.title || 'KTU Update')}</p>
+                        <p class="text-xs font-extrabold text-slate-800 line-clamp-2 group-hover:text-indigo-600 transition">${escapeHTML(n.title || 'KTU Update')}</p>
                         <div class="flex items-center justify-between mt-2 text-[10px] font-bold text-slate-400">
                             <span>${escapeHTML(n.date || 'Latest')}</span>
                             <span class="text-indigo-500 flex items-center gap-1">Open <i class="fas fa-arrow-right text-[8px]"></i></span>
@@ -902,7 +669,7 @@
             }
         }
 
-        // 6. Edit Profile Modal
+        // Edit Profile Modal
         const editModal = document.getElementById('edit-modal');
         function openEditModal() {
             if (!currentProfile) return;
@@ -936,20 +703,22 @@
                 currentProfile = { ...currentProfile, ...patch };
                 renderDashboard(currentUser, currentProfile);
                 editModal.classList.add('hidden');
-                window.showCapsule('success', 'Profile updated!');
+                notify('success', 'Profile updated!');
             } catch (err) {
-                window.showCapsule('error', 'Failed to update profile');
+                notify('error', 'Failed to update profile');
             } finally {
                 saveBtn.disabled = false;
                 saveBtn.textContent = 'Save Changes';
             }
         });
 
-        // 7. Sign Out
-        headerSignOutBtn.addEventListener('click', async () => {
-            await signOut(auth);
-            latestGoogleIdToken = null;
-            window.showCapsule('info', 'Signed out');
+        // Sign Out (handles both onboarding & dashboard buttons)
+        document.querySelectorAll('.js-signout-btn').forEach(btn => {
+            btn.addEventListener('click', async () => {
+                await signOut(auth);
+                latestGoogleIdToken = null;
+                notify('amber', 'Signed out');
+            });
         });
     </script>
 </body>
