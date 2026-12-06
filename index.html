@@ -872,7 +872,7 @@
     </footer>
 
     <!-- Shared components.js from main domain -->
-    <script src="https://keralatimetable.in/components.js?v=15"></script>
+    <script src="https://keralatimetable.in/components.js?v=17"></script>
     <script>
         if (typeof loadNavigation === 'function') {
             loadNavigation('account', '', false);
@@ -885,10 +885,9 @@
         import { getAuth, signInWithPopup, GoogleAuthProvider, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
         import { getDatabase, ref, get, update } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
 
-        // Swap to your keralatimetable-5e155 config if you merged rules into that project
         const firebaseConfig = {
             apiKey: "AIzaSyCQQdEQPqHebt9QCDzWIvZdRUk0g-2dCLs",
-            authDomain: "kerala-timetable-db.firebaseapp.com",
+            authDomain: "auth.keralatimetable.in",
             databaseURL: "https://kerala-timetable-db-default-rtdb.asia-southeast1.firebasedatabase.app",
             projectId: "kerala-timetable-db",
             storageBucket: "kerala-timetable-db.firebasestorage.app",
