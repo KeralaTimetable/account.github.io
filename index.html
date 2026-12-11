@@ -179,7 +179,7 @@
                             More than a login.
                         </h2>
                         <p class="text-xs font-medium text-slate-500 mt-2 leading-relaxed">
-                            Track your KTU Activity Points, unlock events &amp; quizzes, get instant circular alerts, and claim your @username.
+                            Sync your KTU Activity Points, unlock events &amp; quizzes, get instant circular alerts, and claim your @username.
                         </p>
                     </div>
 
@@ -188,7 +188,7 @@
                             <span class="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
                                 <i class="fas fa-award text-[11px]"></i>
                             </span>
-                            <span>Activity Points tracker &amp; SFA summaries</span>
+                            <span>Activity Points sync &amp; SFA summaries</span>
                         </div>
                         <div class="flex items-center gap-3 text-xs font-bold text-slate-700">
                             <span class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
@@ -385,6 +385,29 @@
                         </div>
                     </div>
 
+                    <!-- Optional Instant KTU Alerts Toggle -->
+                    <div id="onboard-notify-wrap" class="p-3.5 rounded-2xl inner-glass flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <span id="onboard-notify-icon" class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-sm shrink-0 transition-colors">
+                                <i class="fas fa-bell"></i>
+                            </span>
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-1.5">
+                                    <p class="text-xs font-extrabold text-slate-900">Instant KTU Alerts</p>
+                                    <span class="text-[9px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-500">Optional</span>
+                                </div>
+                                <p id="onboard-notify-sub" class="text-[11px] font-medium text-slate-500 mt-0.5 leading-snug">
+                                    Get notified when new exam timetables &amp; circulars drop.
+                                </p>
+                            </div>
+                        </div>
+
+                        <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                            <input type="checkbox" id="onboard-notify-toggle" class="sr-only peer">
+                            <div class="w-11 h-6 bg-slate-300/90 dark:bg-slate-700 rounded-full peer peer-checked:bg-indigo-600 transition-colors after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:shadow-sm after:transition-transform peer-checked:after:translate-x-5"></div>
+                        </label>
+                    </div>
+
                     <label for="onboard-agree" class="flex items-start gap-3 p-3.5 rounded-2xl inner-glass cursor-pointer select-none">
                         <input id="onboard-agree" type="checkbox" required class="mt-0.5 w-4 h-4 rounded accent-indigo-600 shrink-0 cursor-pointer">
                         <span class="text-xs font-medium text-slate-600 leading-relaxed">
@@ -461,7 +484,7 @@
                 </div>
             </div>
 
-            <!-- 2. Live Member Features Hub (Replaced Coming Soon) -->
+            <!-- 2. Live Member Features Hub -->
             <div class="real-glass rounded-[2.25rem] p-6 sm:p-7">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
                     <div>
@@ -956,11 +979,11 @@
         }
     </script>
 
-    <!-- Firebase Auth + RTDB + Custom Avatar Studio + Data Control -->
+    <!-- Firebase Auth + RTDB + Custom Avatar Studio + Optional Push + Data Control -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
         import { getAuth, signInWithPopup, GoogleAuthProvider, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-        import { getDatabase, ref, get, update, remove } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+        import { getDatabase, ref, get, set, update, remove } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyCQQdEQPqHebt9QCDzWIvZdRUk0g-2dCLs",
@@ -973,6 +996,7 @@
         };
 
         const NOTICES_URL = "https://keralatimetable-5e155-default-rtdb.asia-southeast1.firebasedatabase.app/ktu_notices.json";
+        const VAPID_KEY = "BCXy6JKM4MiYTvrHVYo5eJ1aj2vBwYUtDybZ6HUL_n0VpQhF8bHEY6XlrFidLLJBLyQ_FtJ6LyFGTYfr6WAwLZU";
 
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
@@ -1156,6 +1180,7 @@
         let usernameDebounce = null;
         let draftAvatar = normalizeAvatar(null);
         let studioContext = 'dashboard';
+        let pendingFcmToken = null;
 
         const views = {
             loading: document.getElementById('view-loading'),
@@ -1289,7 +1314,7 @@
         });
 
         // ======================================================================
-        // ONBOARDING FLOW
+        // ONBOARDING FLOW + OPTIONAL PUSH NOTIFICATIONS
         // ======================================================================
         const onboardName = document.getElementById('onboard-name');
         const onboardUsername = document.getElementById('onboard-username');
@@ -1297,6 +1322,64 @@
         const usernameStatus = document.getElementById('username-status');
         const usernameIcon = document.getElementById('username-icon');
         const onboardSubmitBtn = document.getElementById('onboard-submit-btn');
+
+        const notifyWrap = document.getElementById('onboard-notify-wrap');
+        const notifyToggle = document.getElementById('onboard-notify-toggle');
+        const notifySub = document.getElementById('onboard-notify-sub');
+        const notifyIcon = document.getElementById('onboard-notify-icon');
+
+        if (!('Notification' in window) || !('serviceWorker' in navigator)) {
+            notifyWrap?.classList.add('hidden');
+        }
+
+        notifyToggle?.addEventListener('change', async () => {
+            if (!notifyToggle.checked) {
+                pendingFcmToken = null;
+                notifySub.textContent = 'Get notified when new exam timetables & circulars drop.';
+                notifyIcon.className = 'w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-sm shrink-0 transition-colors';
+                return;
+            }
+
+            haptic(8);
+            notifyToggle.disabled = true;
+            notifySub.textContent = 'Requesting permission...';
+
+            try {
+                const permission = await Notification.requestPermission();
+                if (permission !== 'granted') {
+                    notifyToggle.checked = false;
+                    notifySub.textContent = 'Permission not granted — you can still sign up.';
+                    notify('amber', 'Notifications skipped');
+                    return;
+                }
+
+                const { getMessaging, getToken, isSupported } = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-messaging.js");
+                const supported = await isSupported().catch(() => false);
+                if (!supported) throw new Error('FCM unsupported');
+
+                const registration = await navigator.serviceWorker.register('/firebase-messaging-sw.js', { scope: '/' });
+                await navigator.serviceWorker.ready;
+
+                const messaging = getMessaging(app);
+                const token = await getToken(messaging, {
+                    vapidKey: VAPID_KEY,
+                    serviceWorkerRegistration: registration
+                });
+                if (!token) throw new Error('No token');
+
+                pendingFcmToken = token;
+                notifySub.textContent = 'Alerts ready! Will activate when you finish sign up.';
+                notifyIcon.className = 'w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-sm shrink-0 transition-colors';
+                notify('success', 'Alerts ready');
+            } catch (err) {
+                console.error('Signup push error:', err);
+                notifyToggle.checked = false;
+                pendingFcmToken = null;
+                notifySub.textContent = 'Could not enable on this browser — you can skip this.';
+            } finally {
+                notifyToggle.disabled = false;
+            }
+        });
 
         function syncSubmitState() {
             onboardSubmitBtn.disabled = !(isUsernameAvailable && onboardAgree.checked);
@@ -1326,6 +1409,12 @@
             setPillGroupValue('onboard-scheme-group', 'onboard-scheme', '');
             setPillGroupValue('onboard-sem-group', 'onboard-sem', '');
             document.getElementById('onboard-branch').value = '';
+
+            // Reset optional notification toggle
+            pendingFcmToken = null;
+            if (notifyToggle) notifyToggle.checked = false;
+            if (notifySub) notifySub.textContent = 'Get notified when new exam timetables & circulars drop.';
+            if (notifyIcon) notifyIcon.className = 'w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-sm shrink-0 transition-colors';
 
             draftAvatar = normalizeAvatar({
                 style: 'notionists',
@@ -1442,6 +1531,21 @@
             try {
                 await update(ref(db), updates);
                 currentProfile = profileData;
+
+                // Save optional FCM push subscription if user opted in
+                if (pendingFcmToken) {
+                    set(ref(db, `subscribers/${pendingFcmToken}`), {
+                        joinedAt: Date.now(),
+                        sem: sem || '',
+                        branch: branch || '',
+                        username: handle,
+                        source: 'account-signup',
+                        ua: navigator.userAgent.slice(0, 100)
+                    }).catch(() => {});
+
+                    const secureAttr = window.location.protocol === 'https:' ? '; Secure' : '';
+                    document.cookie = `ktu_push_subscribed_v1=1; path=/; domain=.keralatimetable.in; max-age=31536000; SameSite=Lax${secureAttr}`;
+                }
 
                 syncAccountSessionAndReturn(currentUser, currentProfile);
                 notify('success', `Welcome, @${handle}`);
@@ -1630,11 +1734,9 @@
                     if (currentUser) {
                         await remove(ref(db, `users/${currentUser.uid}/activityPoints`));
                     }
-                    // Clear any local copies stored under this origin
                     Object.keys(localStorage).forEach(k => {
                         if (k.startsWith('ktu_activity_points_tracker')) localStorage.removeItem(k);
                     });
-                    // Signal main-domain activity calculator via shared cookie so it also clears on next visit
                     const secureAttr = window.location.protocol === 'https:' ? '; Secure' : '';
                     document.cookie = `ktu_clear_activity_v1=${Date.now()}; path=/; domain=.keralatimetable.in; max-age=86400; SameSite=Lax${secureAttr}`;
                     notify('amber', 'Activity Points data deleted');
