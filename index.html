@@ -4,10 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="google-site-verification" content="cPHgzg8741NBFQ5HszgVIPA3EMrKJLlj7IHcyLGM2Lo" />
+    <meta name="theme-color" content="#eef2ff">
 
     <title>Account | Kerala Timetable</title>
     <meta name="description" content="Sign in or create a Kerala Timetable account.">
     <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" href="https://keralatimetable.in/favicon.png" type="image/png">
 
     <!-- Shared assets from main domain (Class-Based Dark Mode Sync) -->
     <script src="https://keralatimetable.in/tailwind-local.js"
@@ -103,9 +105,7 @@
         }
 
         /* Modal Segmented Tabs */
-        .studio-tab {
-            transition: all 0.2s ease;
-        }
+        .studio-tab { transition: all 0.2s ease; }
         html body .studio-tab[data-active="true"],
         html.dark body .studio-tab[data-active="true"] {
             background: #4f46e5 !important;
@@ -117,70 +117,6 @@
         .banner-pattern {
             background-image: radial-gradient(rgba(255, 255, 255, 0.26) 1px, transparent 1px);
             background-size: 16px 16px;
-        }
-
-        /* Rich Abstract Coming Soon Showcase Card */
-        .kt-abstract-stage {
-            position: relative;
-            overflow: hidden;
-            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 52%, #0f172a 100%) !important;
-            box-shadow:
-                inset 1px 1px 0 rgba(255, 255, 255, 0.22),
-                inset -1px -1px 0 rgba(255, 255, 255, 0.08),
-                0 20px 45px -12px rgba(30, 27, 75, 0.42) !important;
-        }
-        .kt-abstract-orb-1 {
-            position: absolute;
-            top: -45%;
-            right: -12%;
-            width: 300px;
-            height: 300px;
-            border-radius: 9999px;
-            background: radial-gradient(circle, rgba(99, 102, 241, 0.52) 0%, rgba(168, 85, 247, 0.18) 45%, transparent 72%);
-            pointer-events: none;
-        }
-        .kt-abstract-orb-2 {
-            position: absolute;
-            bottom: -55%;
-            left: -10%;
-            width: 280px;
-            height: 280px;
-            border-radius: 9999px;
-            background: radial-gradient(circle, rgba(14, 165, 233, 0.38) 0%, rgba(16, 185, 129, 0.14) 45%, transparent 72%);
-            pointer-events: none;
-        }
-        .kt-abstract-grid {
-            position: absolute;
-            inset: 0;
-            background-image:
-                linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-            background-size: 28px 28px;
-            mask-image: radial-gradient(ellipse at 70% 30%, black 20%, transparent 80%);
-            -webkit-mask-image: radial-gradient(ellipse at 70% 30%, black 20%, transparent 80%);
-            pointer-events: none;
-        }
-        .kt-tease-tile {
-            background: rgba(255, 255, 255, 0.06) !important;
-            border: 1px solid rgba(255, 255, 255, 0.12) !important;
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease;
-        }
-        .kt-tease-tile:hover {
-            transform: translateY(-2px);
-            background: rgba(255, 255, 255, 0.10) !important;
-            border-color: rgba(165, 180, 252, 0.38) !important;
-        }
-        .kt-early-btn {
-            background: rgba(255, 255, 255, 0.12) !important;
-            border: 1px solid rgba(255, 255, 255, 0.22) !important;
-            color: #ffffff !important;
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-        }
-        .kt-early-btn:hover:not(:disabled) {
-            background: rgba(255, 255, 255, 0.22) !important;
         }
     </style>
 </head>
@@ -243,22 +179,22 @@
                             More than a login.
                         </h2>
                         <p class="text-xs font-medium text-slate-500 mt-2 leading-relaxed">
-                            Unlock member-only online quizzes, save your semester setup across devices, and claim your @username.
+                            Track your KTU Activity Points, unlock events &amp; quizzes, get instant circular alerts, and claim your @username.
                         </p>
                     </div>
 
                     <div class="space-y-3 mt-8">
                         <div class="flex items-center gap-3 text-xs font-bold text-slate-700">
                             <span class="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
-                                <i class="fas fa-bolt text-[11px]"></i>
+                                <i class="fas fa-award text-[11px]"></i>
                             </span>
-                            <span>Member-only online quizzes &amp; certificates</span>
+                            <span>Activity Points tracker &amp; SFA summaries</span>
                         </div>
                         <div class="flex items-center gap-3 text-xs font-bold text-slate-700">
                             <span class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
-                                <i class="fas fa-cloud text-[11px]"></i>
+                                <i class="fas fa-bell text-[11px]"></i>
                             </span>
-                            <span>Cloud-synced semester &amp; study tools</span>
+                            <span>Instant KTU circular &amp; timetable alerts</span>
                         </div>
                         <div class="flex items-center gap-3 text-xs font-bold text-slate-700">
                             <span class="w-8 h-8 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center shrink-0">
@@ -271,7 +207,6 @@
 
                 <!-- Right Auth Card -->
                 <div class="lg:col-span-7 p-7 sm:p-10 flex flex-col justify-center">
-                    <!-- Continuity Hint if user arrived from Doubts / Quizzes / Events -->
                     <div id="login-return-hint" class="hidden mb-5 px-3.5 py-2.5 rounded-2xl bg-indigo-50 dark:bg-indigo-500/15 border border-indigo-200/80 dark:border-indigo-400/25 flex items-center gap-2.5 text-xs font-bold text-indigo-700 dark:text-indigo-200">
                         <i class="fas fa-arrow-turn-up -rotate-90 text-indigo-500 shrink-0"></i>
                         <span id="login-return-hint-text">Sign in to continue where you left off.</span>
@@ -311,12 +246,12 @@
                     <!-- Mobile Mini Feature Row -->
                     <div class="grid grid-cols-3 gap-2 mt-6 pt-5 border-t border-slate-200/70 dark:border-white/10 lg:hidden text-center">
                         <div class="p-2.5 rounded-xl inner-glass">
-                            <i class="fas fa-bolt text-indigo-500 text-xs mb-1"></i>
-                            <p class="text-[10px] font-bold text-slate-600 leading-tight">Live Quizzes</p>
+                            <i class="fas fa-award text-indigo-500 text-xs mb-1"></i>
+                            <p class="text-[10px] font-bold text-slate-600 leading-tight">Activity Pts</p>
                         </div>
                         <div class="p-2.5 rounded-xl inner-glass">
-                            <i class="fas fa-cloud text-emerald-500 text-xs mb-1"></i>
-                            <p class="text-[10px] font-bold text-slate-600 leading-tight">Cloud Sync</p>
+                            <i class="fas fa-bell text-emerald-500 text-xs mb-1"></i>
+                            <p class="text-[10px] font-bold text-slate-600 leading-tight">Live Alerts</p>
                         </div>
                         <div class="p-2.5 rounded-xl inner-glass">
                             <i class="fas fa-user-shield text-purple-500 text-xs mb-1"></i>
@@ -340,7 +275,6 @@
         <!-- ======================================================= -->
         <section id="view-onboarding" class="hidden w-full max-w-xl animate-fade-up">
             <div class="real-glass rounded-[2.25rem] p-6 sm:p-9">
-                <!-- Continuity Hint on Onboarding -->
                 <div id="onboard-return-hint" class="hidden mb-5 px-3.5 py-2.5 rounded-2xl bg-indigo-50 dark:bg-indigo-500/15 border border-indigo-200/80 dark:border-indigo-400/25 flex items-center gap-2.5 text-xs font-bold text-indigo-700 dark:text-indigo-200">
                     <i class="fas fa-sparkles text-indigo-500 shrink-0"></i>
                     <span id="onboard-return-hint-text">Finish setting up your @username to return automatically.</span>
@@ -375,13 +309,11 @@
                         </div>
                     </div>
 
-                    <!-- Quick Color Swatch Bar -->
                     <div id="onboard-swatch-bar" class="flex items-center justify-center sm:justify-start gap-2 mt-4 pt-3.5 border-t border-slate-200/60 dark:border-white/10 flex-wrap"></div>
                 </div>
 
                 <form id="onboarding-form" class="space-y-5">
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <!-- Name -->
                         <div>
                             <label for="onboard-name" class="block text-[11px] font-extrabold text-slate-600 uppercase tracking-wider mb-1.5 ml-1">
                                 Name <span class="text-rose-500">*</span>
@@ -390,7 +322,6 @@
                                    class="glass-input inner-glass w-full text-slate-800 font-bold text-sm rounded-2xl px-4 py-3.5">
                         </div>
 
-                        <!-- Unique @username -->
                         <div>
                             <div class="flex items-center justify-between mb-1.5 px-1">
                                 <label for="onboard-username" class="text-[11px] font-extrabold text-slate-600 uppercase tracking-wider">
@@ -407,7 +338,6 @@
                         </div>
                     </div>
 
-                    <!-- Optional Academic Details -->
                     <div class="pt-4 border-t border-slate-200/70 dark:border-white/10 space-y-4">
                         <div class="flex items-center justify-between px-1">
                             <span class="text-[11px] font-extrabold text-slate-600 uppercase tracking-wider">Academic Details</span>
@@ -455,7 +385,6 @@
                         </div>
                     </div>
 
-                    <!-- Privacy & Terms Consent -->
                     <label for="onboard-agree" class="flex items-start gap-3 p-3.5 rounded-2xl inner-glass cursor-pointer select-none">
                         <input id="onboard-agree" type="checkbox" required class="mt-0.5 w-4 h-4 rounded accent-indigo-600 shrink-0 cursor-pointer">
                         <span class="text-xs font-medium text-slate-600 leading-relaxed">
@@ -480,9 +409,8 @@
         <!-- ======================================================= -->
         <section id="view-dashboard" class="hidden w-full max-w-5xl animate-fade-up space-y-5">
 
-            <!-- 1. Rich Profile Cover Card (Zero Overlap on Mobile & Desktop) -->
+            <!-- 1. Rich Profile Cover Card -->
             <div class="real-glass rounded-[2.25rem] overflow-hidden">
-                <!-- Dynamic Cover Banner Matching Avatar Gradient -->
                 <div id="dash-cover-banner" class="h-24 sm:h-28 w-full relative overflow-hidden" style="background: linear-gradient(135deg, #6366f1, #8b5cf6);">
                     <div class="absolute inset-0 banner-pattern opacity-70"></div>
                     <div class="absolute top-3.5 right-4">
@@ -492,9 +420,7 @@
                     </div>
                 </div>
 
-                <!-- Profile Body -->
                 <div class="px-5 sm:px-8 pb-6 sm:pb-7">
-                    <!-- Row 1: ONLY the Avatar overlaps the banner; buttons sit cleanly below -->
                     <div class="flex items-end justify-between gap-3">
                         <button type="button" id="dash-avatar-trigger" title="Customize avatar" class="relative z-10 -mt-11 sm:-mt-12 group shrink-0 focus:outline-none">
                             <div id="dash-avatar-box" class="kt-avatar-box kt-avatar-frame-glass w-20 h-20 sm:w-24 sm:h-24 rounded-[1.5rem] group-hover:scale-[1.03]"></div>
@@ -504,7 +430,7 @@
                         </button>
 
                         <div class="flex items-center gap-2 pt-3 shrink-0">
-                            <button id="open-edit-modal-btn" class="px-3.5 py-2 rounded-xl result-glass text-xs font-extrabold text-slate-700 flex items-center gap-1.5">
+                            <button id="open-edit-modal-btn" class="px-3.5 py-2 rounded-xl result-glass text-xs font-extrabold text-slate-700 flex items-center gap-1.5 active:scale-95">
                                 <i class="fas fa-sliders-h text-[11px] text-indigo-500"></i> <span>Edit</span>
                             </button>
                             <a id="dash-sync-main-btn" href="https://keralatimetable.in/" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-md shadow-indigo-500/20 flex items-center gap-1.5 transition active:scale-95">
@@ -518,18 +444,16 @@
                         </div>
                     </div>
 
-                    <!-- Row 2: Name, @handle, and Email cleanly below the avatar -->
                     <div class="mt-3.5 min-w-0">
                         <div class="flex flex-wrap items-center gap-2">
                             <h1 id="dash-name" class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">User</h1>
-                            <button id="copy-handle-btn" title="Copy username" class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-600 text-xs font-extrabold hover:bg-indigo-600 hover:text-white transition">
+                            <button id="copy-handle-btn" title="Copy username" class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-600 text-xs font-extrabold hover:bg-indigo-600 hover:text-white transition active:scale-95">
                                 @<span id="dash-username">handle</span>
                             </button>
                         </div>
                         <p id="dash-email" class="text-xs font-medium text-slate-500 mt-1 truncate"></p>
                     </div>
 
-                    <!-- Row 3: Academic & Member Badges -->
                     <div class="mt-5 pt-4 border-t border-slate-200/60 dark:border-white/10 flex flex-wrap items-center justify-between gap-3">
                         <div id="dash-academic-badges" class="flex flex-wrap items-center gap-2"></div>
                         <span id="dash-joined-date" class="text-[11px] font-bold text-slate-400"></span>
@@ -537,78 +461,81 @@
                 </div>
             </div>
 
-            <!-- 2. Rich Abstract "Coming Soon" Member Perks Teaser -->
-            <div class="kt-abstract-stage rounded-[2.25rem] p-6 sm:p-7 text-white">
-                <div class="kt-abstract-orb-1"></div>
-                <div class="kt-abstract-orb-2"></div>
-                <div class="kt-abstract-grid"></div>
+            <!-- 2. Live Member Features Hub (Replaced Coming Soon) -->
+            <div class="real-glass rounded-[2.25rem] p-6 sm:p-7">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <div>
+                        <span class="text-[10px] font-black uppercase tracking-widest text-indigo-600">Live on Kerala Timetable</span>
+                        <h2 class="text-base sm:text-lg font-black text-slate-900 tracking-tight mt-0.5">Your Connected Tools</h2>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-extrabold flex items-center gap-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                        Synced with @<span id="tools-handle-badge">you</span>
+                    </span>
+                </div>
 
-                <div class="relative z-10">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                    <!-- Feature 1: Activity Points -->
+                    <a href="https://keralatimetable.in/activitypoints.html" class="result-glass rounded-2xl p-4 flex flex-col justify-between gap-3 group">
+                        <div class="flex items-center justify-between">
+                            <span class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-sm group-hover:scale-105 transition">
+                                <i class="fas fa-award"></i>
+                            </span>
+                            <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-600 text-[9px] font-black uppercase">2024 &amp; 2019</span>
+                        </div>
                         <div>
-                            <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-[10px] font-black uppercase tracking-widest text-indigo-200 mb-2">
-                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
-                                <span>Unlocking Soon for Members</span>
-                            </div>
-                            <h2 class="text-lg sm:text-xl font-black tracking-tight text-white">What’s coming to your account</h2>
+                            <p class="font-extrabold text-sm text-slate-900 group-hover:text-indigo-600 transition">Activity Points</p>
+                            <p class="text-[11px] font-medium text-slate-500 mt-0.5 leading-relaxed">Track your 120 / 100 pts &amp; export SFA summary reports.</p>
                         </div>
+                    </a>
 
-                        <button type="button" id="early-access-btn" class="kt-early-btn self-start sm:self-center px-4 py-2.5 rounded-2xl text-xs font-extrabold flex items-center gap-2 transition active:scale-95 shrink-0">
-                            <i class="fas fa-wand-magic-sparkles text-amber-300 text-xs"></i>
-                            <span id="early-access-label">Get Early Access</span>
-                        </button>
-                    </div>
-
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-                        <!-- Tease 1: Online Quizzes -->
-                        <div class="kt-tease-tile rounded-2xl p-4 flex flex-col justify-between gap-3">
-                            <div class="flex items-center justify-between">
-                                <span class="w-9 h-9 rounded-xl bg-indigo-500/25 border border-indigo-400/30 text-indigo-200 flex items-center justify-center text-sm">
-                                    <i class="fas fa-bolt"></i>
-                                </span>
-                                <span class="px-2 py-0.5 rounded-full bg-indigo-500/25 border border-indigo-400/30 text-[9px] font-black uppercase tracking-wider text-indigo-200">Next Drop</span>
-                            </div>
-                            <div>
-                                <p class="font-extrabold text-sm text-white">Online Quizzes &amp; Certificates</p>
-                                <p class="text-[11px] font-medium text-slate-300/90 mt-1 leading-relaxed">Member-only timed quizzes, live rankings, and verifiable e-certificates.</p>
-                            </div>
+                    <!-- Feature 2: Instant Push Alerts -->
+                    <a href="https://keralatimetable.in/updates.html" class="result-glass rounded-2xl p-4 flex flex-col justify-between gap-3 group">
+                        <div class="flex items-center justify-between">
+                            <span class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center text-sm group-hover:scale-105 transition">
+                                <i class="fas fa-bell"></i>
+                            </span>
+                            <span class="px-2 py-0.5 rounded-full bg-rose-50 text-rose-600 text-[9px] font-black uppercase">Push Live</span>
                         </div>
-
-                        <!-- Tease 2: Cloud Sync -->
-                        <div class="kt-tease-tile rounded-2xl p-4 flex flex-col justify-between gap-3">
-                            <div class="flex items-center justify-between">
-                                <span class="w-9 h-9 rounded-xl bg-sky-500/25 border border-sky-400/30 text-sky-200 flex items-center justify-center text-sm">
-                                    <i class="fas fa-cloud-arrow-up"></i>
-                                </span>
-                                <span class="px-2 py-0.5 rounded-full bg-white/10 border border-white/15 text-[9px] font-black uppercase tracking-wider text-slate-200">In Progress</span>
-                            </div>
-                            <div>
-                                <p class="font-extrabold text-sm text-white">Cloud Activity Points &amp; Saves</p>
-                                <p class="text-[11px] font-medium text-slate-300/90 mt-1 leading-relaxed">Sync your 100-point tracker and bookmarked PDFs across every device.</p>
-                            </div>
+                        <div>
+                            <p class="font-extrabold text-sm text-slate-900 group-hover:text-indigo-600 transition">Instant KTU Alerts</p>
+                            <p class="text-[11px] font-medium text-slate-500 mt-0.5 leading-relaxed">Get lock-screen alerts when exam timetables drop.</p>
                         </div>
+                    </a>
 
-                        <!-- Tease 3: Exam Checklist -->
-                        <div class="kt-tease-tile rounded-2xl p-4 flex flex-col justify-between gap-3">
-                            <div class="flex items-center justify-between">
-                                <span class="w-9 h-9 rounded-xl bg-emerald-500/25 border border-emerald-400/30 text-emerald-200 flex items-center justify-center text-sm">
-                                    <i class="fas fa-list-check"></i>
-                                </span>
-                                <span class="px-2 py-0.5 rounded-full bg-white/10 border border-white/15 text-[9px] font-black uppercase tracking-wider text-slate-200">Coming Soon</span>
-                            </div>
-                            <div>
-                                <p class="font-extrabold text-sm text-white">Exam &amp; Module 1–5 Tracker</p>
-                                <p class="text-[11px] font-medium text-slate-300/90 mt-1 leading-relaxed">Pin regular + supply papers with personal countdowns and revision progress.</p>
-                            </div>
+                    <!-- Feature 3: Events & Quizzes -->
+                    <a href="https://keralatimetable.in/events/" class="result-glass rounded-2xl p-4 flex flex-col justify-between gap-3 group">
+                        <div class="flex items-center justify-between">
+                            <span class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-sm group-hover:scale-105 transition">
+                                <i class="fas fa-trophy"></i>
+                            </span>
+                            <span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-600 text-[9px] font-black uppercase">Certificates</span>
                         </div>
-                    </div>
+                        <div>
+                            <p class="font-extrabold text-sm text-slate-900 group-hover:text-indigo-600 transition">Events &amp; Quizzes</p>
+                            <p class="text-[11px] font-medium text-slate-500 mt-0.5 leading-relaxed">Join KTU fests, hackathons &amp; activity-point quizzes.</p>
+                        </div>
+                    </a>
+
+                    <!-- Feature 4: PYQ & Notes Hub -->
+                    <a href="https://keralatimetable.in/pyq.html" class="result-glass rounded-2xl p-4 flex flex-col justify-between gap-3 group">
+                        <div class="flex items-center justify-between">
+                            <span class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-sm group-hover:scale-105 transition">
+                                <i class="fas fa-layer-group"></i>
+                            </span>
+                            <span class="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-600 text-[9px] font-black uppercase">Merge PDF</span>
+                        </div>
+                        <div>
+                            <p class="font-extrabold text-sm text-slate-900 group-hover:text-indigo-600 transition">PYQ Practice Hub</p>
+                            <p class="text-[11px] font-medium text-slate-500 mt-0.5 leading-relaxed">Download &amp; merge past papers with your checklist.</p>
+                        </div>
+                    </a>
                 </div>
             </div>
 
             <!-- 3. Upload Notes & Top Contributors Rank Card -->
             <div class="real-glass rounded-[2.25rem] p-6 sm:p-7">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-                    <!-- Left: Upload Notes CTA + Your Rank -->
                     <div class="lg:col-span-6 space-y-4">
                         <div class="flex items-center gap-3">
                             <span class="w-11 h-11 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-base shrink-0">
@@ -635,7 +562,6 @@
                         </div>
                     </div>
 
-                    <!-- Right: Top Contributors Leaderboard -->
                     <div class="lg:col-span-6 p-4 rounded-[1.5rem] inner-glass">
                         <div class="flex items-center justify-between mb-3 px-1">
                             <span class="text-[11px] font-black uppercase tracking-wider text-slate-600 flex items-center gap-1.5">
@@ -658,7 +584,7 @@
                 <!-- Shortcuts -->
                 <div class="lg:col-span-2 real-glass rounded-[2.25rem] p-6">
                     <div class="flex items-center justify-between mb-4">
-                        <h2 class="text-base font-black text-slate-900 tracking-tight">Shortcuts</h2>
+                        <h2 class="text-base font-black text-slate-900 tracking-tight">Quick Shortcuts</h2>
                         <span class="text-[11px] font-bold text-slate-400">keralatimetable.in</span>
                     </div>
 
@@ -702,6 +628,19 @@
                             </div>
                         </a>
 
+                        <a href="https://keralatimetable.in/activitypoints.html" class="result-glass rounded-2xl p-4 flex flex-col justify-between gap-4 group">
+                            <div class="flex items-center justify-between">
+                                <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-sm group-hover:scale-105 transition">
+                                    <i class="fas fa-award"></i>
+                                </div>
+                                <i class="fas fa-arrow-up-right-from-square text-[10px] text-slate-300 group-hover:text-emerald-500 transition"></i>
+                            </div>
+                            <div>
+                                <p class="font-extrabold text-sm text-slate-900">Activity Points</p>
+                                <p class="text-[11px] font-medium text-slate-500 mt-0.5">120 / 100 pts</p>
+                            </div>
+                        </a>
+
                         <a href="https://keralatimetable.in/events/" class="result-glass rounded-2xl p-4 flex flex-col justify-between gap-4 group">
                             <div class="flex items-center justify-between">
                                 <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-sm group-hover:scale-105 transition">
@@ -717,27 +656,14 @@
 
                         <a href="https://keralatimetable.in/doubts/" class="result-glass rounded-2xl p-4 flex flex-col justify-between gap-4 group">
                             <div class="flex items-center justify-between">
-                                <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-sm group-hover:scale-105 transition">
-                                    <i class="fas fa-comments"></i>
-                                </div>
-                                <i class="fas fa-arrow-up-right-from-square text-[10px] text-slate-300 group-hover:text-emerald-500 transition"></i>
-                            </div>
-                            <div>
-                                <p class="font-extrabold text-sm text-slate-900">Q&amp;A Hub</p>
-                                <p class="text-[11px] font-medium text-slate-500 mt-0.5">Doubts &amp; answers</p>
-                            </div>
-                        </a>
-
-                        <a href="https://keralatimetable.in/updates.html" class="result-glass rounded-2xl p-4 flex flex-col justify-between gap-4 group">
-                            <div class="flex items-center justify-between">
                                 <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center text-sm group-hover:scale-105 transition">
-                                    <i class="fas fa-bullhorn"></i>
+                                    <i class="fas fa-comments"></i>
                                 </div>
                                 <i class="fas fa-arrow-up-right-from-square text-[10px] text-slate-300 group-hover:text-rose-500 transition"></i>
                             </div>
                             <div>
-                                <p class="font-extrabold text-sm text-slate-900">Notice Board</p>
-                                <p class="text-[11px] font-medium text-slate-500 mt-0.5">Announcements</p>
+                                <p class="font-extrabold text-sm text-slate-900">Q&amp;A Hub</p>
+                                <p class="text-[11px] font-medium text-slate-500 mt-0.5">Doubts &amp; answers</p>
                             </div>
                         </a>
                     </div>
@@ -761,6 +687,98 @@
                 </div>
 
             </div>
+
+            <!-- 5. DATA & PRIVACY CONTROL SECTION -->
+            <div class="real-glass rounded-[2.25rem] p-6 sm:p-7">
+                <div class="flex items-start justify-between gap-3 mb-5">
+                    <div class="flex items-center gap-3">
+                        <span class="w-11 h-11 rounded-2xl bg-slate-100 text-slate-700 flex items-center justify-center text-base shrink-0">
+                            <i class="fas fa-shield-halved text-indigo-600"></i>
+                        </span>
+                        <div>
+                            <h2 class="text-base sm:text-lg font-black text-slate-900 tracking-tight">Data &amp; Privacy Control</h2>
+                            <p class="text-xs font-medium text-slate-500 mt-0.5">Delete specific saved data anytime without losing your account.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <!-- Delete Activity Points Data -->
+                    <div class="p-4 rounded-2xl inner-glass flex items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <p class="text-xs sm:text-sm font-extrabold text-slate-900 flex items-center gap-2">
+                                <i class="fas fa-award text-emerald-500 text-xs"></i>
+                                <span>Activity Points Data</span>
+                            </p>
+                            <p class="text-[11px] font-medium text-slate-500 mt-0.5">Clear your saved 2024 &amp; 2019 scheme activity logs.</p>
+                        </div>
+                        <button type="button" data-delete-action="activityPoints"
+                                class="js-data-delete-btn px-3.5 py-2 rounded-xl bg-rose-50 text-rose-600 hover:bg-rose-600 hover:text-white text-xs font-extrabold transition active:scale-95 shrink-0">
+                            Delete
+                        </button>
+                    </div>
+
+                    <!-- Delete PYQ & Saved Events Progress -->
+                    <div class="p-4 rounded-2xl inner-glass flex items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <p class="text-xs sm:text-sm font-extrabold text-slate-900 flex items-center gap-2">
+                                <i class="fas fa-bookmark text-purple-500 text-xs"></i>
+                                <span>PYQ Checklist &amp; Saved Events</span>
+                            </p>
+                            <p class="text-[11px] font-medium text-slate-500 mt-0.5">Remove synced question paper progress &amp; event bookmarks.</p>
+                        </div>
+                        <button type="button" data-delete-action="studyProgress"
+                                class="js-data-delete-btn px-3.5 py-2 rounded-xl bg-rose-50 text-rose-600 hover:bg-rose-600 hover:text-white text-xs font-extrabold transition active:scale-95 shrink-0">
+                            Delete
+                        </button>
+                    </div>
+
+                    <!-- Reset Academic Details -->
+                    <div class="p-4 rounded-2xl inner-glass flex items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <p class="text-xs sm:text-sm font-extrabold text-slate-900 flex items-center gap-2">
+                                <i class="fas fa-graduation-cap text-indigo-500 text-xs"></i>
+                                <span>Academic Setup</span>
+                            </p>
+                            <p class="text-[11px] font-medium text-slate-500 mt-0.5">Clear your saved Scheme, Semester &amp; Branch from profile.</p>
+                        </div>
+                        <button type="button" data-delete-action="academic"
+                                class="js-data-delete-btn px-3.5 py-2 rounded-xl bg-rose-50 text-rose-600 hover:bg-rose-600 hover:text-white text-xs font-extrabold transition active:scale-95 shrink-0">
+                            Clear
+                        </button>
+                    </div>
+
+                    <!-- Reset Local Cache & Theme -->
+                    <div class="p-4 rounded-2xl inner-glass flex items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <p class="text-xs sm:text-sm font-extrabold text-slate-900 flex items-center gap-2">
+                                <i class="fas fa-broom text-amber-500 text-xs"></i>
+                                <span>Device Cache &amp; Preferences</span>
+                            </p>
+                            <p class="text-[11px] font-medium text-slate-500 mt-0.5">Reset local recents, cached subjects &amp; theme to default.</p>
+                        </div>
+                        <button type="button" data-delete-action="localCache"
+                                class="js-data-delete-btn px-3.5 py-2 rounded-xl bg-rose-50 text-rose-600 hover:bg-rose-600 hover:text-white text-xs font-extrabold transition active:scale-95 shrink-0">
+                            Reset
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Danger Zone: Delete Account -->
+                <div class="mt-4 pt-4 border-t border-slate-200/70 dark:border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <p class="text-xs font-extrabold text-rose-600 flex items-center gap-1.5">
+                            <i class="fas fa-triangle-exclamation text-[11px]"></i> Delete Account Data Permanently
+                        </p>
+                        <p class="text-[11px] font-medium text-slate-500 mt-0.5">Removes your profile, @username reservation, and all synced account data.</p>
+                    </div>
+                    <button type="button" data-delete-action="deleteAccount"
+                            class="js-data-delete-btn self-start sm:self-center px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold shadow-md shadow-rose-500/20 transition active:scale-95 shrink-0">
+                        Delete Account
+                    </button>
+                </div>
+            </div>
+
         </section>
 
     </main>
@@ -784,6 +802,31 @@
     </div>
 
     <!-- ======================================================= -->
+    <!-- DATA DELETE CONFIRMATION MODAL                          -->
+    <!-- ======================================================= -->
+    <div id="delete-confirm-modal" class="hidden fixed inset-0 z-[95] flex items-end sm:items-center justify-center p-4 bg-slate-950/55 backdrop-blur-md" role="dialog" aria-modal="true">
+        <div class="real-glass !bg-white/92 dark:!bg-slate-900/95 rounded-[2rem] w-full max-w-md p-6 relative shadow-2xl animate-fade-up">
+            <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center text-lg mb-4">
+                <i class="fas fa-trash-can"></i>
+            </div>
+            <h3 id="delete-modal-title" class="text-lg font-black text-slate-900 tracking-tight">Confirm Deletion</h3>
+            <p id="delete-modal-desc" class="text-xs sm:text-sm font-medium text-slate-600 mt-1.5 leading-relaxed">
+                This action cannot be undone.
+            </p>
+            <div class="mt-6 grid grid-cols-2 gap-2.5">
+                <button type="button" id="delete-modal-cancel-btn"
+                        class="py-3 px-4 rounded-2xl bg-slate-100 text-slate-700 text-xs sm:text-sm font-extrabold hover:bg-slate-200 transition active:scale-95">
+                    Cancel
+                </button>
+                <button type="button" id="delete-modal-confirm-btn"
+                        class="py-3 px-4 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-extrabold shadow-lg shadow-rose-500/25 transition active:scale-95">
+                    Yes, Delete
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================================================= -->
     <!-- UNIFIED STUDIO MODAL: AVATAR STUDIO + EDIT PROFILE      -->
     <!-- ======================================================= -->
     <div id="studio-modal" class="hidden fixed inset-0 z-[85] flex items-center justify-center p-4 bg-slate-900/55 backdrop-blur-md">
@@ -795,7 +838,6 @@
                 </button>
             </div>
 
-            <!-- Mode Tabs -->
             <div id="studio-tabs-bar" class="grid grid-cols-2 gap-1.5 p-1.5 rounded-2xl inner-glass mb-5">
                 <button type="button" id="tab-avatar-btn" data-active="true" class="studio-tab py-2 rounded-xl text-xs font-extrabold text-slate-600">
                     <i class="fas fa-palette mr-1.5 text-[11px]"></i> Avatar Studio
@@ -906,19 +948,19 @@
         </div>
     </footer>
 
-    <!-- Shared components.js v20 from main domain -->
-    <script src="https://keralatimetable.in/components.js?v=20"></script>
+    <!-- Shared components.js v23 from main domain (Theme Cookie + Chrome Bar Sync) -->
+    <script src="https://keralatimetable.in/components.js?v=23"></script>
     <script>
         if (typeof loadNavigation === 'function') {
             loadNavigation('account', '', false);
         }
     </script>
 
-    <!-- Firebase Auth + RTDB + Custom Avatar Studio + Cross-Subdomain Session & Return Dock -->
+    <!-- Firebase Auth + RTDB + Custom Avatar Studio + Data Control -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
         import { getAuth, signInWithPopup, GoogleAuthProvider, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-        import { getDatabase, ref, get, update } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+        import { getDatabase, ref, get, update, remove } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyCQQdEQPqHebt9QCDzWIvZdRUk0g-2dCLs",
@@ -937,7 +979,7 @@
         const db = getDatabase(app);
         const provider = new GoogleAuthProvider();
         const notify = (state, msg) => window.KTUFlow?.capsule?.(state, msg);
-        const haptic = (ms = 8) => { try { navigator.vibrate?.(ms); } catch (_) {} };
+        const haptic = (pattern = 8) => { try { navigator.vibrate?.(pattern); } catch (_) {} };
 
         // ======================================================================
         // CROSS-SUBDOMAIN SESSION COOKIE + FLOATING RETURN CONTROLLER
@@ -948,8 +990,7 @@
         const returnLabel = document.getElementById('return-flow-label');
         const returnDismissBtn = document.getElementById('return-flow-dismiss-btn');
 
-        // Capture ?returnTo=...&from=... immediately so it survives Google login & onboarding
-        const initialPendingReturn = window.KTUFlow?.capturePendingReturn?.();
+        window.KTUFlow?.capturePendingReturn?.();
 
         function updateReturnHints() {
             const pending = window.KTUFlow?.getPendingReturn?.();
@@ -1014,7 +1055,6 @@
                 return;
             }
 
-            // Write shared .keralatimetable.in cookie so /doubts/, /events/, quizzes read @username immediately
             window.KTUFlow?.setAccountSession?.({
                 uid: user.uid,
                 username: profile?.username || '',
@@ -1025,7 +1065,6 @@
 
             updateReturnHints();
 
-            // Show floating return button once onboarding (@username) is complete
             const pending = window.KTUFlow?.getPendingReturn?.();
             if (pending?.returnTo && profile?.username) {
                 showReturnDock(pending);
@@ -1404,7 +1443,6 @@
                 await update(ref(db), updates);
                 currentProfile = profileData;
 
-                // Sync shared session cookie & slide up floating return button if user came from another page
                 syncAccountSessionAndReturn(currentUser, currentProfile);
                 notify('success', `Welcome, @${handle}`);
 
@@ -1431,6 +1469,9 @@
             document.getElementById('dash-name').textContent = profile.name || 'User';
             document.getElementById('dash-username').textContent = profile.username;
             document.getElementById('dash-email').textContent = user.email || '';
+
+            const toolsHandleBadge = document.getElementById('tools-handle-badge');
+            if (toolsHandleBadge) toolsHandleBadge.textContent = profile.username || 'you';
 
             const badgesEl = document.getElementById('dash-academic-badges');
             const tags = [];
@@ -1461,16 +1502,6 @@
                 uploadBtn.href = `https://keralatimetable.in/upload-notes/?by=${encodeURIComponent('@' + profile.username)}`;
             }
 
-            // Early Access state
-            const earlyBtn = document.getElementById('early-access-btn');
-            const earlyLabel = document.getElementById('early-access-label');
-            if (earlyBtn && earlyLabel) {
-                const joined = Boolean(profile.earlyAccess);
-                earlyLabel.textContent = joined ? 'Early Access Active ✓' : 'Get Early Access';
-                earlyBtn.disabled = joined;
-                earlyBtn.classList.toggle('opacity-80', joined);
-            }
-
             loadTopContributors(profile);
         }
 
@@ -1479,27 +1510,6 @@
             haptic(8);
             navigator.clipboard?.writeText(`@${currentProfile.username}`);
             notify('success', `Copied @${currentProfile.username}`);
-        });
-
-        document.getElementById('early-access-btn')?.addEventListener('click', async () => {
-            if (!currentUser || currentProfile?.earlyAccess) return;
-            haptic(10);
-            const btn = document.getElementById('early-access-btn');
-            const label = document.getElementById('early-access-label');
-            btn.disabled = true;
-            try {
-                await update(ref(db, `users/${currentUser.uid}`), {
-                    earlyAccess: true,
-                    earlyAccessAt: Date.now()
-                });
-                currentProfile.earlyAccess = true;
-                label.textContent = 'Early Access Active ✓';
-                btn.classList.add('opacity-80');
-                notify('success', 'You are on the Early Access list!');
-            } catch (err) {
-                btn.disabled = false;
-                notify('error', 'Could not save preference');
-            }
         });
 
         async function loadNotices() {
@@ -1600,6 +1610,136 @@
                 `;
             }
         }
+
+        // ======================================================================
+        // DATA & PRIVACY CONTROL (SELECTIVE DELETE WITH CONFIRMATION MODAL)
+        // ======================================================================
+        const deleteModal = document.getElementById('delete-confirm-modal');
+        const deleteTitleEl = document.getElementById('delete-modal-title');
+        const deleteDescEl = document.getElementById('delete-modal-desc');
+        const deleteCancelBtn = document.getElementById('delete-modal-cancel-btn');
+        const deleteConfirmBtn = document.getElementById('delete-modal-confirm-btn');
+        let pendingDeleteAction = null;
+
+        const DELETE_ACTIONS = {
+            activityPoints: {
+                title: 'Delete Activity Points Data?',
+                desc: 'This permanently clears your saved 2024 & 2019 Scheme Activity Points logs linked to your account.',
+                btnText: 'Delete Points Data',
+                run: async () => {
+                    if (currentUser) {
+                        await remove(ref(db, `users/${currentUser.uid}/activityPoints`));
+                    }
+                    // Clear any local copies stored under this origin
+                    Object.keys(localStorage).forEach(k => {
+                        if (k.startsWith('ktu_activity_points_tracker')) localStorage.removeItem(k);
+                    });
+                    // Signal main-domain activity calculator via shared cookie so it also clears on next visit
+                    const secureAttr = window.location.protocol === 'https:' ? '; Secure' : '';
+                    document.cookie = `ktu_clear_activity_v1=${Date.now()}; path=/; domain=.keralatimetable.in; max-age=86400; SameSite=Lax${secureAttr}`;
+                    notify('amber', 'Activity Points data deleted');
+                }
+            },
+            studyProgress: {
+                title: 'Delete PYQ & Saved Events Data?',
+                desc: 'This clears your saved PYQ practice checklist and bookmarked events from your account.',
+                btnText: 'Delete Progress',
+                run: async () => {
+                    if (currentUser) {
+                        await Promise.all([
+                            remove(ref(db, `users/${currentUser.uid}/pyqProgress`)),
+                            remove(ref(db, `users/${currentUser.uid}/savedEvents`))
+                        ]);
+                    }
+                    notify('amber', 'PYQ & Saved Events data deleted');
+                }
+            },
+            academic: {
+                title: 'Clear Academic Setup?',
+                desc: 'This resets your saved Scheme, Semester, and Branch fields on your profile.',
+                btnText: 'Clear Academic Info',
+                run: async () => {
+                    if (!currentUser) return;
+                    const patch = { scheme: '', sem: '', branch: '' };
+                    await update(ref(db, `users/${currentUser.uid}`), patch);
+                    currentProfile = { ...currentProfile, ...patch };
+                    syncAccountSessionAndReturn(currentUser, currentProfile);
+                    renderDashboard(currentUser, currentProfile);
+                    notify('amber', 'Academic details cleared');
+                }
+            },
+            localCache: {
+                title: 'Reset Device Cache & Preferences?',
+                desc: 'This clears local recent subjects, cached catalog data, and resets your theme back to Light Mode.',
+                btnText: 'Reset Cache',
+                run: async () => {
+                    localStorage.removeItem('ktu_flow_profile_v2');
+                    localStorage.removeItem('ktu_flow_recent_v2');
+                    sessionStorage.removeItem('ktu_flow_catalog_cache_v2');
+                    window.KTUFlow?.setTheme?.('light');
+                    notify('amber', 'Device cache & theme reset');
+                }
+            },
+            deleteAccount: {
+                title: 'Delete Account Permanently?',
+                desc: 'This removes your profile, releases your @username, and signs you out. This cannot be undone.',
+                btnText: 'Delete Account',
+                run: async () => {
+                    if (!currentUser) return;
+                    const uid = currentUser.uid;
+                    const handle = currentProfile?.username;
+                    await remove(ref(db, `users/${uid}`));
+                    if (handle) {
+                        await remove(ref(db, `usernames/${handle}`)).catch(() => {});
+                    }
+                    await signOut(auth);
+                    latestGoogleIdToken = null;
+                    window.KTUFlow?.clearAccountSession?.();
+                    hideReturnDock();
+                    notify('amber', 'Account data deleted');
+                }
+            }
+        };
+
+        function closeDeleteModal() {
+            pendingDeleteAction = null;
+            deleteModal.classList.add('hidden');
+            deleteConfirmBtn.disabled = false;
+        }
+
+        document.querySelectorAll('.js-data-delete-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const actionKey = btn.dataset.deleteAction;
+                const cfg = DELETE_ACTIONS[actionKey];
+                if (!cfg) return;
+                haptic(8);
+                pendingDeleteAction = actionKey;
+                deleteTitleEl.textContent = cfg.title;
+                deleteDescEl.textContent = cfg.desc;
+                deleteConfirmBtn.textContent = cfg.btnText;
+                deleteModal.classList.remove('hidden');
+            });
+        });
+
+        deleteCancelBtn.addEventListener('click', () => { haptic(6); closeDeleteModal(); });
+        deleteModal.addEventListener('click', (e) => { if (e.target === deleteModal) closeDeleteModal(); });
+
+        deleteConfirmBtn.addEventListener('click', async () => {
+            const cfg = DELETE_ACTIONS[pendingDeleteAction];
+            if (!cfg) return;
+            haptic([10, 30, 12]);
+            deleteConfirmBtn.disabled = true;
+            deleteConfirmBtn.innerHTML = '<i class="fas fa-circle-notch fa-spin mr-1.5"></i> Deleting...';
+            try {
+                await cfg.run();
+                closeDeleteModal();
+            } catch (err) {
+                console.error('Data delete error:', err);
+                notify('error', 'Could not delete data right now');
+                deleteConfirmBtn.disabled = false;
+                deleteConfirmBtn.textContent = cfg.btnText;
+            }
+        });
 
         // ======================================================================
         // AVATAR STUDIO & EDIT PROFILE MODAL
