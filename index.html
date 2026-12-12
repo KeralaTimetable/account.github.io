@@ -583,6 +583,32 @@
                 </div>
             </div>
 
+            <!-- 2B. XP ACTIVITY HISTORY (Latest 5 + Expand Full) -->
+            <div class="real-glass rounded-[2.25rem] p-6 sm:p-7">
+                <div class="flex items-center justify-between gap-2 mb-4">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-sm shrink-0">
+                            <i class="fas fa-clock-rotate-left"></i>
+                        </span>
+                        <div>
+                            <h2 class="text-base font-black text-slate-900 tracking-tight">XP Activity History</h2>
+                            <p class="text-[11px] font-medium text-slate-500">Where your XP came from</p>
+                        </div>
+                    </div>
+                    <span id="dash-xp-history-count" class="text-[11px] font-bold text-slate-400"></span>
+                </div>
+
+                <div id="dash-xp-history-list" class="space-y-2">
+                    <div class="h-12 rounded-2xl inner-glass animate-pulse"></div>
+                    <div class="h-12 rounded-2xl inner-glass animate-pulse"></div>
+                </div>
+
+                <button type="button" id="dash-xp-history-toggle"
+                        class="hidden mt-3.5 w-full py-2.5 rounded-xl inner-glass text-xs font-extrabold text-indigo-600 hover:bg-indigo-50 transition active:scale-[0.99]">
+                    Show Full History
+                </button>
+            </div>
+
             <!-- 3. Live Member Features Hub -->
             <div class="real-glass rounded-[2.25rem] p-6 sm:p-7">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
@@ -958,6 +984,24 @@
                 </div>
             </div>
 
+            <!-- Public XP Activity History (Latest 5 + Expand Full) -->
+            <div id="pub-xp-history-card" class="hidden real-glass rounded-[2.25rem] p-5 sm:p-6">
+                <div class="flex items-center justify-between gap-2 mb-3.5">
+                    <div class="flex items-center gap-2">
+                        <i class="fas fa-clock-rotate-left text-indigo-500 text-xs"></i>
+                        <h2 class="text-sm sm:text-base font-black text-slate-900 tracking-tight">Recent XP Activity</h2>
+                    </div>
+                    <span id="pub-xp-history-count" class="text-[11px] font-bold text-slate-400"></span>
+                </div>
+
+                <div id="pub-xp-history-list" class="space-y-2"></div>
+
+                <button type="button" id="pub-xp-history-toggle"
+                        class="hidden mt-3.5 w-full py-2.5 rounded-xl inner-glass text-xs font-extrabold text-indigo-600 hover:bg-indigo-50 transition active:scale-[0.99]">
+                    Show Full History
+                </button>
+            </div>
+
             <!-- Safety Notice -->
             <div id="pub-safety-note" class="hidden inner-glass rounded-2xl px-4 py-3 flex items-center gap-3 text-[11px] font-semibold text-slate-500">
                 <i class="fas fa-lock text-indigo-500 shrink-0"></i>
@@ -1141,9 +1185,9 @@
         }
     </script>
 
-    <!-- Firebase Auth + RTDB + Live XP Engine + Read-Only Public Profile (?u=) + Avatar Studio + Data Control -->
+    <!-- Firebase Auth + RTDB + Live XP Engine + XP Activity History + Read-Only Public Profile (?u=) + Avatar Studio + Data Control -->
     <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+        import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
         import { getAuth, signInWithPopup, GoogleAuthProvider, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
         import { getDatabase, ref, get, set, update, remove, query, orderByChild, limitToLast, onValue } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
         import { runAutoDailyCheckIn, getTodayISTKey, getCurrentWeekKey, getCurrentMonthKey } from "https://keralatimetable.in/kt-xp.js";
@@ -1161,7 +1205,7 @@
         const NOTICES_URL = "https://keralatimetable-5e155-default-rtdb.asia-southeast1.firebasedatabase.app/ktu_notices.json";
         const VAPID_KEY = "BCXy6JKM4MiYTvrHVYo5eJ1aj2vBwYUtDybZ6HUL_n0VpQhF8bHEY6XlrFidLLJBLyQ_FtJ6LyFGTYfr6WAwLZU";
 
-        const app = initializeApp(firebaseConfig);
+        const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
         const auth = getAuth(app);
         const db = getDatabase(app);
         const provider = new GoogleAuthProvider();
@@ -1391,6 +1435,125 @@
         }
 
         // ======================================================================
+        // XP ACTIVITY HISTORY (Latest 5 + Expand Full — Dashboard & Public ?u=)
+        // ======================================================================
+        const XP_HISTORY_ICONS = {
+            daily: { icon: 'fa-fire',                 cls: 'bg-amber-50 text-amber-600' },
+            notes: { icon: 'fa-book-open',            cls: 'bg-emerald-50 text-emerald-600' },
+            poll:  { icon: 'fa-square-poll-vertical', cls: 'bg-rose-50 text-rose-600' },
+            quiz:  { icon: 'fa-brain',                cls: 'bg-purple-50 text-purple-600' },
+            pyq:   { icon: 'fa-file-alt',             cls: 'bg-sky-50 text-sky-600' },
+            bonus: { icon: 'fa-gift',                 cls: 'bg-pink-50 text-pink-600' },
+            xp:    { icon: 'fa-bolt',                 cls: 'bg-indigo-50 text-indigo-600' }
+        };
+
+        function formatHistoryTime(ts) {
+            if (!ts) return '';
+            return new Date(ts).toLocaleDateString('en-IN', {
+                day: 'numeric',
+                month: 'short',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+
+        function mountXPHistoryList({ listEl, toggleBtn, countEl, items }) {
+            if (!listEl || !toggleBtn) return;
+            let expanded = false;
+
+            if (countEl) {
+                countEl.textContent = items.length ? `${items.length} ${items.length === 1 ? 'activity' : 'activities'}` : '';
+            }
+
+            if (!items.length) {
+                listEl.innerHTML = `<p class="text-xs font-medium text-slate-400 text-center py-4">No XP activity logged yet.</p>`;
+                toggleBtn.classList.add('hidden');
+                return;
+            }
+
+            const render = () => {
+                const visible = expanded ? items : items.slice(0, 5);
+                listEl.innerHTML = visible.map(it => {
+                    const meta = XP_HISTORY_ICONS[it.type] || XP_HISTORY_ICONS.xp;
+                    return `
+                        <div class="inner-glass rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <span class="w-8 h-8 rounded-xl ${meta.cls} flex items-center justify-center text-xs shrink-0">
+                                    <i class="fas ${meta.icon}"></i>
+                                </span>
+                                <div class="min-w-0">
+                                    <p class="text-xs sm:text-sm font-extrabold text-slate-900 truncate">${escapeHTML(it.label || 'XP Earned')}</p>
+                                    <p class="text-[11px] font-medium text-slate-500 truncate">
+                                        ${escapeHTML(it.detail || '')}${it.createdAt ? ` · ${formatHistoryTime(it.createdAt)}` : ''}
+                                    </p>
+                                </div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-xl bg-emerald-50 text-emerald-700 text-[11px] font-black shrink-0">
+                                +${Number(it.xp) || 0} XP
+                            </span>
+                        </div>
+                    `;
+                }).join('');
+
+                if (items.length > 5) {
+                    toggleBtn.classList.remove('hidden');
+                    toggleBtn.innerHTML = expanded
+                        ? `<i class="fas fa-chevron-up mr-1.5 text-[10px]"></i>Show Latest 5`
+                        : `<i class="fas fa-chevron-down mr-1.5 text-[10px]"></i>Show Full History (${items.length})`;
+                } else {
+                    toggleBtn.classList.add('hidden');
+                }
+            };
+
+            toggleBtn.onclick = () => {
+                haptic('soft');
+                expanded = !expanded;
+                render();
+            };
+
+            render();
+        }
+
+        function subscribeDashXPHistory(username) {
+            const handle = (username || '').toLowerCase();
+            if (!handle) return;
+            const q = query(ref(db, `xpHistory/${handle}`), limitToLast(50));
+            xpUnsubs.push(onValue(q, (snap) => {
+                const items = [];
+                snap.forEach(c => items.push(c.val()));
+                items.reverse(); // Newest first
+                mountXPHistoryList({
+                    listEl: document.getElementById('dash-xp-history-list'),
+                    toggleBtn: document.getElementById('dash-xp-history-toggle'),
+                    countEl: document.getElementById('dash-xp-history-count'),
+                    items
+                });
+            }, () => {
+                const listEl = document.getElementById('dash-xp-history-list');
+                if (listEl) listEl.innerHTML = `<p class="text-xs font-medium text-slate-400 text-center py-4">Could not load XP history.</p>`;
+            }));
+        }
+
+        async function loadPublicXPHistory(handle) {
+            const cardEl = document.getElementById('pub-xp-history-card');
+            try {
+                const snap = await get(query(ref(db, `xpHistory/${handle}`), limitToLast(50)));
+                const items = [];
+                snap.forEach(c => items.push(c.val()));
+                items.reverse();
+                if (items.length) {
+                    cardEl?.classList.remove('hidden');
+                    mountXPHistoryList({
+                        listEl: document.getElementById('pub-xp-history-list'),
+                        toggleBtn: document.getElementById('pub-xp-history-toggle'),
+                        countEl: document.getElementById('pub-xp-history-count'),
+                        items
+                    });
+                }
+            } catch (_) {}
+        }
+
+        // ======================================================================
         // READ-ONLY PUBLIC PROFILE CONTROLLER (?u=username)
         // ======================================================================
         const rawPublicHandle = (new URLSearchParams(window.location.search).get('u') || '').trim().replace(/^@/, '').toLowerCase();
@@ -1497,6 +1660,9 @@
 
                 cardEl.classList.remove('hidden');
                 safetyEl.classList.remove('hidden');
+
+                // Load read-only XP Activity History (Latest 5 + Expand)
+                loadPublicXPHistory(handle);
             } catch (err) {
                 console.error('Public profile load error:', err);
                 showView('publicProfile');
@@ -2104,6 +2270,7 @@
 
             cleanupXPListeners();
             subscribeUserXP(profile);
+            subscribeDashXPHistory(profile.username);
             subscribeDashMiniLeaderboard(activeDashLbPeriod);
             syncDailyBonusStatus(profile);
         }
@@ -2216,7 +2383,7 @@
             },
             deleteAccount: {
                 title: 'Delete Account Permanently?',
-                desc: 'This removes your profile, XP leaderboard entries, releases your @username, and signs you out. This cannot be undone.',
+                desc: 'This removes your profile, XP leaderboard & history entries, releases your @username, and signs you out. This cannot be undone.',
                 btnText: 'Delete Account',
                 run: async () => {
                     if (!currentUser) return;
@@ -2224,13 +2391,15 @@
                     const handle = currentProfile?.username;
                     cleanupXPListeners();
 
+                    // Remove leaderboard & xpHistory nodes FIRST while usernames/{handle} still maps to auth.uid
                     if (handle) {
                         await Promise.all([
                             remove(ref(db, `leaderboards/lifetime/${handle}`)).catch(() => {}),
                             remove(ref(db, `leaderboards/monthly/${getCurrentMonthKey()}/${handle}`)).catch(() => {}),
                             remove(ref(db, `leaderboards/weekly/${getCurrentWeekKey()}/${handle}`)).catch(() => {}),
-                            remove(ref(db, `usernames/${handle}`)).catch(() => {})
+                            remove(ref(db, `xpHistory/${handle}`)).catch(() => {})
                         ]);
+                        await remove(ref(db, `usernames/${handle}`)).catch(() => {});
                     }
                     await remove(ref(db, `users/${uid}`));
                     await signOut(auth);
