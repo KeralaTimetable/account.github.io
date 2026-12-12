@@ -104,7 +104,7 @@
             box-shadow: 0 0 0 2.5px #0f172a, 0 0 0 4.5px #818cf8;
         }
 
-        /* Modal Segmented Tabs */
+        /* Modal & Mini-Leaderboard Segmented Tabs */
         .studio-tab { transition: all 0.2s ease; }
         html body .studio-tab[data-active="true"],
         html.dark body .studio-tab[data-active="true"] {
@@ -179,22 +179,22 @@
                             More than a login.
                         </h2>
                         <p class="text-xs font-medium text-slate-500 mt-2 leading-relaxed">
-                            Sync your KTU Activity Points, unlock events &amp; quizzes, get instant circular alerts, and claim your @username.
+                            Earn XP &amp; climb the live student leaderboard, sync KTU Activity Points, unlock events &amp; quizzes, and claim your @username.
                         </p>
                     </div>
 
                     <div class="space-y-3 mt-8">
                         <div class="flex items-center gap-3 text-xs font-bold text-slate-700">
+                            <span class="w-8 h-8 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+                                <i class="fas fa-bolt text-[11px]"></i>
+                            </span>
+                            <span>Earn XP &amp; Live Weekly / Monthly Rankings</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-xs font-bold text-slate-700">
                             <span class="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
                                 <i class="fas fa-award text-[11px]"></i>
                             </span>
                             <span>Activity Points sync &amp; SFA summaries</span>
-                        </div>
-                        <div class="flex items-center gap-3 text-xs font-bold text-slate-700">
-                            <span class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
-                                <i class="fas fa-bell text-[11px]"></i>
-                            </span>
-                            <span>Instant KTU circular &amp; timetable alerts</span>
                         </div>
                         <div class="flex items-center gap-3 text-xs font-bold text-slate-700">
                             <span class="w-8 h-8 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center shrink-0">
@@ -246,12 +246,12 @@
                     <!-- Mobile Mini Feature Row -->
                     <div class="grid grid-cols-3 gap-2 mt-6 pt-5 border-t border-slate-200/70 dark:border-white/10 lg:hidden text-center">
                         <div class="p-2.5 rounded-xl inner-glass">
-                            <i class="fas fa-award text-indigo-500 text-xs mb-1"></i>
-                            <p class="text-[10px] font-bold text-slate-600 leading-tight">Activity Pts</p>
+                            <i class="fas fa-bolt text-amber-500 text-xs mb-1"></i>
+                            <p class="text-[10px] font-bold text-slate-600 leading-tight">Live XP</p>
                         </div>
                         <div class="p-2.5 rounded-xl inner-glass">
-                            <i class="fas fa-bell text-emerald-500 text-xs mb-1"></i>
-                            <p class="text-[10px] font-bold text-slate-600 leading-tight">Live Alerts</p>
+                            <i class="fas fa-award text-indigo-500 text-xs mb-1"></i>
+                            <p class="text-[10px] font-bold text-slate-600 leading-tight">Activity Pts</p>
                         </div>
                         <div class="p-2.5 rounded-xl inner-glass">
                             <i class="fas fa-user-shield text-purple-500 text-xs mb-1"></i>
@@ -473,6 +473,10 @@
                             <button id="copy-handle-btn" title="Copy username" class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-600 text-xs font-extrabold hover:bg-indigo-600 hover:text-white transition active:scale-95">
                                 @<span id="dash-username">handle</span>
                             </button>
+                            <a href="https://keralatimetable.in/leaderboard.html" title="View Live Leaderboard" class="px-2.5 py-0.5 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white text-xs font-black shadow-sm shadow-indigo-500/25 flex items-center gap-1 hover:opacity-95 transition active:scale-95">
+                                <i class="fas fa-bolt text-amber-300 text-[10px]"></i>
+                                <span id="dash-header-xp">0 XP</span>
+                            </a>
                         </div>
                         <p id="dash-email" class="text-xs font-medium text-slate-500 mt-1 truncate"></p>
                     </div>
@@ -484,7 +488,93 @@
                 </div>
             </div>
 
-            <!-- 2. Live Member Features Hub -->
+            <!-- 2. LIVE XP, DAILY CHECK-IN & STUDENT LEADERBOARD HUB -->
+            <div class="real-glass rounded-[2.25rem] p-6 sm:p-7">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+                    <!-- Left: Your Live XP Stats + Daily Check-in + Upload Notes -->
+                    <div class="lg:col-span-6 space-y-4">
+                        <div class="flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-3">
+                                <span class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-600 to-purple-600 text-white flex items-center justify-center text-base shadow-md shadow-indigo-500/25 shrink-0">
+                                    <i class="fas fa-bolt"></i>
+                                </span>
+                                <div>
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <h2 class="text-base font-black text-slate-900 tracking-tight">Your Live XP &amp; Rank</h2>
+                                        <span id="dash-user-rank-badge" class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-600 text-[10px] font-black uppercase tracking-wider">Unranked</span>
+                                    </div>
+                                    <p class="text-xs font-medium text-slate-500 mt-0.5">Earn XP from notes, quizzes &amp; daily check-ins.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 3-Bucket XP Stat Strip -->
+                        <div class="grid grid-cols-3 gap-2.5">
+                            <div class="p-3 rounded-2xl inner-glass text-center">
+                                <p class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Weekly</p>
+                                <p id="dash-xp-weekly" class="text-lg sm:text-xl font-black text-indigo-600 mt-0.5">0</p>
+                                <p class="text-[10px] font-bold text-slate-500">XP</p>
+                            </div>
+                            <div class="p-3 rounded-2xl inner-glass text-center">
+                                <p class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Monthly</p>
+                                <p id="dash-xp-monthly" class="text-lg sm:text-xl font-black text-purple-600 mt-0.5">0</p>
+                                <p class="text-[10px] font-bold text-slate-500">XP</p>
+                            </div>
+                            <div class="p-3 rounded-2xl inner-glass text-center">
+                                <p class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Lifetime</p>
+                                <p id="dash-xp-lifetime" class="text-lg sm:text-xl font-black text-emerald-600 mt-0.5">0</p>
+                                <p class="text-[10px] font-bold text-slate-500">XP</p>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons: Daily Check-In + Upload Notes -->
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <button type="button" id="dash-daily-checkin-btn"
+                                    class="px-4 py-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 disabled:opacity-60 disabled:cursor-not-allowed text-white text-xs font-extrabold shadow-lg shadow-indigo-500/25 flex items-center gap-2 transition active:scale-95">
+                                <i class="fas fa-fire text-amber-300 text-sm"></i>
+                                <span id="dash-checkin-label">Daily Check-In (+5 XP)</span>
+                            </button>
+
+                            <a id="dash-upload-notes-btn" href="https://keralatimetable.in/upload-notes/"
+                               class="px-4 py-3 rounded-2xl result-glass text-slate-800 hover:text-indigo-600 text-xs font-extrabold flex items-center gap-2 transition active:scale-95">
+                                <i class="fas fa-cloud-upload-alt text-indigo-500 text-sm"></i>
+                                <span>Upload Notes (+50 XP)</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right: Live Top 3 Leaderboard Preview with Period Tabs -->
+                    <div class="lg:col-span-6 p-4 rounded-[1.5rem] inner-glass">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3 px-1">
+                            <span class="text-[11px] font-black uppercase tracking-wider text-slate-600 flex items-center gap-1.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                                <i class="fas fa-crown text-amber-500"></i> Live Top 3
+                            </span>
+                            <a href="https://keralatimetable.in/leaderboard.html" class="text-[11px] font-extrabold text-indigo-600 hover:underline flex items-center gap-1">
+                                <span>Full Top 50</span>
+                                <i class="fas fa-arrow-right text-[9px]"></i>
+                            </a>
+                        </div>
+
+                        <!-- Mini Period Switcher -->
+                        <div class="grid grid-cols-3 gap-1 p-1 rounded-xl bg-slate-200/60 dark:bg-white/5 mb-3">
+                            <button type="button" data-dash-lb="weekly" data-active="true" class="studio-tab js-dash-lb-tab py-1.5 rounded-lg text-[11px] font-extrabold text-slate-600">Weekly</button>
+                            <button type="button" data-dash-lb="monthly" data-active="false" class="studio-tab js-dash-lb-tab py-1.5 rounded-lg text-[11px] font-extrabold text-slate-600">Monthly</button>
+                            <button type="button" data-dash-lb="lifetime" data-active="false" class="studio-tab js-dash-lb-tab py-1.5 rounded-lg text-[11px] font-extrabold text-slate-600">Lifetime</button>
+                        </div>
+
+                        <div id="dash-leaderboard-list" class="space-y-2">
+                            <div class="h-11 rounded-xl bg-slate-200/50 dark:bg-white/5 animate-pulse"></div>
+                            <div class="h-11 rounded-xl bg-slate-200/50 dark:bg-white/5 animate-pulse"></div>
+                            <div class="h-11 rounded-xl bg-slate-200/50 dark:bg-white/5 animate-pulse"></div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- 3. Live Member Features Hub -->
             <div class="real-glass rounded-[2.25rem] p-6 sm:p-7">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
                     <div>
@@ -498,7 +588,21 @@
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-                    <!-- Feature 1: Activity Points -->
+                    <!-- Feature 1: Live Leaderboard -->
+                    <a href="https://keralatimetable.in/leaderboard.html" class="result-glass rounded-2xl p-4 flex flex-col justify-between gap-3 group">
+                        <div class="flex items-center justify-between">
+                            <span class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-sm group-hover:scale-105 transition">
+                                <i class="fas fa-trophy"></i>
+                            </span>
+                            <span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-600 text-[9px] font-black uppercase">Live XP</span>
+                        </div>
+                        <div>
+                            <p class="font-extrabold text-sm text-slate-900 group-hover:text-indigo-600 transition">Leaderboard</p>
+                            <p class="text-[11px] font-medium text-slate-500 mt-0.5 leading-relaxed">Compete weekly, monthly &amp; all-time with KTU peers.</p>
+                        </div>
+                    </a>
+
+                    <!-- Feature 2: Activity Points -->
                     <a href="https://keralatimetable.in/activitypoints.html" class="result-glass rounded-2xl p-4 flex flex-col justify-between gap-3 group">
                         <div class="flex items-center justify-between">
                             <span class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-sm group-hover:scale-105 transition">
@@ -512,7 +616,7 @@
                         </div>
                     </a>
 
-                    <!-- Feature 2: Instant Push Alerts -->
+                    <!-- Feature 3: Instant Push Alerts -->
                     <a href="https://keralatimetable.in/updates.html" class="result-glass rounded-2xl p-4 flex flex-col justify-between gap-3 group">
                         <div class="flex items-center justify-between">
                             <span class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center text-sm group-hover:scale-105 transition">
@@ -523,20 +627,6 @@
                         <div>
                             <p class="font-extrabold text-sm text-slate-900 group-hover:text-indigo-600 transition">Instant KTU Alerts</p>
                             <p class="text-[11px] font-medium text-slate-500 mt-0.5 leading-relaxed">Get lock-screen alerts when exam timetables drop.</p>
-                        </div>
-                    </a>
-
-                    <!-- Feature 3: Events & Quizzes -->
-                    <a href="https://keralatimetable.in/events/" class="result-glass rounded-2xl p-4 flex flex-col justify-between gap-3 group">
-                        <div class="flex items-center justify-between">
-                            <span class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-sm group-hover:scale-105 transition">
-                                <i class="fas fa-trophy"></i>
-                            </span>
-                            <span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-600 text-[9px] font-black uppercase">Certificates</span>
-                        </div>
-                        <div>
-                            <p class="font-extrabold text-sm text-slate-900 group-hover:text-indigo-600 transition">Events &amp; Quizzes</p>
-                            <p class="text-[11px] font-medium text-slate-500 mt-0.5 leading-relaxed">Join KTU fests, hackathons &amp; activity-point quizzes.</p>
                         </div>
                     </a>
 
@@ -553,51 +643,6 @@
                             <p class="text-[11px] font-medium text-slate-500 mt-0.5 leading-relaxed">Download &amp; merge past papers with your checklist.</p>
                         </div>
                     </a>
-                </div>
-            </div>
-
-            <!-- 3. Upload Notes & Top Contributors Rank Card -->
-            <div class="real-glass rounded-[2.25rem] p-6 sm:p-7">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-                    <div class="lg:col-span-6 space-y-4">
-                        <div class="flex items-center gap-3">
-                            <span class="w-11 h-11 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-base shrink-0">
-                                <i class="fas fa-trophy"></i>
-                            </span>
-                            <div>
-                                <div class="flex flex-wrap items-center gap-2">
-                                    <h2 class="text-base font-black text-slate-900 tracking-tight">Upload Notes</h2>
-                                    <span id="dash-user-rank-badge" class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-600 text-[10px] font-black uppercase tracking-wider">Contributor</span>
-                                </div>
-                                <p class="text-xs font-medium text-slate-500 mt-0.5">Share your study notes &amp; climb the Top Contributors Rank.</p>
-                            </div>
-                        </div>
-
-                        <div class="flex flex-wrap items-center gap-2.5">
-                            <a id="dash-upload-notes-btn" href="https://keralatimetable.in/upload-notes/" class="px-5 py-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white text-xs font-extrabold shadow-lg shadow-indigo-500/25 flex items-center gap-2 transition active:scale-95">
-                                <i class="fas fa-cloud-upload-alt text-sm"></i>
-                                <span>Upload Notes</span>
-                            </a>
-                            <div class="px-3.5 py-2.5 rounded-2xl inner-glass text-xs font-extrabold text-slate-700 flex items-center gap-2">
-                                <i class="fas fa-medal text-amber-500"></i>
-                                <span id="dash-user-uploads-text">0 Uploads</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="lg:col-span-6 p-4 rounded-[1.5rem] inner-glass">
-                        <div class="flex items-center justify-between mb-3 px-1">
-                            <span class="text-[11px] font-black uppercase tracking-wider text-slate-600 flex items-center gap-1.5">
-                                <i class="fas fa-crown text-amber-500"></i> Top Contributors Rank
-                            </span>
-                            <a href="https://keralatimetable.in/upload-notes/" class="text-[11px] font-extrabold text-indigo-600 hover:underline">Join board</a>
-                        </div>
-                        <div id="dash-contributors-list" class="space-y-2">
-                            <div class="h-10 rounded-xl bg-slate-200/50 dark:bg-white/5 animate-pulse"></div>
-                            <div class="h-10 rounded-xl bg-slate-200/50 dark:bg-white/5 animate-pulse"></div>
-                            <div class="h-10 rounded-xl bg-slate-200/50 dark:bg-white/5 animate-pulse"></div>
-                        </div>
-                    </div>
                 </div>
             </div>
 
@@ -793,7 +838,7 @@
                         <p class="text-xs font-extrabold text-rose-600 flex items-center gap-1.5">
                             <i class="fas fa-triangle-exclamation text-[11px]"></i> Delete Account Data Permanently
                         </p>
-                        <p class="text-[11px] font-medium text-slate-500 mt-0.5">Removes your profile, @username reservation, and all synced account data.</p>
+                        <p class="text-[11px] font-medium text-slate-500 mt-0.5">Removes your profile, @username reservation, XP records, and synced data.</p>
                     </div>
                     <button type="button" data-delete-action="deleteAccount"
                             class="js-data-delete-btn self-start sm:self-center px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold shadow-md shadow-rose-500/20 transition active:scale-95 shrink-0">
@@ -979,11 +1024,12 @@
         }
     </script>
 
-    <!-- Firebase Auth + RTDB + Custom Avatar Studio + Optional Push + Data Control -->
+    <!-- Firebase Auth + RTDB + Live XP Engine + Avatar Studio + Optional Push + Data Control -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
         import { getAuth, signInWithPopup, GoogleAuthProvider, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-        import { getDatabase, ref, get, set, update, remove } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+        import { getDatabase, ref, get, set, update, remove, query, orderByChild, limitToLast, onValue } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+        import { awardXP, XP_REWARDS, getCurrentWeekKey, getCurrentMonthKey } from "https://keralatimetable.in/kt-xp.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyCQQdEQPqHebt9QCDzWIvZdRUk0g-2dCLs",
@@ -1170,6 +1216,16 @@
             }
         }
 
+        function smallAvatarInnerHTML(avatar, name = 'ST', username = 'student') {
+            const style = avatar?.style || 'notionists';
+            const seed = avatar?.seed || username || 'student';
+            if (style === 'monogram') {
+                return `<span class="text-white font-black text-[11px]">${escapeHTML(getInitials(name))}</span>`;
+            }
+            const url = `https://api.dicebear.com/9.x/${encodeURIComponent(style)}/svg?seed=${encodeURIComponent(seed)}&backgroundType=solid&backgroundColor=transparent`;
+            return `<img src="${url}" alt="${escapeHTML(username)}" loading="lazy" class="w-full h-full object-cover">`;
+        }
+
         // ======================================================================
         // APP STATE
         // ======================================================================
@@ -1181,6 +1237,20 @@
         let draftAvatar = normalizeAvatar(null);
         let studioContext = 'dashboard';
         let pendingFcmToken = null;
+
+        // Live XP & Leaderboard listeners
+        let xpUnsubs = [];
+        let miniLbUnsub = null;
+        let activeDashLbPeriod = 'weekly';
+
+        function cleanupXPListeners() {
+            xpUnsubs.forEach(u => { try { u(); } catch (_) {} });
+            xpUnsubs = [];
+            if (miniLbUnsub) {
+                try { miniLbUnsub(); } catch (_) {}
+                miniLbUnsub = null;
+            }
+        }
 
         const views = {
             loading: document.getElementById('view-loading'),
@@ -1195,6 +1265,10 @@
 
         function escapeHTML(str = '') {
             return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+        }
+
+        function getTodayISTKey() {
+            return new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
         }
 
         function getSafeRedirectUrl() {
@@ -1284,6 +1358,8 @@
         // ======================================================================
         onAuthStateChanged(auth, async (user) => {
             currentUser = user;
+            cleanupXPListeners();
+
             if (!user) {
                 currentProfile = null;
                 syncAccountSessionAndReturn(null, null);
@@ -1410,7 +1486,6 @@
             setPillGroupValue('onboard-sem-group', 'onboard-sem', '');
             document.getElementById('onboard-branch').value = '';
 
-            // Reset optional notification toggle
             pendingFcmToken = null;
             if (notifyToggle) notifyToggle.checked = false;
             if (notifySub) notifySub.textContent = 'Get notified when new exam timetables & circulars drop.';
@@ -1532,7 +1607,6 @@
                 await update(ref(db), updates);
                 currentProfile = profileData;
 
-                // Save optional FCM push subscription if user opted in
                 if (pendingFcmToken) {
                     set(ref(db, `subscribers/${pendingFcmToken}`), {
                         joinedAt: Date.now(),
@@ -1561,6 +1635,191 @@
                 onboardSubmitBtn.innerHTML = '<span>Complete Sign Up</span> <i class="fas fa-arrow-right text-xs"></i>';
             }
         });
+
+        // ======================================================================
+        // LIVE XP SUBSCRIPTIONS, DAILY CHECK-IN & MINI LEADERBOARD
+        // ======================================================================
+        const checkinBtn = document.getElementById('dash-daily-checkin-btn');
+        const checkinLabel = document.getElementById('dash-checkin-label');
+
+        function syncCheckinButtonState(username) {
+            if (!checkinBtn || !checkinLabel || !username) return;
+            const todayKey = getTodayISTKey();
+            const done = localStorage.getItem(`kt_xp_done_${username.toLowerCase()}_checkin_${todayKey}`) === '1';
+            if (done) {
+                checkinBtn.disabled = true;
+                checkinLabel.textContent = 'Checked In Today ✓';
+            } else {
+                checkinBtn.disabled = false;
+                checkinLabel.textContent = `Daily Check-In (+${XP_REWARDS.DAILY_CHECKIN} XP)`;
+            }
+        }
+
+        checkinBtn?.addEventListener('click', async () => {
+            if (!currentUser || !currentProfile?.username) return;
+            haptic(10);
+            checkinBtn.disabled = true;
+            checkinLabel.textContent = 'Claiming...';
+
+            const todayKey = getTodayISTKey();
+            const res = await awardXP(db, auth, currentProfile, XP_REWARDS.DAILY_CHECKIN, {
+                actionKey: `checkin_${todayKey}`,
+                label: 'Daily Check-In Bonus!',
+                subtext: `@${currentProfile.username} · Streak XP added`
+            });
+
+            if (res.ok) {
+                checkinLabel.textContent = 'Checked In Today ✓';
+            } else {
+                checkinBtn.disabled = false;
+                checkinLabel.textContent = `Daily Check-In (+${XP_REWARDS.DAILY_CHECKIN} XP)`;
+                notify('error', 'Could not claim XP right now');
+            }
+        });
+
+        function subscribeUserXP(profile) {
+            const handle = (profile?.username || '').toLowerCase();
+            if (!handle) return;
+
+            const weekKey = getCurrentWeekKey();
+            const monthKey = getCurrentMonthKey();
+
+            const weeklyEl = document.getElementById('dash-xp-weekly');
+            const monthlyEl = document.getElementById('dash-xp-monthly');
+            const lifetimeEl = document.getElementById('dash-xp-lifetime');
+            const headerXpEl = document.getElementById('dash-header-xp');
+
+            xpUnsubs.push(onValue(ref(db, `leaderboards/weekly/${weekKey}/${handle}/xp`), (snap) => {
+                const val = Number(snap.val()) || 0;
+                if (weeklyEl) weeklyEl.textContent = val.toLocaleString('en-IN');
+            }));
+
+            xpUnsubs.push(onValue(ref(db, `leaderboards/monthly/${monthKey}/${handle}/xp`), (snap) => {
+                const val = Number(snap.val()) || 0;
+                if (monthlyEl) monthlyEl.textContent = val.toLocaleString('en-IN');
+            }));
+
+            xpUnsubs.push(onValue(ref(db, `leaderboards/lifetime/${handle}/xp`), (snap) => {
+                const val = Number(snap.val()) || 0;
+                if (lifetimeEl) lifetimeEl.textContent = val.toLocaleString('en-IN');
+                if (headerXpEl) headerXpEl.textContent = `${val.toLocaleString('en-IN')} XP`;
+            }));
+        }
+
+        function subscribeDashMiniLeaderboard(period) {
+            if (miniLbUnsub) {
+                miniLbUnsub();
+                miniLbUnsub = null;
+            }
+            activeDashLbPeriod = period;
+
+            const listEl = document.getElementById('dash-leaderboard-list');
+            const rankBadge = document.getElementById('dash-user-rank-badge');
+            if (!listEl) return;
+
+            const bucketPath =
+                period === 'weekly'  ? `leaderboards/weekly/${getCurrentWeekKey()}` :
+                period === 'monthly' ? `leaderboards/monthly/${getCurrentMonthKey()}` :
+                'leaderboards/lifetime';
+
+            const q = query(ref(db, bucketPath), orderByChild('xp'), limitToLast(20));
+
+            miniLbUnsub = onValue(q, (snap) => {
+                const board = [];
+                snap.forEach(child => {
+                    const v = child.val();
+                    if (v && Number(v.xp) > 0) {
+                        board.push({ username: child.key, ...v, xp: Number(v.xp) || 0 });
+                    }
+                });
+                board.sort((a, b) => b.xp - a.xp);
+
+                const myHandle = (currentProfile?.username || '').toLowerCase();
+                const myIdx = myHandle ? board.findIndex(c => c.username.toLowerCase() === myHandle) : -1;
+                if (rankBadge) {
+                    const periodTag = period === 'weekly' ? 'Weekly' : period === 'monthly' ? 'Monthly' : 'All-Time';
+                    rankBadge.textContent = myIdx >= 0 ? `${periodTag} #${myIdx + 1}` : 'Unranked';
+                }
+
+                if (board.length === 0) {
+                    listEl.innerHTML = `
+                        <div class="text-center py-4 px-2">
+                            <p class="text-xs font-bold text-slate-600">Be the first #1 this ${period}!</p>
+                            <p class="text-[11px] font-medium text-slate-400 mt-0.5">Tap Daily Check-In (+5 XP) to claim the crown.</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                const medalColors = [
+                    'bg-amber-100 text-amber-700',
+                    'bg-slate-200/90 text-slate-700',
+                    'bg-orange-100 text-orange-700'
+                ];
+
+                listEl.innerHTML = board.slice(0, 3).map((c, idx) => {
+                    const isMe = myHandle && c.username.toLowerCase() === myHandle;
+                    return `
+                        <div class="flex items-center justify-between gap-2.5 px-3 py-2 rounded-xl ${isMe ? 'bg-indigo-50/90 dark:bg-indigo-500/20 border-indigo-400/50' : 'bg-white/60 dark:bg-white/5 border-white/60 dark:border-white/10'} border">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <span class="w-6 h-6 rounded-lg ${medalColors[idx] || 'bg-indigo-50 text-indigo-600'} text-[11px] font-black flex items-center justify-center shrink-0">
+                                    #${idx + 1}
+                                </span>
+                                <div class="w-7 h-7 rounded-lg overflow-hidden flex items-center justify-center shrink-0" style="background: ${getBgCss(c.avatar?.bg)};">
+                                    ${smallAvatarInnerHTML(c.avatar, c.name, c.username)}
+                                </div>
+                                <div class="min-w-0">
+                                    <p class="text-xs font-extrabold text-slate-900 truncate">${escapeHTML(c.name || c.username)}${isMe ? ' (You)' : ''}</p>
+                                    <p class="text-[10px] font-bold text-indigo-500 truncate">@${escapeHTML(c.username)}</p>
+                                </div>
+                            </div>
+                            <span class="px-2 py-0.5 rounded-lg bg-indigo-50 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-300 text-[10px] font-black shrink-0">
+                                ${c.xp.toLocaleString('en-IN')} XP
+                            </span>
+                        </div>
+                    `;
+                }).join('');
+            }, () => {
+                listEl.innerHTML = `<p class="text-xs text-slate-500 text-center py-3">Could not load live rankings.</p>`;
+            });
+        }
+
+        document.querySelectorAll('.js-dash-lb-tab').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const period = btn.dataset.dashLb;
+                if (period === activeDashLbPeriod) return;
+                haptic(6);
+                document.querySelectorAll('.js-dash-lb-tab').forEach(b => b.dataset.active = String(b === btn));
+                subscribeDashMiniLeaderboard(period);
+            });
+        });
+
+        async function syncLeaderboardMetaIfPresent(profile) {
+            const handle = (profile?.username || '').toLowerCase();
+            if (!handle) return;
+
+            const metaPatch = {
+                name: profile.name || handle,
+                sem: profile.sem || '',
+                branch: profile.branch || '',
+                avatar: normalizeAvatar(profile.avatar, handle)
+            };
+
+            const paths = [
+                `leaderboards/lifetime/${handle}`,
+                `leaderboards/monthly/${getCurrentMonthKey()}/${handle}`,
+                `leaderboards/weekly/${getCurrentWeekKey()}/${handle}`
+            ];
+
+            await Promise.all(paths.map(async (p) => {
+                try {
+                    const snap = await get(ref(db, `${p}/xp`));
+                    if (snap.exists()) {
+                        await update(ref(db, p), metaPatch);
+                    }
+                } catch (_) {}
+            }));
+        }
 
         // ======================================================================
         // DASHBOARD RENDERER
@@ -1606,7 +1865,10 @@
                 uploadBtn.href = `https://keralatimetable.in/upload-notes/?by=${encodeURIComponent('@' + profile.username)}`;
             }
 
-            loadTopContributors(profile);
+            syncCheckinButtonState(profile.username);
+            cleanupXPListeners();
+            subscribeUserXP(profile);
+            subscribeDashMiniLeaderboard(activeDashLbPeriod);
         }
 
         document.getElementById('copy-handle-btn').addEventListener('click', () => {
@@ -1644,74 +1906,6 @@
                 `).join('');
             } catch (err) {
                 listEl.innerHTML = `<p class="text-xs text-slate-500 font-medium">Could not load updates.</p>`;
-            }
-        }
-
-        async function loadTopContributors(profile) {
-            const listEl = document.getElementById('dash-contributors-list');
-            const rankBadge = document.getElementById('dash-user-rank-badge');
-            const uploadsText = document.getElementById('dash-user-uploads-text');
-            if (!listEl) return;
-
-            try {
-                const snap = await get(ref(db, 'contributors'));
-                let board = [];
-                if (snap.exists()) {
-                    const raw = snap.val();
-                    board = Object.keys(raw)
-                        .map(key => ({ username: key, ...raw[key] }))
-                        .filter(item => (item.uploads || 0) > 0)
-                        .sort((a, b) => (b.uploads || 0) - (a.uploads || 0));
-                }
-
-                const myHandle = (profile?.username || '').toLowerCase();
-                const myIndex = board.findIndex(c => (c.username || '').toLowerCase() === myHandle);
-                const myUploads = myIndex >= 0 ? (board[myIndex].uploads || 0) : (profile?.uploadsCount || 0);
-
-                uploadsText.textContent = `${myUploads} ${myUploads === 1 ? 'Upload' : 'Uploads'}`;
-                rankBadge.textContent = myIndex >= 0 ? `Rank #${myIndex + 1}` : 'Unranked';
-
-                if (board.length === 0) {
-                    listEl.innerHTML = `
-                        <div class="text-center py-3 px-2">
-                            <p class="text-xs font-bold text-slate-600">Be the first #1 Contributor!</p>
-                            <p class="text-[11px] font-medium text-slate-400 mt-0.5">Upload verified notes to appear on the leaderboard.</p>
-                        </div>
-                    `;
-                    return;
-                }
-
-                const medalColors = [
-                    'bg-amber-100 text-amber-600',
-                    'bg-slate-200/80 text-slate-600',
-                    'bg-orange-100 text-orange-600'
-                ];
-
-                listEl.innerHTML = board.slice(0, 3).map((c, idx) => `
-                    <div class="flex items-center justify-between gap-2.5 px-3 py-2 rounded-xl bg-white/60 dark:bg-white/5 border border-white/60 dark:border-white/10">
-                        <div class="flex items-center gap-2.5 min-w-0">
-                            <span class="w-6 h-6 rounded-lg ${medalColors[idx] || 'bg-indigo-50 text-indigo-600'} text-[11px] font-black flex items-center justify-center shrink-0">
-                                #${idx + 1}
-                            </span>
-                            <div class="min-w-0">
-                                <p class="text-xs font-extrabold text-slate-900 truncate">${escapeHTML(c.name || c.username)}</p>
-                                <p class="text-[10px] font-bold text-indigo-500 truncate">@${escapeHTML(c.username)}</p>
-                            </div>
-                        </div>
-                        <span class="px-2 py-0.5 rounded-lg bg-indigo-50 text-indigo-600 text-[10px] font-extrabold shrink-0">
-                            ${c.uploads} ${c.uploads === 1 ? 'Note' : 'Notes'}
-                        </span>
-                    </div>
-                `).join('');
-            } catch (err) {
-                uploadsText.textContent = `${profile?.uploadsCount || 0} Uploads`;
-                rankBadge.textContent = 'Contributor';
-                listEl.innerHTML = `
-                    <div class="text-center py-3 px-2">
-                        <p class="text-xs font-bold text-slate-600">Top Contributors Rank</p>
-                        <p class="text-[11px] font-medium text-slate-400 mt-0.5">Upload notes to earn your spot on the leaderboard.</p>
-                    </div>
-                `;
             }
         }
 
@@ -1767,6 +1961,7 @@
                     currentProfile = { ...currentProfile, ...patch };
                     syncAccountSessionAndReturn(currentUser, currentProfile);
                     renderDashboard(currentUser, currentProfile);
+                    syncLeaderboardMetaIfPresent(currentProfile);
                     notify('amber', 'Academic details cleared');
                 }
             },
@@ -1784,16 +1979,23 @@
             },
             deleteAccount: {
                 title: 'Delete Account Permanently?',
-                desc: 'This removes your profile, releases your @username, and signs you out. This cannot be undone.',
+                desc: 'This removes your profile, XP leaderboard entries, releases your @username, and signs you out. This cannot be undone.',
                 btnText: 'Delete Account',
                 run: async () => {
                     if (!currentUser) return;
                     const uid = currentUser.uid;
                     const handle = currentProfile?.username;
-                    await remove(ref(db, `users/${uid}`));
+                    cleanupXPListeners();
+
                     if (handle) {
-                        await remove(ref(db, `usernames/${handle}`)).catch(() => {});
+                        await Promise.all([
+                            remove(ref(db, `leaderboards/lifetime/${handle}`)).catch(() => {}),
+                            remove(ref(db, `leaderboards/monthly/${getCurrentMonthKey()}/${handle}`)).catch(() => {}),
+                            remove(ref(db, `leaderboards/weekly/${getCurrentWeekKey()}/${handle}`)).catch(() => {}),
+                            remove(ref(db, `usernames/${handle}`)).catch(() => {})
+                        ]);
                     }
+                    await remove(ref(db, `users/${uid}`));
                     await signOut(auth);
                     latestGoogleIdToken = null;
                     window.KTUFlow?.clearAccountSession?.();
@@ -1977,6 +2179,7 @@
                 await update(ref(db, `users/${currentUser.uid}`), { avatar: { ...draftAvatar } });
                 currentProfile.avatar = { ...draftAvatar };
                 renderDashboard(currentUser, currentProfile);
+                syncLeaderboardMetaIfPresent(currentProfile);
                 studioModal.classList.add('hidden');
                 notify('success', 'Avatar saved');
             } catch (err) {
@@ -2008,6 +2211,7 @@
                 currentProfile = { ...currentProfile, ...patch };
                 syncAccountSessionAndReturn(currentUser, currentProfile);
                 renderDashboard(currentUser, currentProfile);
+                syncLeaderboardMetaIfPresent(currentProfile);
                 studioModal.classList.add('hidden');
                 notify('success', 'Profile updated');
             } catch (err) {
@@ -2022,6 +2226,7 @@
         document.querySelectorAll('.js-signout-btn').forEach(btn => {
             btn.addEventListener('click', async () => {
                 haptic(8);
+                cleanupXPListeners();
                 await signOut(auth);
                 latestGoogleIdToken = null;
                 window.KTUFlow?.clearAccountSession?.();
