@@ -488,11 +488,11 @@
                 </div>
             </div>
 
-            <!-- 2. LIVE XP, DAILY CHECK-IN & STUDENT LEADERBOARD HUB -->
+            <!-- 2. LIVE XP & STUDENT LEADERBOARD HUB -->
             <div class="real-glass rounded-[2.25rem] p-6 sm:p-7">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
-                    <!-- Left: Your Live XP Stats + Daily Check-in + Upload Notes -->
+                    <!-- Left: Your Live XP Stats + Auto Daily Bonus Status + Quick Actions -->
                     <div class="lg:col-span-6 space-y-4">
                         <div class="flex items-center justify-between gap-3">
                             <div class="flex items-center gap-3">
@@ -504,7 +504,7 @@
                                         <h2 class="text-base font-black text-slate-900 tracking-tight">Your Live XP &amp; Rank</h2>
                                         <span id="dash-user-rank-badge" class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-600 text-[10px] font-black uppercase tracking-wider">Unranked</span>
                                     </div>
-                                    <p class="text-xs font-medium text-slate-500 mt-0.5">Earn XP from notes, quizzes &amp; daily check-ins.</p>
+                                    <p class="text-xs font-medium text-slate-500 mt-0.5">Earn XP automatically on daily visits, notes &amp; quizzes.</p>
                                 </div>
                             </div>
                         </div>
@@ -528,13 +528,22 @@
                             </div>
                         </div>
 
-                        <!-- Action Buttons: Daily Check-In + Upload Notes -->
+                        <!-- Auto Daily Bonus Status Pill -->
+                        <div id="dash-daily-bonus-pill" class="px-3.5 py-2.5 rounded-2xl inner-glass flex items-center justify-between gap-2 text-xs">
+                            <span class="flex items-center gap-2 font-bold text-slate-700">
+                                <i id="dash-daily-bonus-icon" class="fas fa-fire text-amber-500"></i>
+                                <span id="dash-daily-bonus-text">Daily Visit Bonus (+5 XP)</span>
+                            </span>
+                            <span id="dash-daily-bonus-badge" class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-extrabold">Auto</span>
+                        </div>
+
+                        <!-- Action Buttons: Leaderboard + Upload Notes -->
                         <div class="flex flex-wrap items-center gap-2.5">
-                            <button type="button" id="dash-daily-checkin-btn"
-                                    class="px-4 py-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 disabled:opacity-60 disabled:cursor-not-allowed text-white text-xs font-extrabold shadow-lg shadow-indigo-500/25 flex items-center gap-2 transition active:scale-95">
-                                <i class="fas fa-fire text-amber-300 text-sm"></i>
-                                <span id="dash-checkin-label">Daily Check-In (+5 XP)</span>
-                            </button>
+                            <a href="https://keralatimetable.in/leaderboard.html"
+                               class="px-4 py-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white text-xs font-extrabold shadow-lg shadow-indigo-500/25 flex items-center gap-2 transition active:scale-95">
+                                <i class="fas fa-trophy text-amber-300 text-sm"></i>
+                                <span>View Leaderboard</span>
+                            </a>
 
                             <a id="dash-upload-notes-btn" href="https://keralatimetable.in/upload-notes/"
                                class="px-4 py-3 rounded-2xl result-glass text-slate-800 hover:text-indigo-600 text-xs font-extrabold flex items-center gap-2 transition active:scale-95">
@@ -588,7 +597,6 @@
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-                    <!-- Feature 1: Live Leaderboard -->
                     <a href="https://keralatimetable.in/leaderboard.html" class="result-glass rounded-2xl p-4 flex flex-col justify-between gap-3 group">
                         <div class="flex items-center justify-between">
                             <span class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-sm group-hover:scale-105 transition">
@@ -602,7 +610,6 @@
                         </div>
                     </a>
 
-                    <!-- Feature 2: Activity Points -->
                     <a href="https://keralatimetable.in/activitypoints.html" class="result-glass rounded-2xl p-4 flex flex-col justify-between gap-3 group">
                         <div class="flex items-center justify-between">
                             <span class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-sm group-hover:scale-105 transition">
@@ -616,7 +623,6 @@
                         </div>
                     </a>
 
-                    <!-- Feature 3: Instant Push Alerts -->
                     <a href="https://keralatimetable.in/updates.html" class="result-glass rounded-2xl p-4 flex flex-col justify-between gap-3 group">
                         <div class="flex items-center justify-between">
                             <span class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center text-sm group-hover:scale-105 transition">
@@ -630,7 +636,6 @@
                         </div>
                     </a>
 
-                    <!-- Feature 4: PYQ & Notes Hub -->
                     <a href="https://keralatimetable.in/pyq.html" class="result-glass rounded-2xl p-4 flex flex-col justify-between gap-3 group">
                         <div class="flex items-center justify-between">
                             <span class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-sm group-hover:scale-105 transition">
@@ -771,7 +776,6 @@
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                    <!-- Delete Activity Points Data -->
                     <div class="p-4 rounded-2xl inner-glass flex items-center justify-between gap-3">
                         <div class="min-w-0">
                             <p class="text-xs sm:text-sm font-extrabold text-slate-900 flex items-center gap-2">
@@ -786,7 +790,6 @@
                         </button>
                     </div>
 
-                    <!-- Delete PYQ & Saved Events Progress -->
                     <div class="p-4 rounded-2xl inner-glass flex items-center justify-between gap-3">
                         <div class="min-w-0">
                             <p class="text-xs sm:text-sm font-extrabold text-slate-900 flex items-center gap-2">
@@ -801,7 +804,6 @@
                         </button>
                     </div>
 
-                    <!-- Reset Academic Details -->
                     <div class="p-4 rounded-2xl inner-glass flex items-center justify-between gap-3">
                         <div class="min-w-0">
                             <p class="text-xs sm:text-sm font-extrabold text-slate-900 flex items-center gap-2">
@@ -816,7 +818,6 @@
                         </button>
                     </div>
 
-                    <!-- Reset Local Cache & Theme -->
                     <div class="p-4 rounded-2xl inner-glass flex items-center justify-between gap-3">
                         <div class="min-w-0">
                             <p class="text-xs sm:text-sm font-extrabold text-slate-900 flex items-center gap-2">
@@ -845,6 +846,122 @@
                         Delete Account
                     </button>
                 </div>
+            </div>
+
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- VIEW 4: PUBLIC READ-ONLY STUDENT PROFILE (?u=username)  -->
+        <!-- ======================================================= -->
+        <section id="view-public-profile" class="hidden w-full max-w-2xl animate-fade-up space-y-5">
+
+            <!-- Top Back & Share Row -->
+            <div class="flex items-center justify-between gap-2">
+                <a href="https://keralatimetable.in/leaderboard.html"
+                   class="px-4 py-2 rounded-full result-glass text-xs font-extrabold text-slate-700 flex items-center gap-2 transition active:scale-95">
+                    <i class="fas fa-arrow-left text-[11px] text-indigo-500"></i>
+                    <span>Leaderboard</span>
+                </a>
+                <button type="button" id="pub-share-btn"
+                        class="hidden px-4 py-2 rounded-full result-glass text-xs font-extrabold text-indigo-600 flex items-center gap-1.5 transition active:scale-95">
+                    <i class="fas fa-share-nodes text-[11px]"></i>
+                    <span>Share</span>
+                </button>
+            </div>
+
+            <!-- Not Found State -->
+            <div id="pub-not-found" class="hidden real-glass rounded-[2.25rem] p-8 sm:p-10 text-center">
+                <div class="w-14 h-14 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3 text-xl">
+                    <i class="fas fa-user-slash"></i>
+                </div>
+                <h1 class="text-lg sm:text-xl font-black text-slate-900">Profile Not Found</h1>
+                <p class="text-xs sm:text-sm font-medium text-slate-500 mt-1.5 max-w-sm mx-auto">
+                    This @username hasn't joined the live leaderboard yet or the link is invalid.
+                </p>
+                <a href="https://keralatimetable.in/leaderboard.html"
+                   class="inline-flex items-center gap-2 mt-5 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-md shadow-indigo-500/20 transition active:scale-95">
+                    <i class="fas fa-trophy"></i>
+                    <span>Back to Leaderboard</span>
+                </a>
+            </div>
+
+            <!-- Same Cover + Avatar Card Design (Strictly Read-Only) -->
+            <div id="pub-profile-card" class="hidden real-glass rounded-[2.25rem] overflow-hidden">
+                <div id="pub-cover-banner" class="h-24 sm:h-28 w-full relative overflow-hidden" style="background: linear-gradient(135deg, #6366f1, #8b5cf6);">
+                    <div class="absolute inset-0 banner-pattern opacity-70"></div>
+                    <div class="absolute top-3.5 right-4">
+                        <span id="pub-tier-badge" class="px-3 py-1 rounded-full bg-black/30 backdrop-blur-md text-white text-[10px] font-black uppercase tracking-wider border border-white/20">
+                            Scholar
+                        </span>
+                    </div>
+                </div>
+
+                <div class="px-5 sm:px-8 pb-6 sm:pb-7">
+                    <div class="flex items-end justify-between gap-3">
+                        <div id="pub-avatar-box" class="kt-avatar-box kt-avatar-frame-glass w-20 h-20 sm:w-24 sm:h-24 rounded-[1.5rem] -mt-11 sm:-mt-12 relative z-10 shrink-0"></div>
+
+                        <div class="flex items-center gap-2 pt-3 shrink-0">
+                            <!-- Only shown if viewing your own ?u= link -->
+                            <a id="pub-my-dash-btn" href="/"
+                               class="hidden px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-md shadow-indigo-500/20 flex items-center gap-1.5 transition active:scale-95">
+                                <i class="fas fa-pen text-[10px]"></i>
+                                <span>My Dashboard</span>
+                            </a>
+                            <span id="pub-readonly-badge" class="px-3 py-1.5 rounded-xl inner-glass text-[10px] font-extrabold text-slate-500 flex items-center gap-1.5">
+                                <i class="fas fa-shield-halved text-emerald-500"></i>
+                                <span>Read-Only</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="mt-3.5 min-w-0">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <h1 id="pub-name" class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">Student</h1>
+                            <button type="button" id="pub-copy-handle-btn" title="Copy username"
+                                    class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-600 text-xs font-extrabold hover:bg-indigo-600 hover:text-white transition active:scale-95">
+                                @<span id="pub-username">handle</span>
+                            </button>
+                        </div>
+
+                        <div id="pub-academic-badges" class="flex flex-wrap items-center gap-2 mt-3"></div>
+                    </div>
+
+                    <!-- 3-Bucket Live XP Strip -->
+                    <div class="grid grid-cols-3 gap-2.5 mt-5 pt-5 border-t border-slate-200/60 dark:border-white/10">
+                        <div class="p-3 rounded-2xl inner-glass text-center">
+                            <p class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Weekly</p>
+                            <p id="pub-xp-weekly" class="text-lg sm:text-xl font-black text-indigo-600 mt-0.5">0</p>
+                            <p class="text-[10px] font-bold text-slate-500">XP</p>
+                        </div>
+                        <div class="p-3 rounded-2xl inner-glass text-center">
+                            <p class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Monthly</p>
+                            <p id="pub-xp-monthly" class="text-lg sm:text-xl font-black text-purple-600 mt-0.5">0</p>
+                            <p class="text-[10px] font-bold text-slate-500">XP</p>
+                        </div>
+                        <div class="p-3 rounded-2xl inner-glass text-center">
+                            <p class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Lifetime</p>
+                            <p id="pub-xp-lifetime" class="text-lg sm:text-xl font-black text-emerald-600 mt-0.5">0</p>
+                            <p class="text-[10px] font-bold text-slate-500">XP</p>
+                        </div>
+                    </div>
+
+                    <!-- Tier Progress Bar -->
+                    <div class="mt-4 p-3.5 rounded-2xl inner-glass">
+                        <div class="flex items-center justify-between text-[11px] font-extrabold mb-1.5">
+                            <span id="pub-tier-label" class="text-slate-700">Rank Progress</span>
+                            <span id="pub-tier-next" class="text-indigo-600">0 / 100 XP</span>
+                        </div>
+                        <div class="w-full h-2 rounded-full bg-slate-200/80 dark:bg-slate-800 overflow-hidden">
+                            <div id="pub-tier-bar" class="h-full rounded-full bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 transition-all duration-700" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Safety Notice -->
+            <div id="pub-safety-note" class="hidden inner-glass rounded-2xl px-4 py-3 flex items-center gap-3 text-[11px] font-semibold text-slate-500">
+                <i class="fas fa-lock text-indigo-500 shrink-0"></i>
+                <span>Public profiles are strictly read-only. Messaging and private contact details are disabled for student safety.</span>
             </div>
 
         </section>
@@ -1016,20 +1133,20 @@
         </div>
     </footer>
 
-    <!-- Shared components.js v23 from main domain (Theme Cookie + Chrome Bar Sync) -->
-    <script src="https://keralatimetable.in/components.js?v=23"></script>
+    <!-- Shared components.js v25 from main domain (Desktop Drawer + Haptics + Auto Daily XP + Pending Toast) -->
+    <script src="https://keralatimetable.in/components.js?v=25"></script>
     <script>
         if (typeof loadNavigation === 'function') {
             loadNavigation('account', '', false);
         }
     </script>
 
-    <!-- Firebase Auth + RTDB + Live XP Engine + Avatar Studio + Optional Push + Data Control -->
+    <!-- Firebase Auth + RTDB + Live XP Engine + Read-Only Public Profile (?u=) + Avatar Studio + Data Control -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
         import { getAuth, signInWithPopup, GoogleAuthProvider, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
         import { getDatabase, ref, get, set, update, remove, query, orderByChild, limitToLast, onValue } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
-        import { awardXP, XP_REWARDS, getCurrentWeekKey, getCurrentMonthKey } from "https://keralatimetable.in/kt-xp.js";
+        import { runAutoDailyCheckIn, getTodayISTKey, getCurrentWeekKey, getCurrentMonthKey } from "https://keralatimetable.in/kt-xp.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyCQQdEQPqHebt9QCDzWIvZdRUk0g-2dCLs",
@@ -1049,7 +1166,13 @@
         const db = getDatabase(app);
         const provider = new GoogleAuthProvider();
         const notify = (state, msg) => window.KTUFlow?.capsule?.(state, msg);
-        const haptic = (pattern = 8) => { try { navigator.vibrate?.(pattern); } catch (_) {} };
+        const haptic = (pattern = 'tap') => {
+            if (typeof window.KTUFlow?.haptic === 'function') {
+                window.KTUFlow.haptic(pattern);
+            } else {
+                try { navigator.vibrate?.(typeof pattern === 'number' || Array.isArray(pattern) ? pattern : 8); } catch (_) {}
+            }
+        };
 
         // ======================================================================
         // CROSS-SUBDOMAIN SESSION COOKIE + FLOATING RETURN CONTROLLER
@@ -1099,13 +1222,13 @@
             });
 
             returnGoBtn.onclick = () => {
-                haptic(10);
+                haptic('select');
                 window.KTUFlow?.clearPendingReturn?.();
                 window.location.href = pending.returnTo;
             };
 
             returnDismissBtn.onclick = () => {
-                haptic(6);
+                haptic('soft');
                 window.KTUFlow?.clearPendingReturn?.();
                 hideReturnDock();
             };
@@ -1227,7 +1350,7 @@
         }
 
         // ======================================================================
-        // APP STATE
+        // APP STATE & VIEWS
         // ======================================================================
         let currentUser = null;
         let currentProfile = null;
@@ -1238,7 +1361,6 @@
         let studioContext = 'dashboard';
         let pendingFcmToken = null;
 
-        // Live XP & Leaderboard listeners
         let xpUnsubs = [];
         let miniLbUnsub = null;
         let activeDashLbPeriod = 'weekly';
@@ -1256,7 +1378,8 @@
             loading: document.getElementById('view-loading'),
             login: document.getElementById('view-login'),
             onboarding: document.getElementById('view-onboarding'),
-            dashboard: document.getElementById('view-dashboard')
+            dashboard: document.getElementById('view-dashboard'),
+            publicProfile: document.getElementById('view-public-profile')
         };
 
         function showView(name) {
@@ -1267,8 +1390,122 @@
             return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
         }
 
-        function getTodayISTKey() {
-            return new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
+        // ======================================================================
+        // READ-ONLY PUBLIC PROFILE CONTROLLER (?u=username)
+        // ======================================================================
+        const rawPublicHandle = (new URLSearchParams(window.location.search).get('u') || '').trim().replace(/^@/, '').toLowerCase();
+        const isPublicProfileMode = Boolean(rawPublicHandle);
+
+        function getPublicTier(lifeXP) {
+            const tiers = [
+                { name: 'Newcomer',       min: 0,    next: 100 },
+                { name: 'Active Scholar', min: 100,  next: 300 },
+                { name: 'Rising Star',    min: 300,  next: 750 },
+                { name: 'KTU Pro',        min: 750,  next: 1500 },
+                { name: 'KTU Legend',     min: 1500, next: null }
+            ];
+            let cur = tiers[0];
+            for (const t of tiers) if (lifeXP >= t.min) cur = t;
+            const pct = cur.next ? Math.min(100, Math.round(((lifeXP - cur.min) / (cur.next - cur.min)) * 100)) : 100;
+            return { ...cur, pct };
+        }
+
+        async function loadPublicProfileView(handle) {
+            const notFoundEl = document.getElementById('pub-not-found');
+            const cardEl = document.getElementById('pub-profile-card');
+            const safetyEl = document.getElementById('pub-safety-note');
+            const shareBtn = document.getElementById('pub-share-btn');
+
+            if (!/^[a-z0-9_]{3,20}$/.test(handle)) {
+                showView('publicProfile');
+                notFoundEl.classList.remove('hidden');
+                return;
+            }
+
+            try {
+                const [lifeSnap, monthSnap, weekSnap] = await Promise.all([
+                    get(ref(db, `leaderboards/lifetime/${handle}`)),
+                    get(ref(db, `leaderboards/monthly/${getCurrentMonthKey()}/${handle}`)),
+                    get(ref(db, `leaderboards/weekly/${getCurrentWeekKey()}/${handle}`))
+                ]);
+
+                showView('publicProfile');
+
+                if (!lifeSnap.exists() && !monthSnap.exists() && !weekSnap.exists()) {
+                    notFoundEl.classList.remove('hidden');
+                    return;
+                }
+
+                const base = lifeSnap.val() || monthSnap.val() || weekSnap.val() || {};
+                const lifeXP = Number(lifeSnap.val()?.xp) || 0;
+                const monthXP = Number(monthSnap.val()?.xp) || 0;
+                const weekXP = Number(weekSnap.val()?.xp) || 0;
+                const displayName = base.name || handle;
+
+                const avatarCfg = normalizeAvatar(base.avatar, handle);
+                document.getElementById('pub-cover-banner').style.background = getBgCss(avatarCfg.bg);
+                renderAvatarInto(document.getElementById('pub-avatar-box'), avatarCfg, displayName);
+
+                document.getElementById('pub-name').textContent = displayName;
+                document.getElementById('pub-username').textContent = handle;
+                document.title = `${displayName} (@${handle}) | Kerala Timetable`;
+
+                const badgesEl = document.getElementById('pub-academic-badges');
+                const tags = [];
+                if (base.sem) tags.push(`<span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-[11px] font-extrabold text-indigo-600">${escapeHTML(base.sem)}</span>`);
+                if (base.branch) tags.push(`<span class="px-2.5 py-1 rounded-lg bg-purple-50 text-[11px] font-extrabold text-purple-600">${escapeHTML(base.branch)}</span>`);
+                badgesEl.innerHTML = tags.join('');
+                badgesEl.classList.toggle('hidden', tags.length === 0);
+
+                document.getElementById('pub-xp-weekly').textContent = weekXP.toLocaleString('en-IN');
+                document.getElementById('pub-xp-monthly').textContent = monthXP.toLocaleString('en-IN');
+                document.getElementById('pub-xp-lifetime').textContent = lifeXP.toLocaleString('en-IN');
+
+                const tier = getPublicTier(lifeXP);
+                document.getElementById('pub-tier-badge').textContent = tier.name;
+                document.getElementById('pub-tier-label').textContent = tier.next ? `Tier: ${tier.name}` : `Max Tier · ${tier.name}`;
+                document.getElementById('pub-tier-next').textContent = tier.next
+                    ? `${lifeXP.toLocaleString('en-IN')} / ${tier.next.toLocaleString('en-IN')} XP`
+                    : `${lifeXP.toLocaleString('en-IN')} XP`;
+                requestAnimationFrame(() => {
+                    document.getElementById('pub-tier-bar').style.width = `${tier.pct}%`;
+                });
+
+                // Show "My Dashboard" shortcut only if viewing own profile
+                const mySession = window.KTUFlow?.getAccountSession?.();
+                const isMe = mySession?.username && mySession.username.toLowerCase() === handle;
+                document.getElementById('pub-my-dash-btn').classList.toggle('hidden', !isMe);
+                document.getElementById('pub-readonly-badge').classList.toggle('hidden', isMe);
+
+                document.getElementById('pub-copy-handle-btn').onclick = () => {
+                    haptic('soft');
+                    navigator.clipboard?.writeText(`@${handle}`);
+                    notify('success', `Copied @${handle}`);
+                };
+
+                shareBtn.classList.remove('hidden');
+                shareBtn.onclick = () => {
+                    haptic('select');
+                    const url = `https://account.keralatimetable.in/?u=${encodeURIComponent(handle)}`;
+                    if (navigator.share) {
+                        navigator.share({ title: `${displayName} (@${handle}) · Kerala Timetable`, url }).catch(() => {});
+                    } else {
+                        navigator.clipboard?.writeText(url);
+                        notify('success', 'Profile link copied!');
+                    }
+                };
+
+                cardEl.classList.remove('hidden');
+                safetyEl.classList.remove('hidden');
+            } catch (err) {
+                console.error('Public profile load error:', err);
+                showView('publicProfile');
+                notFoundEl.classList.remove('hidden');
+            }
+        }
+
+        if (isPublicProfileMode) {
+            loadPublicProfileView(rawPublicHandle);
         }
 
         function getSafeRedirectUrl() {
@@ -1301,7 +1538,7 @@
 
             group.querySelectorAll('.choice-pill').forEach(btn => {
                 btn.addEventListener('click', () => {
-                    haptic(6);
+                    haptic('soft');
                     const isAlreadySelected = btn.dataset.selected === 'true';
                     group.querySelectorAll('.choice-pill').forEach(b => b.dataset.selected = 'false');
                     if (isAlreadySelected) {
@@ -1334,7 +1571,7 @@
         // ======================================================================
         const googleBtn = document.getElementById('google-login-btn');
         googleBtn.addEventListener('click', async () => {
-            haptic(10);
+            haptic('select');
             const original = googleBtn.innerHTML;
             googleBtn.innerHTML = '<i class="fas fa-circle-notch fa-spin text-indigo-600"></i> <span>Signing in...</span>';
             googleBtn.disabled = true;
@@ -1358,6 +1595,18 @@
         // ======================================================================
         onAuthStateChanged(auth, async (user) => {
             currentUser = user;
+
+            if (isPublicProfileMode) {
+                if (user) {
+                    get(ref(db, `users/${user.uid}/username`)).then(snap => {
+                        const isMe = snap.exists() && String(snap.val()).toLowerCase() === rawPublicHandle;
+                        document.getElementById('pub-my-dash-btn')?.classList.toggle('hidden', !isMe);
+                        document.getElementById('pub-readonly-badge')?.classList.toggle('hidden', isMe);
+                    }).catch(() => {});
+                }
+                return;
+            }
+
             cleanupXPListeners();
 
             if (!user) {
@@ -1416,7 +1665,7 @@
                 return;
             }
 
-            haptic(8);
+            haptic('tap');
             notifyToggle.disabled = true;
             notifySub.textContent = 'Requesting permission...';
 
@@ -1470,7 +1719,7 @@
             `).join('');
             bar.querySelectorAll('.kt-swatch').forEach(btn => {
                 btn.addEventListener('click', () => {
-                    haptic(6);
+                    haptic('soft');
                     draftAvatar.bg = btn.dataset.bg;
                     renderAvatarInto(document.getElementById('onboard-avatar-preview'), draftAvatar, onboardName.value);
                     renderOnboardSwatchBar();
@@ -1515,7 +1764,7 @@
         });
 
         document.getElementById('onboard-shuffle-btn').addEventListener('click', () => {
-            haptic(8);
+            haptic('tap');
             const styles = AVATAR_STYLES.filter(s => s.id !== 'monogram');
             draftAvatar.style = styles[Math.floor(Math.random() * styles.length)].id;
             draftAvatar.seed = randomSeed();
@@ -1525,7 +1774,7 @@
         });
 
         document.getElementById('onboard-customize-btn').addEventListener('click', () => {
-            haptic(8);
+            haptic('tap');
             openStudioModal('onboarding', 'avatar');
         });
 
@@ -1576,7 +1825,7 @@
             e.preventDefault();
             if (!currentUser || !isUsernameAvailable || !onboardAgree.checked) return;
 
-            haptic(10);
+            haptic('select');
             const name = onboardName.value.trim();
             const handle = onboardUsername.value.trim().toLowerCase();
             const scheme = document.getElementById('onboard-scheme').value;
@@ -1637,45 +1886,33 @@
         });
 
         // ======================================================================
-        // LIVE XP SUBSCRIPTIONS, DAILY CHECK-IN & MINI LEADERBOARD
+        // LIVE XP SUBSCRIPTIONS, AUTO DAILY BONUS STATUS & MINI LEADERBOARD
         // ======================================================================
-        const checkinBtn = document.getElementById('dash-daily-checkin-btn');
-        const checkinLabel = document.getElementById('dash-checkin-label');
+        function syncDailyBonusStatus(profile) {
+            const textEl = document.getElementById('dash-daily-bonus-text');
+            const badgeEl = document.getElementById('dash-daily-bonus-badge');
+            const handle = (profile?.username || '').toLowerCase();
+            if (!textEl || !badgeEl || !handle) return;
 
-        function syncCheckinButtonState(username) {
-            if (!checkinBtn || !checkinLabel || !username) return;
             const todayKey = getTodayISTKey();
-            const done = localStorage.getItem(`kt_xp_done_${username.toLowerCase()}_checkin_${todayKey}`) === '1';
-            if (done) {
-                checkinBtn.disabled = true;
-                checkinLabel.textContent = 'Checked In Today ✓';
-            } else {
-                checkinBtn.disabled = false;
-                checkinLabel.textContent = `Daily Check-In (+${XP_REWARDS.DAILY_CHECKIN} XP)`;
+            const claimedCookie = document.cookie.split('; ').some(r => r === `kt_xp_checkin_${handle}=${todayKey}`);
+            const claimedLocal = localStorage.getItem(`kt_xp_done_${handle}_checkin_${todayKey}`) === '1';
+
+            if (claimedCookie || claimedLocal) {
+                textEl.textContent = 'Daily Visit Bonus (+5 XP)';
+                badgeEl.textContent = 'Claimed Today ✓';
+                badgeEl.className = 'px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-extrabold';
+                return;
             }
+
+            runAutoDailyCheckIn(db, auth, profile).then((res) => {
+                if (res?.ok) {
+                    textEl.textContent = 'Daily Visit Bonus (+5 XP)';
+                    badgeEl.textContent = 'Claimed Today ✓';
+                    badgeEl.className = 'px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-extrabold';
+                }
+            }).catch(() => {});
         }
-
-        checkinBtn?.addEventListener('click', async () => {
-            if (!currentUser || !currentProfile?.username) return;
-            haptic(10);
-            checkinBtn.disabled = true;
-            checkinLabel.textContent = 'Claiming...';
-
-            const todayKey = getTodayISTKey();
-            const res = await awardXP(db, auth, currentProfile, XP_REWARDS.DAILY_CHECKIN, {
-                actionKey: `checkin_${todayKey}`,
-                label: 'Daily Check-In Bonus!',
-                subtext: `@${currentProfile.username} · Streak XP added`
-            });
-
-            if (res.ok) {
-                checkinLabel.textContent = 'Checked In Today ✓';
-            } else {
-                checkinBtn.disabled = false;
-                checkinLabel.textContent = `Daily Check-In (+${XP_REWARDS.DAILY_CHECKIN} XP)`;
-                notify('error', 'Could not claim XP right now');
-            }
-        });
 
         function subscribeUserXP(profile) {
             const handle = (profile?.username || '').toLowerCase();
@@ -1745,7 +1982,7 @@
                     listEl.innerHTML = `
                         <div class="text-center py-4 px-2">
                             <p class="text-xs font-bold text-slate-600">Be the first #1 this ${period}!</p>
-                            <p class="text-[11px] font-medium text-slate-400 mt-0.5">Tap Daily Check-In (+5 XP) to claim the crown.</p>
+                            <p class="text-[11px] font-medium text-slate-400 mt-0.5">Visit daily or upload notes to claim the crown.</p>
                         </div>
                     `;
                     return;
@@ -1760,7 +1997,7 @@
                 listEl.innerHTML = board.slice(0, 3).map((c, idx) => {
                     const isMe = myHandle && c.username.toLowerCase() === myHandle;
                     return `
-                        <div class="flex items-center justify-between gap-2.5 px-3 py-2 rounded-xl ${isMe ? 'bg-indigo-50/90 dark:bg-indigo-500/20 border-indigo-400/50' : 'bg-white/60 dark:bg-white/5 border-white/60 dark:border-white/10'} border">
+                        <a href="?u=${encodeURIComponent(c.username)}" class="flex items-center justify-between gap-2.5 px-3 py-2 rounded-xl ${isMe ? 'bg-indigo-50/90 dark:bg-indigo-500/20 border-indigo-400/50' : 'bg-white/60 dark:bg-white/5 border-white/60 dark:border-white/10'} border hover:border-indigo-400/60 transition active:scale-[0.99]">
                             <div class="flex items-center gap-2.5 min-w-0">
                                 <span class="w-6 h-6 rounded-lg ${medalColors[idx] || 'bg-indigo-50 text-indigo-600'} text-[11px] font-black flex items-center justify-center shrink-0">
                                     #${idx + 1}
@@ -1776,7 +2013,7 @@
                             <span class="px-2 py-0.5 rounded-lg bg-indigo-50 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-300 text-[10px] font-black shrink-0">
                                 ${c.xp.toLocaleString('en-IN')} XP
                             </span>
-                        </div>
+                        </a>
                     `;
                 }).join('');
             }, () => {
@@ -1788,7 +2025,7 @@
             btn.addEventListener('click', () => {
                 const period = btn.dataset.dashLb;
                 if (period === activeDashLbPeriod) return;
-                haptic(6);
+                haptic('select');
                 document.querySelectorAll('.js-dash-lb-tab').forEach(b => b.dataset.active = String(b === btn));
                 subscribeDashMiniLeaderboard(period);
             });
@@ -1865,15 +2102,15 @@
                 uploadBtn.href = `https://keralatimetable.in/upload-notes/?by=${encodeURIComponent('@' + profile.username)}`;
             }
 
-            syncCheckinButtonState(profile.username);
             cleanupXPListeners();
             subscribeUserXP(profile);
             subscribeDashMiniLeaderboard(activeDashLbPeriod);
+            syncDailyBonusStatus(profile);
         }
 
         document.getElementById('copy-handle-btn').addEventListener('click', () => {
             if (!currentProfile?.username) return;
-            haptic(8);
+            haptic('soft');
             navigator.clipboard?.writeText(`@${currentProfile.username}`);
             notify('success', `Copied @${currentProfile.username}`);
         });
@@ -2016,7 +2253,7 @@
                 const actionKey = btn.dataset.deleteAction;
                 const cfg = DELETE_ACTIONS[actionKey];
                 if (!cfg) return;
-                haptic(8);
+                haptic('tap');
                 pendingDeleteAction = actionKey;
                 deleteTitleEl.textContent = cfg.title;
                 deleteDescEl.textContent = cfg.desc;
@@ -2025,13 +2262,13 @@
             });
         });
 
-        deleteCancelBtn.addEventListener('click', () => { haptic(6); closeDeleteModal(); });
+        deleteCancelBtn.addEventListener('click', () => { haptic('soft'); closeDeleteModal(); });
         deleteModal.addEventListener('click', (e) => { if (e.target === deleteModal) closeDeleteModal(); });
 
         deleteConfirmBtn.addEventListener('click', async () => {
             const cfg = DELETE_ACTIONS[pendingDeleteAction];
             if (!cfg) return;
-            haptic([10, 30, 12]);
+            haptic('error');
             deleteConfirmBtn.disabled = true;
             deleteConfirmBtn.innerHTML = '<i class="fas fa-circle-notch fa-spin mr-1.5"></i> Deleting...';
             try {
@@ -2083,7 +2320,7 @@
             `).join('');
             styleGrid.querySelectorAll('button').forEach(btn => {
                 btn.addEventListener('click', () => {
-                    haptic(6);
+                    haptic('soft');
                     draftAvatar.style = btn.dataset.style;
                     renderStudioControls();
                 });
@@ -2096,7 +2333,7 @@
             `).join('');
             bgGrid.querySelectorAll('button').forEach(btn => {
                 btn.addEventListener('click', () => {
-                    haptic(6);
+                    haptic('soft');
                     draftAvatar.bg = btn.dataset.bg;
                     renderStudioControls();
                 });
@@ -2111,7 +2348,7 @@
             `).join('');
             frameGrid.querySelectorAll('button').forEach(btn => {
                 btn.addEventListener('click', () => {
-                    haptic(6);
+                    haptic('soft');
                     draftAvatar.frame = btn.dataset.frame;
                     renderStudioControls();
                 });
@@ -2119,7 +2356,7 @@
         }
 
         function openStudioModal(context, initialTab = 'avatar') {
-            haptic(8);
+            haptic('tap');
             studioContext = context;
             studioTabsBar.classList.toggle('hidden', context === 'onboarding');
             studioApplyBtn.textContent = context === 'onboarding' ? 'Use This Avatar' : 'Save Avatar';
@@ -2137,17 +2374,17 @@
             studioModal.classList.remove('hidden');
         }
 
-        tabAvatarBtn.addEventListener('click', () => { haptic(6); switchStudioTab('avatar'); });
-        tabProfileBtn.addEventListener('click', () => { haptic(6); switchStudioTab('profile'); });
+        tabAvatarBtn.addEventListener('click', () => { haptic('soft'); switchStudioTab('avatar'); });
+        tabProfileBtn.addEventListener('click', () => { haptic('soft'); switchStudioTab('profile'); });
 
         document.getElementById('open-edit-modal-btn').addEventListener('click', () => openStudioModal('dashboard', 'profile'));
         document.getElementById('open-avatar-studio-btn').addEventListener('click', () => openStudioModal('dashboard', 'avatar'));
         document.getElementById('dash-avatar-trigger').addEventListener('click', () => openStudioModal('dashboard', 'avatar'));
-        document.getElementById('close-studio-modal-btn').addEventListener('click', () => { haptic(6); studioModal.classList.add('hidden'); });
+        document.getElementById('close-studio-modal-btn').addEventListener('click', () => { haptic('soft'); studioModal.classList.add('hidden'); });
         studioModal.addEventListener('click', (e) => { if (e.target === studioModal) studioModal.classList.add('hidden'); });
 
         document.getElementById('studio-shuffle-btn').addEventListener('click', () => {
-            haptic(8);
+            haptic('tap');
             const styles = AVATAR_STYLES.filter(s => s.id !== 'monogram');
             draftAvatar.style = styles[Math.floor(Math.random() * styles.length)].id;
             draftAvatar.seed = randomSeed();
@@ -2162,7 +2399,7 @@
         });
 
         studioApplyBtn.addEventListener('click', async () => {
-            haptic(10);
+            haptic('select');
             if (studioContext === 'onboarding') {
                 renderAvatarInto(document.getElementById('onboard-avatar-preview'), draftAvatar, onboardName.value);
                 renderOnboardSwatchBar();
@@ -2193,7 +2430,7 @@
         panelProfile.addEventListener('submit', async (e) => {
             e.preventDefault();
             if (!currentUser) return;
-            haptic(10);
+            haptic('select');
 
             const saveBtn = document.getElementById('edit-save-btn');
             saveBtn.disabled = true;
@@ -2225,7 +2462,7 @@
         // Sign Out
         document.querySelectorAll('.js-signout-btn').forEach(btn => {
             btn.addEventListener('click', async () => {
-                haptic(8);
+                haptic('tap');
                 cleanupXPListeners();
                 await signOut(auth);
                 latestGoogleIdToken = null;
