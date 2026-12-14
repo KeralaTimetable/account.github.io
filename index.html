@@ -473,6 +473,9 @@
                             <button id="copy-handle-btn" title="Copy username" class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-600 text-xs font-extrabold hover:bg-indigo-600 hover:text-white transition active:scale-95">
                                 @<span id="dash-username">handle</span>
                             </button>
+                            <a id="dash-alltime-rank-pill" href="https://keralatimetable.in/leaderboard.html" title="All-Time Leaderboard Rank"
+                               class="hidden px-2.5 py-0.5 rounded-full text-xs font-black flex items-center gap-1 hover:opacity-95 transition active:scale-95">
+                            </a>
                             <a href="https://keralatimetable.in/leaderboard.html" title="View Live Leaderboard" class="px-2.5 py-0.5 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white text-xs font-black shadow-sm shadow-indigo-500/25 flex items-center gap-1 hover:opacity-95 transition active:scale-95">
                                 <i class="fas fa-bolt text-amber-300 text-[10px]"></i>
                                 <span id="dash-header-xp">0 XP</span>
@@ -947,6 +950,9 @@
                                     class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-600 text-xs font-extrabold hover:bg-indigo-600 hover:text-white transition active:scale-95">
                                 @<span id="pub-username">handle</span>
                             </button>
+                            <a id="pub-alltime-rank-pill" href="https://keralatimetable.in/leaderboard.html" title="All-Time Leaderboard Rank"
+                               class="hidden px-2.5 py-0.5 rounded-full text-xs font-black flex items-center gap-1 hover:opacity-95 transition active:scale-95">
+                            </a>
                         </div>
 
                         <div id="pub-academic-badges" class="flex flex-wrap items-center gap-2 mt-3"></div>
@@ -1394,6 +1400,46 @@
         }
 
         // ======================================================================
+        // ALL-TIME RANK HELPER (#1, #2, #3 ... #N)
+        // ======================================================================
+        function computeAllTimeRank(lifetimeVal, handle) {
+            if (!lifetimeVal || typeof lifetimeVal !== 'object' || !handle) return null;
+            const target = handle.toLowerCase();
+            const ranked = Object.entries(lifetimeVal)
+                .map(([key, v]) => ({ username: key.toLowerCase(), xp: Number(v?.xp) || 0 }))
+                .filter(entry => entry.xp > 0)
+                .sort((a, b) => b.xp - a.xp);
+            const idx = ranked.findIndex(entry => entry.username === target);
+            return idx >= 0 ? idx + 1 : null;
+        }
+
+        function renderAllTimeRankPill(el, rank) {
+            if (!el) return;
+            if (!rank || rank < 1) {
+                el.classList.add('hidden');
+                el.innerHTML = '';
+                return;
+            }
+
+            let styleCls = 'bg-indigo-50 dark:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-400/30';
+            let iconCls = 'fa-trophy text-[9px] text-indigo-500 dark:text-indigo-300';
+
+            if (rank === 1) {
+                styleCls = 'bg-gradient-to-r from-amber-400 to-yellow-500 text-amber-950 shadow-sm shadow-amber-500/30';
+                iconCls = 'fa-crown text-[10px] text-amber-900';
+            } else if (rank === 2) {
+                styleCls = 'bg-gradient-to-r from-slate-200 to-slate-300 text-slate-800 shadow-sm';
+                iconCls = 'fa-medal text-[10px] text-slate-700';
+            } else if (rank === 3) {
+                styleCls = 'bg-gradient-to-r from-orange-300 to-amber-500 text-orange-950 shadow-sm shadow-orange-500/25';
+                iconCls = 'fa-medal text-[10px] text-orange-900';
+            }
+
+            el.className = `px-2.5 py-0.5 rounded-full text-xs font-black flex items-center gap-1 hover:opacity-95 transition active:scale-95 ${styleCls}`;
+            el.innerHTML = `<i class="fas ${iconCls}"></i><span>#${rank} All-Time</span>`;
+        }
+
+        // ======================================================================
         // APP STATE & VIEWS
         // ======================================================================
         let currentUser = null;
@@ -1408,6 +1454,7 @@
         let xpUnsubs = [];
         let miniLbUnsub = null;
         let activeDashLbPeriod = 'weekly';
+        let myAllTimeRank = null;
 
         function cleanupXPListeners() {
             xpUnsubs.forEach(u => { try { u(); } catch (_) {} });
@@ -1416,6 +1463,7 @@
                 try { miniLbUnsub(); } catch (_) {}
                 miniLbUnsub = null;
             }
+            myAllTimeRank = null;
         }
 
         const views = {
@@ -1586,10 +1634,11 @@
             }
 
             try {
-                const [lifeSnap, monthSnap, weekSnap] = await Promise.all([
+                const [lifeSnap, monthSnap, weekSnap, allLifetimeSnap] = await Promise.all([
                     get(ref(db, `leaderboards/lifetime/${handle}`)),
                     get(ref(db, `leaderboards/monthly/${getCurrentMonthKey()}/${handle}`)),
-                    get(ref(db, `leaderboards/weekly/${getCurrentWeekKey()}/${handle}`))
+                    get(ref(db, `leaderboards/weekly/${getCurrentWeekKey()}/${handle}`)),
+                    get(ref(db, 'leaderboards/lifetime'))
                 ]);
 
                 showView('publicProfile');
@@ -1613,6 +1662,10 @@
                 document.getElementById('pub-username').textContent = handle;
                 document.title = `${displayName} (@${handle}) | Kerala Timetable`;
 
+                // Render All-Time Rank Badge (#1, #2, #3 ... #N)
+                const pubAllTimeRank = computeAllTimeRank(allLifetimeSnap.val(), handle);
+                renderAllTimeRankPill(document.getElementById('pub-alltime-rank-pill'), pubAllTimeRank);
+
                 const badgesEl = document.getElementById('pub-academic-badges');
                 const tags = [];
                 if (base.sem) tags.push(`<span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-[11px] font-extrabold text-indigo-600">${escapeHTML(base.sem)}</span>`);
@@ -1625,7 +1678,7 @@
                 document.getElementById('pub-xp-lifetime').textContent = lifeXP.toLocaleString('en-IN');
 
                 const tier = getPublicTier(lifeXP);
-                document.getElementById('pub-tier-badge').textContent = tier.name;
+                document.getElementById('pub-tier-badge').textContent = pubAllTimeRank ? `#${pubAllTimeRank} · ${tier.name}` : tier.name;
                 document.getElementById('pub-tier-label').textContent = tier.next ? `Tier: ${tier.name}` : `Max Tier · ${tier.name}`;
                 document.getElementById('pub-tier-next').textContent = tier.next
                     ? `${lifeXP.toLocaleString('en-IN')} / ${tier.next.toLocaleString('en-IN')} XP`
@@ -2052,7 +2105,7 @@
         });
 
         // ======================================================================
-        // LIVE XP SUBSCRIPTIONS, AUTO DAILY BONUS STATUS & MINI LEADERBOARD
+        // LIVE XP SUBSCRIPTIONS, ALL-TIME RANK, DAILY BONUS & MINI LEADERBOARD
         // ======================================================================
         function syncDailyBonusStatus(profile) {
             const textEl = document.getElementById('dash-daily-bonus-text');
@@ -2091,6 +2144,7 @@
             const monthlyEl = document.getElementById('dash-xp-monthly');
             const lifetimeEl = document.getElementById('dash-xp-lifetime');
             const headerXpEl = document.getElementById('dash-header-xp');
+            const allTimePill = document.getElementById('dash-alltime-rank-pill');
 
             xpUnsubs.push(onValue(ref(db, `leaderboards/weekly/${weekKey}/${handle}/xp`), (snap) => {
                 const val = Number(snap.val()) || 0;
@@ -2106,6 +2160,16 @@
                 const val = Number(snap.val()) || 0;
                 if (lifetimeEl) lifetimeEl.textContent = val.toLocaleString('en-IN');
                 if (headerXpEl) headerXpEl.textContent = `${val.toLocaleString('en-IN')} XP`;
+            }));
+
+            // Live All-Time Rank (#1, #2, #3 ... #N) across all ranked users
+            xpUnsubs.push(onValue(ref(db, 'leaderboards/lifetime'), (snap) => {
+                myAllTimeRank = computeAllTimeRank(snap.val(), handle);
+                renderAllTimeRankPill(allTimePill, myAllTimeRank);
+                if (activeDashLbPeriod === 'lifetime') {
+                    const rankBadge = document.getElementById('dash-user-rank-badge');
+                    if (rankBadge) rankBadge.textContent = myAllTimeRank ? `All-Time #${myAllTimeRank}` : 'Unranked';
+                }
             }));
         }
 
@@ -2141,7 +2205,11 @@
                 const myIdx = myHandle ? board.findIndex(c => c.username.toLowerCase() === myHandle) : -1;
                 if (rankBadge) {
                     const periodTag = period === 'weekly' ? 'Weekly' : period === 'monthly' ? 'Monthly' : 'All-Time';
-                    rankBadge.textContent = myIdx >= 0 ? `${periodTag} #${myIdx + 1}` : 'Unranked';
+                    if (period === 'lifetime' && myAllTimeRank) {
+                        rankBadge.textContent = `All-Time #${myAllTimeRank}`;
+                    } else {
+                        rankBadge.textContent = myIdx >= 0 ? `${periodTag} #${myIdx + 1}` : 'Unranked';
+                    }
                 }
 
                 if (board.length === 0) {
