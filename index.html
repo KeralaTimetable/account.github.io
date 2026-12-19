@@ -104,11 +104,12 @@
             box-shadow: 0 0 0 2.5px #0f172a, 0 0 0 4.5px #818cf8;
         }
 
-        /* Modal & Mini-Leaderboard Segmented Tabs */
+        /* Segmented Tabs (Dashboard + Modal + Mini-Leaderboard) */
         .studio-tab { transition: all 0.2s ease; }
+        .studio-tab:active { transform: scale(0.95); }
         html body .studio-tab[data-active="true"],
         html.dark body .studio-tab[data-active="true"] {
-            background: #4f46e5 !important;
+            background: linear-gradient(135deg, #4f46e5, #6366f1) !important;
             color: #ffffff !important;
             box-shadow: 0 6px 14px -4px rgba(79, 70, 229, 0.45) !important;
         }
@@ -118,6 +119,9 @@
             background-image: radial-gradient(rgba(255, 255, 255, 0.26) 1px, transparent 1px);
             background-size: 16px 16px;
         }
+
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
 </head>
 
@@ -133,7 +137,7 @@
     </div>
 
     <!-- Main Container -->
-    <main class="flex-grow flex items-center justify-center w-full px-4 py-8 sm:py-12 pb-24 relative z-10">
+    <main class="flex-grow flex items-center justify-center w-full px-4 py-6 sm:py-10 pb-24 relative z-10">
 
         <!-- ======================================================= -->
         <!-- VIEW 0: LOADING                                         -->
@@ -179,7 +183,7 @@
                             More than a login.
                         </h2>
                         <p class="text-xs font-medium text-slate-500 mt-2 leading-relaxed">
-                            Earn XP &amp; daily streaks, unlock badges, export your KTU Student Card, sync Activity Points, and claim your @username.
+                            Earn XP &amp; daily streaks, unlock badges, export your Story Card, sync Activity Points, and claim your @username.
                         </p>
                     </div>
 
@@ -438,16 +442,16 @@
         </section>
 
         <!-- ======================================================= -->
-        <!-- VIEW 3: PREMIUM ACCOUNT DASHBOARD                       -->
+        <!-- VIEW 3: COMPACT TABBED ACCOUNT DASHBOARD                -->
         <!-- ======================================================= -->
-        <section id="view-dashboard" class="hidden w-full max-w-5xl animate-fade-up space-y-5">
+        <section id="view-dashboard" class="hidden w-full max-w-5xl animate-fade-up space-y-4">
 
-            <!-- 1. Rich Profile Cover Card -->
+            <!-- 1. Rich Profile Cover Card (Always Visible) -->
             <div class="real-glass rounded-[2.25rem] overflow-hidden">
                 <div id="dash-cover-banner" class="h-24 sm:h-28 w-full relative overflow-hidden" style="background: linear-gradient(135deg, #6366f1, #8b5cf6);">
                     <div class="absolute inset-0 banner-pattern opacity-70"></div>
                     <div class="absolute top-3.5 right-4 flex items-center gap-2">
-                        <button type="button" id="dash-card-btn" title="Download 9:16 Student Card PNG" class="px-3 py-1.5 rounded-full bg-black/25 hover:bg-black/40 backdrop-blur-md text-white text-[11px] font-extrabold flex items-center gap-1.5 border border-white/20 transition active:scale-95">
+                        <button type="button" id="dash-card-btn" title="Download Story Card PNG" class="px-3 py-1.5 rounded-full bg-black/25 hover:bg-black/40 backdrop-blur-md text-white text-[11px] font-extrabold flex items-center gap-1.5 border border-white/20 transition active:scale-95">
                             <i class="fas fa-id-card text-[10px]"></i> <span>Story Card</span>
                         </button>
                         <button type="button" id="open-avatar-studio-btn" class="px-3 py-1.5 rounded-full bg-black/25 hover:bg-black/40 backdrop-blur-md text-white text-[11px] font-extrabold flex items-center gap-1.5 border border-white/20 transition active:scale-95">
@@ -456,7 +460,7 @@
                     </div>
                 </div>
 
-                <div class="px-5 sm:px-8 pb-6 sm:pb-7">
+                <div class="px-5 sm:px-8 pb-5 sm:pb-6">
                     <div class="flex items-end justify-between gap-3">
                         <button type="button" id="dash-avatar-trigger" title="Customize avatar" class="relative z-10 -mt-11 sm:-mt-12 group shrink-0 focus:outline-none">
                             <div id="dash-avatar-box" class="kt-avatar-box kt-avatar-frame-glass w-20 h-20 sm:w-24 sm:h-24 rounded-[1.5rem] group-hover:scale-[1.03]"></div>
@@ -506,22 +510,46 @@
                         <p id="dash-email" class="text-xs font-medium text-slate-500 mt-1 truncate"></p>
                     </div>
 
-                    <div class="mt-5 pt-4 border-t border-slate-200/60 dark:border-white/10 flex flex-wrap items-center justify-between gap-3">
+                    <div class="mt-4 pt-3.5 border-t border-slate-200/60 dark:border-white/10 flex flex-wrap items-center justify-between gap-3">
                         <div id="dash-academic-badges" class="flex flex-wrap items-center gap-2"></div>
                         <span id="dash-joined-date" class="text-[11px] font-bold text-slate-400"></span>
                     </div>
                 </div>
             </div>
 
-            <!-- 2. LIVE XP, STREAK & STUDENT LEADERBOARD HUB -->
-            <div class="real-glass rounded-[2.25rem] p-6 sm:p-7">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <!-- 2. STICKY DASHBOARD SECTION TABS (Eliminates Long Scrolling) -->
+            <div class="sticky top-[66px] sm:top-[76px] z-30 flex justify-center">
+                <div id="dash-section-tabs" class="glass-pill rounded-full p-1 inline-flex items-center gap-1 max-w-full overflow-x-auto hide-scrollbar" role="tablist">
+                    <button type="button" role="tab" data-dash-tab="overview" data-active="true"
+                            class="studio-tab js-dash-section-tab px-4 py-2 rounded-full text-xs font-extrabold text-slate-700 dark:text-slate-200 whitespace-nowrap flex items-center gap-1.5">
+                        <i class="fas fa-bolt text-[11px]"></i><span>Overview</span>
+                    </button>
+                    <button type="button" role="tab" data-dash-tab="rewards" data-active="false"
+                            class="studio-tab js-dash-section-tab px-4 py-2 rounded-full text-xs font-extrabold text-slate-700 dark:text-slate-200 whitespace-nowrap flex items-center gap-1.5">
+                        <i class="fas fa-medal text-[11px]"></i><span>Rewards</span>
+                    </button>
+                    <button type="button" role="tab" data-dash-tab="tools" data-active="false"
+                            class="studio-tab js-dash-section-tab px-4 py-2 rounded-full text-xs font-extrabold text-slate-700 dark:text-slate-200 whitespace-nowrap flex items-center gap-1.5">
+                        <i class="fas fa-layer-group text-[11px]"></i><span>Tools</span>
+                    </button>
+                    <button type="button" role="tab" data-dash-tab="privacy" data-active="false"
+                            class="studio-tab js-dash-section-tab px-4 py-2 rounded-full text-xs font-extrabold text-slate-700 dark:text-slate-200 whitespace-nowrap flex items-center gap-1.5">
+                        <i class="fas fa-shield-halved text-[11px]"></i><span>Privacy</span>
+                    </button>
+                </div>
+            </div>
 
-                    <!-- Left: Your Live XP Stats + Streak & Freeze + Quick Actions -->
-                    <div class="lg:col-span-6 space-y-4">
-                        <div class="flex items-center justify-between gap-3">
+            <!-- =================================================== -->
+            <!-- TAB 1: OVERVIEW (XP, Streak, Top 3 & Latest Alerts) -->
+            <!-- =================================================== -->
+            <div id="dash-panel-overview" class="dash-tab-panel space-y-4">
+                <div class="real-glass rounded-[2.25rem] p-5 sm:p-7">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+                        <!-- Left: Live XP + Streak & Freeze + Quick Actions -->
+                        <div class="lg:col-span-6 space-y-4">
                             <div class="flex items-center gap-3">
-                                <span class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-600 to-purple-600 text-white flex items-center justify-center text-base shadow-md shadow-indigo-500/25 shrink-0">
+                                <span class="w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-600 to-purple-600 text-white flex items-center justify-center text-sm shadow-md shadow-indigo-500/25 shrink-0">
                                     <i class="fas fa-bolt"></i>
                                 </span>
                                 <div>
@@ -529,441 +557,411 @@
                                         <h2 class="text-base font-black text-slate-900 tracking-tight">Your Live XP &amp; Streak</h2>
                                         <span id="dash-user-rank-badge" class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-600 text-[10px] font-black uppercase tracking-wider">Unranked</span>
                                     </div>
-                                    <p class="text-xs font-medium text-slate-500 mt-0.5">Earn XP automatically on daily visits, notes &amp; quizzes.</p>
+                                    <p class="text-xs font-medium text-slate-500 mt-0.5">Earn XP on daily visits, notes &amp; quizzes.</p>
                                 </div>
                             </div>
+
+                            <!-- 3-Bucket XP Strip -->
+                            <div class="grid grid-cols-3 gap-2.5">
+                                <div class="p-3 rounded-2xl inner-glass text-center">
+                                    <p class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Weekly</p>
+                                    <p id="dash-xp-weekly" class="text-lg sm:text-xl font-black text-indigo-600 mt-0.5">0</p>
+                                    <p class="text-[10px] font-bold text-slate-500">XP</p>
+                                </div>
+                                <div class="p-3 rounded-2xl inner-glass text-center">
+                                    <p class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Monthly</p>
+                                    <p id="dash-xp-monthly" class="text-lg sm:text-xl font-black text-purple-600 mt-0.5">0</p>
+                                    <p class="text-[10px] font-bold text-slate-500">XP</p>
+                                </div>
+                                <div class="p-3 rounded-2xl inner-glass text-center">
+                                    <p class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Lifetime</p>
+                                    <p id="dash-xp-lifetime" class="text-lg sm:text-xl font-black text-emerald-600 mt-0.5">0</p>
+                                    <p class="text-[10px] font-bold text-slate-500">XP</p>
+                                </div>
+                            </div>
+
+                            <!-- Daily Bonus + Monthly Streak Freeze -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                <div id="dash-daily-bonus-pill" class="px-3.5 py-2.5 rounded-2xl inner-glass flex items-center justify-between gap-2 text-xs">
+                                    <span class="flex items-center gap-2 font-bold text-slate-700 truncate">
+                                        <i id="dash-daily-bonus-icon" class="fas fa-fire text-amber-500"></i>
+                                        <span id="dash-daily-bonus-text" class="truncate">Daily Bonus (+5 XP)</span>
+                                    </span>
+                                    <span id="dash-daily-bonus-badge" class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-extrabold shrink-0">Auto</span>
+                                </div>
+
+                                <div class="px-3.5 py-2.5 rounded-2xl inner-glass flex items-center justify-between gap-2 text-xs">
+                                    <span class="flex items-center gap-2 font-bold text-slate-700 truncate">
+                                        <i class="fas fa-snowflake text-sky-500"></i>
+                                        <span class="truncate">Streak Freeze</span>
+                                    </span>
+                                    <span id="dash-freeze-badge" class="px-2 py-0.5 rounded-full bg-sky-50 text-sky-700 text-[10px] font-extrabold shrink-0">1 / mo Ready</span>
+                                </div>
+                            </div>
+
+                            <!-- Action Buttons -->
+                            <div class="flex flex-wrap items-center gap-2.5">
+                                <a href="https://keralatimetable.in/leaderboard.html"
+                                   class="px-4 py-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white text-xs font-extrabold shadow-lg shadow-indigo-500/25 flex items-center gap-2 transition active:scale-95">
+                                    <i class="fas fa-trophy text-amber-300 text-sm"></i>
+                                    <span>View Leaderboard</span>
+                                </a>
+
+                                <a id="dash-upload-notes-btn" href="https://keralatimetable.in/upload-notes/"
+                                   class="px-4 py-3 rounded-2xl result-glass text-slate-800 hover:text-indigo-600 text-xs font-extrabold flex items-center gap-2 transition active:scale-95">
+                                    <i class="fas fa-cloud-upload-alt text-indigo-500 text-sm"></i>
+                                    <span>Upload Notes (+50 XP)</span>
+                                </a>
+                            </div>
                         </div>
 
-                        <!-- 3-Bucket XP Stat Strip -->
-                        <div class="grid grid-cols-3 gap-2.5">
-                            <div class="p-3 rounded-2xl inner-glass text-center">
-                                <p class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Weekly</p>
-                                <p id="dash-xp-weekly" class="text-lg sm:text-xl font-black text-indigo-600 mt-0.5">0</p>
-                                <p class="text-[10px] font-bold text-slate-500">XP</p>
-                            </div>
-                            <div class="p-3 rounded-2xl inner-glass text-center">
-                                <p class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Monthly</p>
-                                <p id="dash-xp-monthly" class="text-lg sm:text-xl font-black text-purple-600 mt-0.5">0</p>
-                                <p class="text-[10px] font-bold text-slate-500">XP</p>
-                            </div>
-                            <div class="p-3 rounded-2xl inner-glass text-center">
-                                <p class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Lifetime</p>
-                                <p id="dash-xp-lifetime" class="text-lg sm:text-xl font-black text-emerald-600 mt-0.5">0</p>
-                                <p class="text-[10px] font-bold text-slate-500">XP</p>
-                            </div>
-                        </div>
-
-                        <!-- Daily Bonus + Monthly Streak Freeze Status -->
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                            <div id="dash-daily-bonus-pill" class="px-3.5 py-2.5 rounded-2xl inner-glass flex items-center justify-between gap-2 text-xs">
-                                <span class="flex items-center gap-2 font-bold text-slate-700 truncate">
-                                    <i id="dash-daily-bonus-icon" class="fas fa-fire text-amber-500"></i>
-                                    <span id="dash-daily-bonus-text" class="truncate">Daily Bonus (+5 XP)</span>
+                        <!-- Right: Live Top 3 Leaderboard Preview -->
+                        <div class="lg:col-span-6 p-4 rounded-[1.5rem] inner-glass">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3 px-1">
+                                <span class="text-[11px] font-black uppercase tracking-wider text-slate-600 flex items-center gap-1.5">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                                    <i class="fas fa-crown text-amber-500"></i> Live Top 3
                                 </span>
-                                <span id="dash-daily-bonus-badge" class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-extrabold shrink-0">Auto</span>
+                                <a href="https://keralatimetable.in/leaderboard.html" class="text-[11px] font-extrabold text-indigo-600 hover:underline flex items-center gap-1">
+                                    <span>Full Top 50</span>
+                                    <i class="fas fa-arrow-right text-[9px]"></i>
+                                </a>
                             </div>
 
-                            <div class="px-3.5 py-2.5 rounded-2xl inner-glass flex items-center justify-between gap-2 text-xs">
-                                <span class="flex items-center gap-2 font-bold text-slate-700 truncate">
-                                    <i class="fas fa-snowflake text-sky-500"></i>
-                                    <span class="truncate">Streak Freeze</span>
-                                </span>
-                                <span id="dash-freeze-badge" class="px-2 py-0.5 rounded-full bg-sky-50 text-sky-700 text-[10px] font-extrabold shrink-0">1 / mo Ready</span>
+                            <div class="grid grid-cols-3 gap-1 p-1 rounded-xl bg-slate-200/60 dark:bg-white/5 mb-3">
+                                <button type="button" data-dash-lb="weekly" data-active="true" class="studio-tab js-dash-lb-tab py-1.5 rounded-lg text-[11px] font-extrabold text-slate-600">Weekly</button>
+                                <button type="button" data-dash-lb="monthly" data-active="false" class="studio-tab js-dash-lb-tab py-1.5 rounded-lg text-[11px] font-extrabold text-slate-600">Monthly</button>
+                                <button type="button" data-dash-lb="lifetime" data-active="false" class="studio-tab js-dash-lb-tab py-1.5 rounded-lg text-[11px] font-extrabold text-slate-600">Lifetime</button>
+                            </div>
+
+                            <div id="dash-leaderboard-list" class="space-y-2">
+                                <div class="h-11 rounded-xl bg-slate-200/50 dark:bg-white/5 animate-pulse"></div>
+                                <div class="h-11 rounded-xl bg-slate-200/50 dark:bg-white/5 animate-pulse"></div>
+                                <div class="h-11 rounded-xl bg-slate-200/50 dark:bg-white/5 animate-pulse"></div>
                             </div>
                         </div>
 
-                        <!-- Action Buttons: Leaderboard + Upload Notes -->
-                        <div class="flex flex-wrap items-center gap-2.5">
-                            <a href="https://keralatimetable.in/leaderboard.html"
-                               class="px-4 py-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white text-xs font-extrabold shadow-lg shadow-indigo-500/25 flex items-center gap-2 transition active:scale-95">
-                                <i class="fas fa-trophy text-amber-300 text-sm"></i>
-                                <span>View Leaderboard</span>
-                            </a>
+                    </div>
+                </div>
 
-                            <a id="dash-upload-notes-btn" href="https://keralatimetable.in/upload-notes/"
-                               class="px-4 py-3 rounded-2xl result-glass text-slate-800 hover:text-indigo-600 text-xs font-extrabold flex items-center gap-2 transition active:scale-95">
-                                <i class="fas fa-cloud-upload-alt text-indigo-500 text-sm"></i>
-                                <span>Upload Notes (+50 XP)</span>
-                            </a>
+                <!-- Latest KTU Updates (Compact Horizontal Grid on Desktop) -->
+                <div class="real-glass rounded-[2.25rem] p-5 sm:p-6">
+                    <div class="flex items-center justify-between mb-3.5">
+                        <div class="flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
+                            <h2 class="text-sm sm:text-base font-black text-slate-900 tracking-tight">Latest KTU Updates</h2>
                         </div>
+                        <a href="https://keralatimetable.in/updates.html" class="text-[11px] font-extrabold text-indigo-600 hover:underline">View all</a>
                     </div>
 
-                    <!-- Right: Live Top 3 Leaderboard Preview with Period Tabs -->
-                    <div class="lg:col-span-6 p-4 rounded-[1.5rem] inner-glass">
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3 px-1">
-                            <span class="text-[11px] font-black uppercase tracking-wider text-slate-600 flex items-center gap-1.5">
-                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                                <i class="fas fa-crown text-amber-500"></i> Live Top 3
-                            </span>
-                            <a href="https://keralatimetable.in/leaderboard.html" class="text-[11px] font-extrabold text-indigo-600 hover:underline flex items-center gap-1">
-                                <span>Full Top 50</span>
-                                <i class="fas fa-arrow-right text-[9px]"></i>
-                            </a>
-                        </div>
-
-                        <!-- Mini Period Switcher -->
-                        <div class="grid grid-cols-3 gap-1 p-1 rounded-xl bg-slate-200/60 dark:bg-white/5 mb-3">
-                            <button type="button" data-dash-lb="weekly" data-active="true" class="studio-tab js-dash-lb-tab py-1.5 rounded-lg text-[11px] font-extrabold text-slate-600">Weekly</button>
-                            <button type="button" data-dash-lb="monthly" data-active="false" class="studio-tab js-dash-lb-tab py-1.5 rounded-lg text-[11px] font-extrabold text-slate-600">Monthly</button>
-                            <button type="button" data-dash-lb="lifetime" data-active="false" class="studio-tab js-dash-lb-tab py-1.5 rounded-lg text-[11px] font-extrabold text-slate-600">Lifetime</button>
-                        </div>
-
-                        <div id="dash-leaderboard-list" class="space-y-2">
-                            <div class="h-11 rounded-xl bg-slate-200/50 dark:bg-white/5 animate-pulse"></div>
-                            <div class="h-11 rounded-xl bg-slate-200/50 dark:bg-white/5 animate-pulse"></div>
-                            <div class="h-11 rounded-xl bg-slate-200/50 dark:bg-white/5 animate-pulse"></div>
-                        </div>
+                    <div id="dash-notices-list" class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                        <div class="p-3.5 rounded-2xl inner-glass animate-pulse h-16"></div>
+                        <div class="p-3.5 rounded-2xl inner-glass animate-pulse h-16"></div>
+                        <div class="p-3.5 rounded-2xl inner-glass animate-pulse h-16"></div>
                     </div>
-
                 </div>
             </div>
 
-            <!-- 2A. UNLOCKABLE BADGE SHELF + INVITE FRIENDS (+15 XP) -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- =================================================== -->
+            <!-- TAB 2: REWARDS (Badges, Invite Friends & History)   -->
+            <!-- =================================================== -->
+            <div id="dash-panel-rewards" class="dash-tab-panel hidden space-y-4">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
 
-                <!-- Badge Shelf -->
-                <div class="lg:col-span-7 real-glass rounded-[2.25rem] p-6">
-                    <div class="flex items-center justify-between gap-2 mb-4">
-                        <div class="flex items-center gap-2.5">
-                            <span class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-sm shrink-0">
-                                <i class="fas fa-medal"></i>
-                            </span>
-                            <div>
-                                <h2 class="text-base font-black text-slate-900 tracking-tight">Badges &amp; Milestones</h2>
-                                <p class="text-[11px] font-medium text-slate-500">Shown on your public profile &amp; Story Card</p>
+                    <!-- Badge Shelf -->
+                    <div class="lg:col-span-7 real-glass rounded-[2.25rem] p-5 sm:p-6">
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-sm shrink-0">
+                                    <i class="fas fa-medal"></i>
+                                </span>
+                                <div>
+                                    <h2 class="text-base font-black text-slate-900 tracking-tight">Badges &amp; Milestones</h2>
+                                    <p class="text-[11px] font-medium text-slate-500">Shown on your public profile &amp; Story Card</p>
+                                </div>
                             </div>
+                            <span id="dash-badges-count" class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-600 text-[10px] font-black">0 / 6</span>
                         </div>
-                        <span id="dash-badges-count" class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-600 text-[10px] font-black">0 / 6</span>
+
+                        <div id="dash-badges-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
                     </div>
 
-                    <div id="dash-badges-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
-                </div>
+                    <!-- Invite Friends Card -->
+                    <div class="lg:col-span-5 real-glass rounded-[2.25rem] p-5 sm:p-6 flex flex-col justify-between gap-4">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-sm shrink-0">
+                                    <i class="fas fa-user-plus"></i>
+                                </span>
+                                <span id="dash-ref-count-pill" class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-black">0 Invites</span>
+                            </div>
 
-                <!-- Invite Friends Card -->
-                <div class="lg:col-span-5 real-glass rounded-[2.25rem] p-6 flex flex-col justify-between gap-4">
-                    <div>
-                        <div class="flex items-center justify-between gap-2 mb-3">
-                            <span class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-sm shrink-0">
-                                <i class="fas fa-user-plus"></i>
-                            </span>
-                            <span id="dash-ref-count-pill" class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-black">0 Invites</span>
+                            <h2 class="text-base font-black text-slate-900 tracking-tight">Invite KTU Friends</h2>
+                            <p class="text-xs font-medium text-slate-500 mt-1 leading-relaxed">
+                                Share your invite link with classmates. Unlock the <strong>Campus Connector</strong> badge and track up to 10 invites/month.
+                            </p>
+
+                            <div class="mt-3.5 p-2.5 rounded-xl inner-glass flex items-center justify-between gap-2">
+                                <span id="dash-ref-link-preview" class="text-[11px] font-bold text-slate-600 truncate pl-1">account.keralatimetable.in/?ref=you</span>
+                                <button type="button" id="dash-copy-ref-btn" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-extrabold shrink-0 transition active:scale-95">
+                                    Copy
+                                </button>
+                            </div>
                         </div>
 
-                        <h2 class="text-base font-black text-slate-900 tracking-tight">Invite KTU Friends</h2>
-                        <p class="text-xs font-medium text-slate-500 mt-1 leading-relaxed">
-                            Share your invite link with classmates. Unlock the <strong>Campus Connector</strong> badge and track up to 10 invites/month.
-                        </p>
-
-                        <div class="mt-3.5 p-2.5 rounded-xl inner-glass flex items-center justify-between gap-2">
-                            <span id="dash-ref-link-preview" class="text-[11px] font-bold text-slate-600 truncate pl-1">account.keralatimetable.in/?ref=you</span>
-                            <button type="button" id="dash-copy-ref-btn" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-extrabold shrink-0 transition active:scale-95">
-                                Copy
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" id="dash-share-ref-btn" class="py-2.5 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-extrabold flex items-center justify-center gap-1.5 shadow-md shadow-emerald-500/20 transition active:scale-95">
+                                <i class="fab fa-whatsapp text-sm"></i>
+                                <span>Invite Now</span>
+                            </button>
+                            <button type="button" id="dash-card-btn-2" class="py-2.5 px-3 rounded-xl result-glass text-slate-800 hover:text-indigo-600 text-xs font-extrabold flex items-center justify-center gap-1.5 transition active:scale-95">
+                                <i class="fas fa-download text-[11px] text-indigo-500"></i>
+                                <span>Story Card</span>
                             </button>
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-2 gap-2">
-                        <button type="button" id="dash-share-ref-btn" class="py-2.5 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-extrabold flex items-center justify-center gap-1.5 shadow-md shadow-emerald-500/20 transition active:scale-95">
-                            <i class="fab fa-whatsapp text-sm"></i>
-                            <span>Invite Now</span>
-                        </button>
-                        <button type="button" id="dash-card-btn-2" class="py-2.5 px-3 rounded-xl result-glass text-slate-800 hover:text-indigo-600 text-xs font-extrabold flex items-center justify-center gap-1.5 transition active:scale-95">
-                            <i class="fas fa-download text-[11px] text-indigo-500"></i>
-                            <span>Story Card</span>
-                        </button>
-                    </div>
                 </div>
 
+                <!-- XP Activity History -->
+                <div class="real-glass rounded-[2.25rem] p-5 sm:p-6">
+                    <div class="flex items-center justify-between gap-2 mb-4">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-sm shrink-0">
+                                <i class="fas fa-clock-rotate-left"></i>
+                            </span>
+                            <div>
+                                <h2 class="text-base font-black text-slate-900 tracking-tight">XP Activity History</h2>
+                                <p class="text-[11px] font-medium text-slate-500">Latest 5 activities · newest first</p>
+                            </div>
+                        </div>
+                        <span id="dash-xp-history-count" class="text-[11px] font-bold text-slate-400"></span>
+                    </div>
+
+                    <div id="dash-xp-history-list" class="space-y-2">
+                        <div class="h-12 rounded-2xl inner-glass animate-pulse"></div>
+                        <div class="h-12 rounded-2xl inner-glass animate-pulse"></div>
+                    </div>
+
+                    <button type="button" id="dash-xp-history-toggle"
+                            class="hidden mt-3.5 w-full py-2.5 rounded-xl inner-glass text-xs font-extrabold text-indigo-600 hover:bg-indigo-50 transition active:scale-[0.99]">
+                        Show Full History
+                    </button>
+                </div>
             </div>
 
-            <!-- 2B. XP ACTIVITY HISTORY (Latest 5 + Expand Full) -->
-            <div class="real-glass rounded-[2.25rem] p-6 sm:p-7">
-                <div class="flex items-center justify-between gap-2 mb-4">
-                    <div class="flex items-center gap-2.5">
-                        <span class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-sm shrink-0">
-                            <i class="fas fa-clock-rotate-left"></i>
+            <!-- =================================================== -->
+            <!-- TAB 3: TOOLS (Single Deduplicated 8-Tool Grid)      -->
+            <!-- =================================================== -->
+            <div id="dash-panel-tools" class="dash-tab-panel hidden">
+                <div class="real-glass rounded-[2.25rem] p-5 sm:p-7">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                        <div>
+                            <span class="text-[10px] font-black uppercase tracking-widest text-indigo-600">keralatimetable.in</span>
+                            <h2 class="text-base sm:text-lg font-black text-slate-900 tracking-tight mt-0.5">Connected Tools &amp; Shortcuts</h2>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-extrabold flex items-center gap-1.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                            Synced with @<span id="tools-handle-badge">you</span>
                         </span>
-                        <div>
-                            <h2 class="text-base font-black text-slate-900 tracking-tight">XP Activity History</h2>
-                            <p class="text-[11px] font-medium text-slate-500">Latest 5 activities · newest first</p>
-                        </div>
-                    </div>
-                    <span id="dash-xp-history-count" class="text-[11px] font-bold text-slate-400"></span>
-                </div>
-
-                <div id="dash-xp-history-list" class="space-y-2">
-                    <div class="h-12 rounded-2xl inner-glass animate-pulse"></div>
-                    <div class="h-12 rounded-2xl inner-glass animate-pulse"></div>
-                </div>
-
-                <button type="button" id="dash-xp-history-toggle"
-                        class="hidden mt-3.5 w-full py-2.5 rounded-xl inner-glass text-xs font-extrabold text-indigo-600 hover:bg-indigo-50 transition active:scale-[0.99]">
-                    Show Full History
-                </button>
-            </div>
-
-            <!-- 3. Live Member Features Hub -->
-            <div class="real-glass rounded-[2.25rem] p-6 sm:p-7">
-                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                    <div>
-                        <span class="text-[10px] font-black uppercase tracking-widest text-indigo-600">Live on Kerala Timetable</span>
-                        <h2 class="text-base sm:text-lg font-black text-slate-900 tracking-tight mt-0.5">Your Connected Tools</h2>
-                    </div>
-                    <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-extrabold flex items-center gap-1.5">
-                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                        Synced with @<span id="tools-handle-badge">you</span>
-                    </span>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-                    <a href="https://keralatimetable.in/leaderboard.html" class="result-glass rounded-2xl p-4 flex flex-col justify-between gap-3 group">
-                        <div class="flex items-center justify-between">
-                            <span class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-sm group-hover:scale-105 transition">
-                                <i class="fas fa-trophy"></i>
-                            </span>
-                            <span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-600 text-[9px] font-black uppercase">Live XP</span>
-                        </div>
-                        <div>
-                            <p class="font-extrabold text-sm text-slate-900 group-hover:text-indigo-600 transition">Leaderboard</p>
-                            <p class="text-[11px] font-medium text-slate-500 mt-0.5 leading-relaxed">Compete weekly, monthly &amp; all-time with KTU peers.</p>
-                        </div>
-                    </a>
-
-                    <a href="https://keralatimetable.in/activitypoints.html" class="result-glass rounded-2xl p-4 flex flex-col justify-between gap-3 group">
-                        <div class="flex items-center justify-between">
-                            <span class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-sm group-hover:scale-105 transition">
-                                <i class="fas fa-award"></i>
-                            </span>
-                            <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-600 text-[9px] font-black uppercase">2024 &amp; 2019</span>
-                        </div>
-                        <div>
-                            <p class="font-extrabold text-sm text-slate-900 group-hover:text-indigo-600 transition">Activity Points</p>
-                            <p class="text-[11px] font-medium text-slate-500 mt-0.5 leading-relaxed">Track your 120 / 100 pts &amp; export SFA summary reports.</p>
-                        </div>
-                    </a>
-
-                    <a href="https://keralatimetable.in/updates.html" class="result-glass rounded-2xl p-4 flex flex-col justify-between gap-3 group">
-                        <div class="flex items-center justify-between">
-                            <span class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center text-sm group-hover:scale-105 transition">
-                                <i class="fas fa-bell"></i>
-                            </span>
-                            <span class="px-2 py-0.5 rounded-full bg-rose-50 text-rose-600 text-[9px] font-black uppercase">Push Live</span>
-                        </div>
-                        <div>
-                            <p class="font-extrabold text-sm text-slate-900 group-hover:text-indigo-600 transition">Instant KTU Alerts</p>
-                            <p class="text-[11px] font-medium text-slate-500 mt-0.5 leading-relaxed">Get lock-screen alerts when exam timetables drop.</p>
-                        </div>
-                    </a>
-
-                    <a href="https://keralatimetable.in/pyq.html" class="result-glass rounded-2xl p-4 flex flex-col justify-between gap-3 group">
-                        <div class="flex items-center justify-between">
-                            <span class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-sm group-hover:scale-105 transition">
-                                <i class="fas fa-layer-group"></i>
-                            </span>
-                            <span class="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-600 text-[9px] font-black uppercase">Merge PDF</span>
-                        </div>
-                        <div>
-                            <p class="font-extrabold text-sm text-slate-900 group-hover:text-indigo-600 transition">PYQ Practice Hub</p>
-                            <p class="text-[11px] font-medium text-slate-500 mt-0.5 leading-relaxed">Download &amp; merge past papers with your checklist.</p>
-                        </div>
-                    </a>
-                </div>
-            </div>
-
-            <!-- 4. Bento Grid: Shortcuts & Latest Updates -->
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-
-                <!-- Shortcuts -->
-                <div class="lg:col-span-2 real-glass rounded-[2.25rem] p-6">
-                    <div class="flex items-center justify-between mb-4">
-                        <h2 class="text-base font-black text-slate-900 tracking-tight">Quick Shortcuts</h2>
-                        <span class="text-[11px] font-bold text-slate-400">keralatimetable.in</span>
                     </div>
 
-                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3.5">
-                        <a href="https://keralatimetable.in/timetable.html" class="result-glass rounded-2xl p-4 flex flex-col justify-between gap-4 group">
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        <a href="https://keralatimetable.in/leaderboard.html" class="result-glass rounded-2xl p-4 flex flex-col justify-between gap-3 group">
                             <div class="flex items-center justify-between">
-                                <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-sm group-hover:scale-105 transition">
-                                    <i class="fas fa-calendar-day"></i>
-                                </div>
-                                <i class="fas fa-arrow-up-right-from-square text-[10px] text-slate-300 group-hover:text-indigo-500 transition"></i>
+                                <span class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-sm group-hover:scale-105 transition">
+                                    <i class="fas fa-trophy"></i>
+                                </span>
+                                <span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-600 text-[9px] font-black uppercase">Live XP</span>
                             </div>
                             <div>
-                                <p class="font-extrabold text-sm text-slate-900">Timetables</p>
-                                <p class="text-[11px] font-medium text-slate-500 mt-0.5">Exam dates</p>
+                                <p class="font-extrabold text-sm text-slate-900 group-hover:text-indigo-600 transition">Leaderboard</p>
+                                <p class="text-[11px] font-medium text-slate-500 mt-0.5">Weekly &amp; All-Time</p>
                             </div>
                         </a>
 
-                        <a href="https://keralatimetable.in/notes.html" class="result-glass rounded-2xl p-4 flex flex-col justify-between gap-4 group">
+                        <a href="https://keralatimetable.in/activitypoints.html" class="result-glass rounded-2xl p-4 flex flex-col justify-between gap-3 group">
                             <div class="flex items-center justify-between">
-                                <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-sm group-hover:scale-105 transition">
+                                <span class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-sm group-hover:scale-105 transition">
+                                    <i class="fas fa-award"></i>
+                                </span>
+                                <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-600 text-[9px] font-black uppercase">120 / 100</span>
+                            </div>
+                            <div>
+                                <p class="font-extrabold text-sm text-slate-900 group-hover:text-indigo-600 transition">Activity Points</p>
+                                <p class="text-[11px] font-medium text-slate-500 mt-0.5">Tracker &amp; SFA export</p>
+                            </div>
+                        </a>
+
+                        <a href="https://keralatimetable.in/timetable.html" class="result-glass rounded-2xl p-4 flex flex-col justify-between gap-3 group">
+                            <div class="flex items-center justify-between">
+                                <span class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-sm group-hover:scale-105 transition">
+                                    <i class="fas fa-calendar-day"></i>
+                                </span>
+                                <i class="fas fa-arrow-up-right-from-square text-[10px] text-slate-300 group-hover:text-indigo-500 transition"></i>
+                            </div>
+                            <div>
+                                <p class="font-extrabold text-sm text-slate-900 group-hover:text-indigo-600 transition">Timetables</p>
+                                <p class="text-[11px] font-medium text-slate-500 mt-0.5">KTU exam dates</p>
+                            </div>
+                        </a>
+
+                        <a href="https://keralatimetable.in/notes.html" class="result-glass rounded-2xl p-4 flex flex-col justify-between gap-3 group">
+                            <div class="flex items-center justify-between">
+                                <span class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-sm group-hover:scale-105 transition">
                                     <i class="fas fa-book-open"></i>
-                                </div>
+                                </span>
                                 <i class="fas fa-arrow-up-right-from-square text-[10px] text-slate-300 group-hover:text-blue-500 transition"></i>
                             </div>
                             <div>
-                                <p class="font-extrabold text-sm text-slate-900">Study Notes</p>
+                                <p class="font-extrabold text-sm text-slate-900 group-hover:text-indigo-600 transition">Study Notes</p>
                                 <p class="text-[11px] font-medium text-slate-500 mt-0.5">Module PDFs</p>
                             </div>
                         </a>
 
-                        <a href="https://keralatimetable.in/pyq.html" class="result-glass rounded-2xl p-4 flex flex-col justify-between gap-4 group">
+                        <a href="https://keralatimetable.in/pyq.html" class="result-glass rounded-2xl p-4 flex flex-col justify-between gap-3 group">
                             <div class="flex items-center justify-between">
-                                <div class="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-sm group-hover:scale-105 transition">
-                                    <i class="fas fa-file-alt"></i>
-                                </div>
-                                <i class="fas fa-arrow-up-right-from-square text-[10px] text-slate-300 group-hover:text-purple-500 transition"></i>
+                                <span class="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-sm group-hover:scale-105 transition">
+                                    <i class="fas fa-layer-group"></i>
+                                </span>
+                                <span class="px-2 py-0.5 rounded-full bg-purple-50 text-purple-600 text-[9px] font-black uppercase">Merge PDF</span>
                             </div>
                             <div>
-                                <p class="font-extrabold text-sm text-slate-900">PYQs</p>
+                                <p class="font-extrabold text-sm text-slate-900 group-hover:text-indigo-600 transition">PYQ Hub</p>
                                 <p class="text-[11px] font-medium text-slate-500 mt-0.5">Past papers</p>
                             </div>
                         </a>
 
-                        <a href="https://keralatimetable.in/activitypoints.html" class="result-glass rounded-2xl p-4 flex flex-col justify-between gap-4 group">
+                        <a href="https://keralatimetable.in/updates.html" class="result-glass rounded-2xl p-4 flex flex-col justify-between gap-3 group">
                             <div class="flex items-center justify-between">
-                                <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-sm group-hover:scale-105 transition">
-                                    <i class="fas fa-award"></i>
-                                </div>
-                                <i class="fas fa-arrow-up-right-from-square text-[10px] text-slate-300 group-hover:text-emerald-500 transition"></i>
+                                <span class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center text-sm group-hover:scale-105 transition">
+                                    <i class="fas fa-bell"></i>
+                                </span>
+                                <span class="px-2 py-0.5 rounded-full bg-rose-50 text-rose-600 text-[9px] font-black uppercase">Push Live</span>
                             </div>
                             <div>
-                                <p class="font-extrabold text-sm text-slate-900">Activity Points</p>
-                                <p class="text-[11px] font-medium text-slate-500 mt-0.5">120 / 100 pts</p>
+                                <p class="font-extrabold text-sm text-slate-900 group-hover:text-indigo-600 transition">KTU Alerts</p>
+                                <p class="text-[11px] font-medium text-slate-500 mt-0.5">Live circulars</p>
                             </div>
                         </a>
 
-                        <a href="https://keralatimetable.in/events/" class="result-glass rounded-2xl p-4 flex flex-col justify-between gap-4 group">
+                        <a href="https://keralatimetable.in/events/" class="result-glass rounded-2xl p-4 flex flex-col justify-between gap-3 group">
                             <div class="flex items-center justify-between">
-                                <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-sm group-hover:scale-105 transition">
+                                <span class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-sm group-hover:scale-105 transition">
                                     <i class="fas fa-calendar-check"></i>
-                                </div>
+                                </span>
                                 <i class="fas fa-arrow-up-right-from-square text-[10px] text-slate-300 group-hover:text-amber-500 transition"></i>
                             </div>
                             <div>
-                                <p class="font-extrabold text-sm text-slate-900">Events &amp; Quizzes</p>
+                                <p class="font-extrabold text-sm text-slate-900 group-hover:text-indigo-600 transition">Events &amp; Quizzes</p>
                                 <p class="text-[11px] font-medium text-slate-500 mt-0.5">Fests &amp; quizzes</p>
                             </div>
                         </a>
 
-                        <a href="https://keralatimetable.in/doubts/" class="result-glass rounded-2xl p-4 flex flex-col justify-between gap-4 group">
+                        <a href="https://keralatimetable.in/doubts/" class="result-glass rounded-2xl p-4 flex flex-col justify-between gap-3 group">
                             <div class="flex items-center justify-between">
-                                <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center text-sm group-hover:scale-105 transition">
+                                <span class="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center text-sm group-hover:scale-105 transition">
                                     <i class="fas fa-comments"></i>
-                                </div>
-                                <i class="fas fa-arrow-up-right-from-square text-[10px] text-slate-300 group-hover:text-rose-500 transition"></i>
+                                </span>
+                                <i class="fas fa-arrow-up-right-from-square text-[10px] text-slate-300 group-hover:text-sky-500 transition"></i>
                             </div>
                             <div>
-                                <p class="font-extrabold text-sm text-slate-900">Q&amp;A Hub</p>
+                                <p class="font-extrabold text-sm text-slate-900 group-hover:text-indigo-600 transition">Q&amp;A Hub</p>
                                 <p class="text-[11px] font-medium text-slate-500 mt-0.5">Doubts &amp; answers</p>
                             </div>
                         </a>
                     </div>
                 </div>
-
-                <!-- Latest Updates Feed -->
-                <div class="real-glass rounded-[2.25rem] p-6 flex flex-col">
-                    <div class="flex items-center justify-between mb-4">
-                        <div class="flex items-center gap-2">
-                            <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
-                            <h2 class="text-base font-black text-slate-900 tracking-tight">Latest Updates</h2>
-                        </div>
-                        <a href="https://keralatimetable.in/updates.html" class="text-[11px] font-extrabold text-indigo-600 hover:underline">View all</a>
-                    </div>
-
-                    <div id="dash-notices-list" class="space-y-2.5 flex-grow">
-                        <div class="p-3.5 rounded-2xl inner-glass animate-pulse h-16"></div>
-                        <div class="p-3.5 rounded-2xl inner-glass animate-pulse h-16"></div>
-                        <div class="p-3.5 rounded-2xl inner-glass animate-pulse h-16"></div>
-                    </div>
-                </div>
-
             </div>
 
-            <!-- 5. DATA & PRIVACY CONTROL SECTION -->
-            <div class="real-glass rounded-[2.25rem] p-6 sm:p-7">
-                <div class="flex items-start justify-between gap-3 mb-5">
-                    <div class="flex items-center gap-3">
-                        <span class="w-11 h-11 rounded-2xl bg-slate-100 text-slate-700 flex items-center justify-center text-base shrink-0">
-                            <i class="fas fa-shield-halved text-indigo-600"></i>
-                        </span>
+            <!-- =================================================== -->
+            <!-- TAB 4: PRIVACY (Data & Privacy Control)             -->
+            <!-- =================================================== -->
+            <div id="dash-panel-privacy" class="dash-tab-panel hidden">
+                <div class="real-glass rounded-[2.25rem] p-5 sm:p-7">
+                    <div class="flex items-start justify-between gap-3 mb-5">
+                        <div class="flex items-center gap-3">
+                            <span class="w-11 h-11 rounded-2xl bg-slate-100 text-slate-700 flex items-center justify-center text-base shrink-0">
+                                <i class="fas fa-shield-halved text-indigo-600"></i>
+                            </span>
+                            <div>
+                                <h2 class="text-base sm:text-lg font-black text-slate-900 tracking-tight">Data &amp; Privacy Control</h2>
+                                <p class="text-xs font-medium text-slate-500 mt-0.5">Delete specific saved data anytime without losing your account.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <div class="p-4 rounded-2xl inner-glass flex items-center justify-between gap-3">
+                            <div class="min-w-0">
+                                <p class="text-xs sm:text-sm font-extrabold text-slate-900 flex items-center gap-2">
+                                    <i class="fas fa-award text-emerald-500 text-xs"></i>
+                                    <span>Activity Points Data</span>
+                                </p>
+                                <p class="text-[11px] font-medium text-slate-500 mt-0.5">Clear your saved 2024 &amp; 2019 scheme activity logs.</p>
+                            </div>
+                            <button type="button" data-delete-action="activityPoints"
+                                    class="js-data-delete-btn px-3.5 py-2 rounded-xl bg-rose-50 text-rose-600 hover:bg-rose-600 hover:text-white text-xs font-extrabold transition active:scale-95 shrink-0">
+                                Delete
+                            </button>
+                        </div>
+
+                        <div class="p-4 rounded-2xl inner-glass flex items-center justify-between gap-3">
+                            <div class="min-w-0">
+                                <p class="text-xs sm:text-sm font-extrabold text-slate-900 flex items-center gap-2">
+                                    <i class="fas fa-bookmark text-purple-500 text-xs"></i>
+                                    <span>PYQ Checklist &amp; Saved Events</span>
+                                </p>
+                                <p class="text-[11px] font-medium text-slate-500 mt-0.5">Remove synced question paper progress &amp; event bookmarks.</p>
+                            </div>
+                            <button type="button" data-delete-action="studyProgress"
+                                    class="js-data-delete-btn px-3.5 py-2 rounded-xl bg-rose-50 text-rose-600 hover:bg-rose-600 hover:text-white text-xs font-extrabold transition active:scale-95 shrink-0">
+                                Delete
+                            </button>
+                        </div>
+
+                        <div class="p-4 rounded-2xl inner-glass flex items-center justify-between gap-3">
+                            <div class="min-w-0">
+                                <p class="text-xs sm:text-sm font-extrabold text-slate-900 flex items-center gap-2">
+                                    <i class="fas fa-graduation-cap text-indigo-500 text-xs"></i>
+                                    <span>Academic Setup</span>
+                                </p>
+                                <p class="text-[11px] font-medium text-slate-500 mt-0.5">Clear your saved Scheme, Semester &amp; Branch from profile.</p>
+                            </div>
+                            <button type="button" data-delete-action="academic"
+                                    class="js-data-delete-btn px-3.5 py-2 rounded-xl bg-rose-50 text-rose-600 hover:bg-rose-600 hover:text-white text-xs font-extrabold transition active:scale-95 shrink-0">
+                                Clear
+                            </button>
+                        </div>
+
+                        <div class="p-4 rounded-2xl inner-glass flex items-center justify-between gap-3">
+                            <div class="min-w-0">
+                                <p class="text-xs sm:text-sm font-extrabold text-slate-900 flex items-center gap-2">
+                                    <i class="fas fa-broom text-amber-500 text-xs"></i>
+                                    <span>Device Cache &amp; Preferences</span>
+                                </p>
+                                <p class="text-[11px] font-medium text-slate-500 mt-0.5">Reset local recents, cached subjects &amp; theme to default.</p>
+                            </div>
+                            <button type="button" data-delete-action="localCache"
+                                    class="js-data-delete-btn px-3.5 py-2 rounded-xl bg-rose-50 text-rose-600 hover:bg-rose-600 hover:text-white text-xs font-extrabold transition active:scale-95 shrink-0">
+                                Reset
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Danger Zone: Delete Account -->
+                    <div class="mt-4 pt-4 border-t border-slate-200/70 dark:border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div>
-                            <h2 class="text-base sm:text-lg font-black text-slate-900 tracking-tight">Data &amp; Privacy Control</h2>
-                            <p class="text-xs font-medium text-slate-500 mt-0.5">Delete specific saved data anytime without losing your account.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                    <div class="p-4 rounded-2xl inner-glass flex items-center justify-between gap-3">
-                        <div class="min-w-0">
-                            <p class="text-xs sm:text-sm font-extrabold text-slate-900 flex items-center gap-2">
-                                <i class="fas fa-award text-emerald-500 text-xs"></i>
-                                <span>Activity Points Data</span>
+                            <p class="text-xs font-extrabold text-rose-600 flex items-center gap-1.5">
+                                <i class="fas fa-triangle-exclamation text-[11px]"></i> Delete Account Data Permanently
                             </p>
-                            <p class="text-[11px] font-medium text-slate-500 mt-0.5">Clear your saved 2024 &amp; 2019 scheme activity logs.</p>
+                            <p class="text-[11px] font-medium text-slate-500 mt-0.5">Removes your profile, @username reservation, XP records, and synced data.</p>
                         </div>
-                        <button type="button" data-delete-action="activityPoints"
-                                class="js-data-delete-btn px-3.5 py-2 rounded-xl bg-rose-50 text-rose-600 hover:bg-rose-600 hover:text-white text-xs font-extrabold transition active:scale-95 shrink-0">
-                            Delete
+                        <button type="button" data-delete-action="deleteAccount"
+                                class="js-data-delete-btn self-start sm:self-center px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold shadow-md shadow-rose-500/20 transition active:scale-95 shrink-0">
+                            Delete Account
                         </button>
                     </div>
-
-                    <div class="p-4 rounded-2xl inner-glass flex items-center justify-between gap-3">
-                        <div class="min-w-0">
-                            <p class="text-xs sm:text-sm font-extrabold text-slate-900 flex items-center gap-2">
-                                <i class="fas fa-bookmark text-purple-500 text-xs"></i>
-                                <span>PYQ Checklist &amp; Saved Events</span>
-                            </p>
-                            <p class="text-[11px] font-medium text-slate-500 mt-0.5">Remove synced question paper progress &amp; event bookmarks.</p>
-                        </div>
-                        <button type="button" data-delete-action="studyProgress"
-                                class="js-data-delete-btn px-3.5 py-2 rounded-xl bg-rose-50 text-rose-600 hover:bg-rose-600 hover:text-white text-xs font-extrabold transition active:scale-95 shrink-0">
-                            Delete
-                        </button>
-                    </div>
-
-                    <div class="p-4 rounded-2xl inner-glass flex items-center justify-between gap-3">
-                        <div class="min-w-0">
-                            <p class="text-xs sm:text-sm font-extrabold text-slate-900 flex items-center gap-2">
-                                <i class="fas fa-graduation-cap text-indigo-500 text-xs"></i>
-                                <span>Academic Setup</span>
-                            </p>
-                            <p class="text-[11px] font-medium text-slate-500 mt-0.5">Clear your saved Scheme, Semester &amp; Branch from profile.</p>
-                        </div>
-                        <button type="button" data-delete-action="academic"
-                                class="js-data-delete-btn px-3.5 py-2 rounded-xl bg-rose-50 text-rose-600 hover:bg-rose-600 hover:text-white text-xs font-extrabold transition active:scale-95 shrink-0">
-                            Clear
-                        </button>
-                    </div>
-
-                    <div class="p-4 rounded-2xl inner-glass flex items-center justify-between gap-3">
-                        <div class="min-w-0">
-                            <p class="text-xs sm:text-sm font-extrabold text-slate-900 flex items-center gap-2">
-                                <i class="fas fa-broom text-amber-500 text-xs"></i>
-                                <span>Device Cache &amp; Preferences</span>
-                            </p>
-                            <p class="text-[11px] font-medium text-slate-500 mt-0.5">Reset local recents, cached subjects &amp; theme to default.</p>
-                        </div>
-                        <button type="button" data-delete-action="localCache"
-                                class="js-data-delete-btn px-3.5 py-2 rounded-xl bg-rose-50 text-rose-600 hover:bg-rose-600 hover:text-white text-xs font-extrabold transition active:scale-95 shrink-0">
-                            Reset
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Danger Zone: Delete Account -->
-                <div class="mt-4 pt-4 border-t border-slate-200/70 dark:border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div>
-                        <p class="text-xs font-extrabold text-rose-600 flex items-center gap-1.5">
-                            <i class="fas fa-triangle-exclamation text-[11px]"></i> Delete Account Data Permanently
-                        </p>
-                        <p class="text-[11px] font-medium text-slate-500 mt-0.5">Removes your profile, @username reservation, XP records, and synced data.</p>
-                    </div>
-                    <button type="button" data-delete-action="deleteAccount"
-                            class="js-data-delete-btn self-start sm:self-center px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold shadow-md shadow-rose-500/20 transition active:scale-95 shrink-0">
-                        Delete Account
-                    </button>
                 </div>
             </div>
 
@@ -1301,9 +1299,14 @@
         if (typeof loadNavigation === 'function') {
             loadNavigation('account', '', false);
         }
+        requestAnimationFrame(() => {
+            if (window.KTULiquidGlass?.attachLiquidPill) {
+                window.KTULiquidGlass.attachLiquidPill(document.getElementById('dash-section-tabs'), 18, 18);
+            }
+        });
     </script>
 
-    <!-- Firebase Auth + RTDB + Live XP + Fixed History + Streak/Freeze + Badges + Referrals + Story Card PNG -->
+    <!-- Firebase Auth + RTDB + Live XP + Fixed History + Streak/Freeze + Badges + Referrals + White Branded Story Card PNG -->
     <script type="module">
         import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
         import { getAuth, signInWithPopup, GoogleAuthProvider, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
@@ -1336,6 +1339,22 @@
                 try { navigator.vibrate?.(typeof pattern === 'number' || Array.isArray(pattern) ? pattern : 8); } catch (_) {}
             }
         };
+
+        // ======================================================================
+        // DASHBOARD SECTION TAB SWITCHER (Fixes Long Scrolling)
+        // ======================================================================
+        document.querySelectorAll('.js-dash-section-tab').forEach(btn => {
+            btn.addEventListener('click', () => {
+                haptic('soft');
+                const target = btn.dataset.dashTab;
+                document.querySelectorAll('.js-dash-section-tab').forEach(b => {
+                    b.dataset.active = String(b === btn);
+                });
+                document.querySelectorAll('.dash-tab-panel').forEach(panel => {
+                    panel.classList.toggle('hidden', panel.id !== `dash-panel-${target}`);
+                });
+            });
+        });
 
         // ======================================================================
         // REFERRAL CAPTURE (?ref=@username)
@@ -1575,7 +1594,6 @@
                 best = Math.max(best, count);
                 changed = true;
             } else if (prev.lastDate === twoDaysAgo && count > 0 && freezeUsedMonth !== curMonth) {
-                // Auto Monthly Streak Freeze!
                 count += 1;
                 best = Math.max(best, count);
                 freezeUsedMonth = curMonth;
@@ -1630,11 +1648,10 @@
         // ======================================================================
         function computeBadges({ lifeXP = 0, streakBest = 1, allTimeRank = null, historyItems = [], refCount = 0 }) {
             const hasNotes = historyItems.some(i => i.type === 'notes');
-            const badges = [
+            return [
                 {
                     id: 'early',
                     title: 'Early Adopter',
-                    desc: 'KTU Member',
                     icon: 'fa-sparkles',
                     color: 'bg-indigo-50 text-indigo-600 border-indigo-200/80',
                     unlocked: true,
@@ -1644,7 +1661,6 @@
                 {
                     id: 'streak7',
                     title: '7-Day Streak',
-                    desc: '7 consecutive days',
                     icon: 'fa-fire',
                     color: 'bg-orange-50 text-orange-600 border-orange-200/80',
                     unlocked: streakBest >= 7,
@@ -1654,7 +1670,6 @@
                 {
                     id: 'scholar',
                     title: 'XP Grinder',
-                    desc: 'Reach 500 Lifetime XP',
                     icon: 'fa-bolt',
                     color: 'bg-amber-50 text-amber-600 border-amber-200/80',
                     unlocked: lifeXP >= 500,
@@ -1664,7 +1679,6 @@
                 {
                     id: 'notes',
                     title: 'Note Hero',
-                    desc: 'Upload study notes',
                     icon: 'fa-book-open',
                     color: 'bg-emerald-50 text-emerald-600 border-emerald-200/80',
                     unlocked: hasNotes,
@@ -1674,7 +1688,6 @@
                 {
                     id: 'top10',
                     title: 'Top 10 Legend',
-                    desc: 'Top 10 All-Time rank',
                     icon: 'fa-crown',
                     color: 'bg-purple-50 text-purple-600 border-purple-200/80',
                     unlocked: Boolean(allTimeRank && allTimeRank <= 10),
@@ -1684,7 +1697,6 @@
                 {
                     id: 'connector',
                     title: 'Campus Connector',
-                    desc: 'Invite 1+ classmate',
                     icon: 'fa-user-group',
                     color: 'bg-sky-50 text-sky-600 border-sky-200/80',
                     unlocked: refCount >= 1,
@@ -1692,7 +1704,6 @@
                     progress: refCount >= 1 ? `${refCount} invited` : '0 / 1 invite'
                 }
             ];
-            return badges;
         }
 
         function renderBadgeShelf(gridEl, countEl, stats) {
@@ -1723,7 +1734,7 @@
         }
 
         // ======================================================================
-        // 1-CLICK 9:16 KTU STUDENT STORY CARD PNG GENERATOR (HTML5 CANVAS)
+        // 1-CLICK 9:16 WHITE BRANDED STORY CARD PNG GENERATOR (HTML5 CANVAS)
         // ======================================================================
         function roundRectPath(ctx, x, y, w, h, r) {
             ctx.beginPath();
@@ -1747,9 +1758,13 @@
 
         async function downloadStudentStoryCard(data) {
             haptic('select');
-            notify('loading', 'Generating 9:16 Story Card...');
+            notify('loading', 'Generating Story Card...');
 
             try {
+                if (document.fonts?.ready) {
+                    await document.fonts.ready;
+                }
+
                 const W = 1080, H = 1920;
                 const canvas = document.createElement('canvas');
                 canvas.width = W;
@@ -1758,58 +1773,98 @@
 
                 const bgObj = getBgObj(data.avatar?.bg);
 
-                // 1. Vibrant Background Gradient
-                const grad = ctx.createLinearGradient(0, 0, W, H);
-                grad.addColorStop(0, bgObj.c1);
-                grad.addColorStop(0.55, bgObj.c2);
-                grad.addColorStop(1, '#0f172a');
-                ctx.fillStyle = grad;
+                // 1. Clean White Outer Background
+                ctx.fillStyle = '#ffffff';
                 ctx.fillRect(0, 0, W, H);
 
-                // Subtle dot texture
-                ctx.fillStyle = 'rgba(255,255,255,0.08)';
-                for (let x = 40; x < W; x += 48) {
-                    for (let y = 40; y < H; y += 48) {
-                        ctx.beginPath();
-                        ctx.arc(x, y, 2.2, 0, Math.PI * 2);
-                        ctx.fill();
-                    }
+                // 2. Top Brand Header: K Logo + "Kerala Timetable"
+                const brandY = 178;
+                ctx.font = '800 50px "Plus Jakarta Sans", sans-serif';
+                const keralaText = 'Kerala ';
+                const timetableText = 'Timetable';
+                const keralaW = ctx.measureText(keralaText).width;
+                const timetableW = ctx.measureText(timetableText).width;
+
+                let logoImg = null;
+                try {
+                    logoImg = await loadCorsImage('https://keralatimetable.in/k.png');
+                } catch (_) {}
+
+                const logoSize = 62;
+                const logoGap = 18;
+                const totalBrandW = (logoImg ? logoSize + logoGap : 0) + keralaW + timetableW;
+                let curX = (W - totalBrandW) / 2;
+
+                if (logoImg) {
+                    ctx.drawImage(logoImg, curX, brandY - 46, logoSize, logoSize);
+                    curX += logoSize + logoGap;
                 }
 
-                // 2. Top Brand Pill
-                roundRectPath(ctx, W / 2 - 230, 130, 460, 74, 37);
-                ctx.fillStyle = 'rgba(255,255,255,0.16)';
-                ctx.fill();
-                ctx.strokeStyle = 'rgba(255,255,255,0.28)';
-                ctx.lineWidth = 2;
-                ctx.stroke();
+                ctx.textAlign = 'left';
+                ctx.fillStyle = '#0f172a';
+                ctx.fillText(keralaText, curX, brandY);
+                curX += keralaW;
 
+                ctx.fillStyle = '#4f46e5';
+                ctx.fillText(timetableText, curX, brandY);
+
+                // 3. Elevated Center Profile Card
+                const cardX = 86, cardY = 265, cardW = W - 172, cardH = 1380, cardR = 60;
+                ctx.save();
+                ctx.shadowColor = 'rgba(15, 23, 42, 0.12)';
+                ctx.shadowBlur = 64;
+                ctx.shadowOffsetY = 24;
+                roundRectPath(ctx, cardX, cardY, cardW, cardH, cardR);
                 ctx.fillStyle = '#ffffff';
-                ctx.font = '800 30px "Plus Jakarta Sans", sans-serif';
-                ctx.textAlign = 'center';
-                ctx.fillText('KERALA TIMETABLE · KTU ID', W / 2, 178);
-
-                // 3. Center Glass Card
-                const cardX = 90, cardY = 290, cardW = W - 180, cardH = 1320;
-                roundRectPath(ctx, cardX, cardY, cardW, cardH, 64);
-                ctx.fillStyle = 'rgba(15, 23, 42, 0.56)';
                 ctx.fill();
-                ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
+                ctx.restore();
+
+                roundRectPath(ctx, cardX, cardY, cardW, cardH, cardR);
+                ctx.strokeStyle = '#e2e8f0';
                 ctx.lineWidth = 3;
                 ctx.stroke();
 
-                // 4. Avatar Box
-                const avSize = 270;
+                // 4. Inside Card: Top Cover Banner
+                ctx.save();
+                roundRectPath(ctx, cardX, cardY, cardW, cardH, cardR);
+                ctx.clip();
+
+                const bannerH = 290;
+                const bannerGrad = ctx.createLinearGradient(cardX, cardY, cardX + cardW, cardY + bannerH);
+                bannerGrad.addColorStop(0, bgObj.c1);
+                bannerGrad.addColorStop(1, bgObj.c2);
+                ctx.fillStyle = bannerGrad;
+                ctx.fillRect(cardX, cardY, cardW, bannerH);
+
+                ctx.fillStyle = 'rgba(255,255,255,0.18)';
+                for (let x = cardX + 24; x < cardX + cardW; x += 34) {
+                    for (let y = cardY + 24; y < cardY + bannerH; y += 34) {
+                        ctx.beginPath();
+                        ctx.arc(x, y, 2, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                }
+                ctx.restore();
+
+                // 5. Overlapping Custom Avatar
+                const avSize = 250;
                 const avX = W / 2 - avSize / 2;
-                const avY = 390;
+                const avY = cardY + bannerH - avSize / 2;
 
                 ctx.save();
-                roundRectPath(ctx, avX, avY, avSize, avSize, 64);
+                ctx.shadowColor = 'rgba(15, 23, 42, 0.16)';
+                ctx.shadowBlur = 32;
+                ctx.shadowOffsetY = 12;
+                roundRectPath(ctx, avX, avY, avSize, avSize, 60);
                 const avGrad = ctx.createLinearGradient(avX, avY, avX + avSize, avY + avSize);
                 avGrad.addColorStop(0, bgObj.c1);
                 avGrad.addColorStop(1, bgObj.c2);
                 ctx.fillStyle = avGrad;
                 ctx.fill();
+                ctx.restore();
+
+                ctx.save();
+                roundRectPath(ctx, avX, avY, avSize, avSize, 60);
                 ctx.clip();
 
                 const cfg = normalizeAvatar(data.avatar, data.username);
@@ -1824,103 +1879,102 @@
                 }
                 if (!drewAvatarImg) {
                     ctx.fillStyle = '#ffffff';
-                    ctx.font = '900 104px "Plus Jakarta Sans", sans-serif';
+                    ctx.font = '900 96px "Plus Jakarta Sans", sans-serif';
                     ctx.textAlign = 'center';
-                    ctx.fillText(getInitials(data.name || data.username), W / 2, avY + 170);
+                    ctx.fillText(getInitials(data.name || data.username), W / 2, avY + 158);
                 }
                 ctx.restore();
 
-                // Avatar white border
-                roundRectPath(ctx, avX, avY, avSize, avSize, 64);
-                ctx.strokeStyle = 'rgba(255,255,255,0.85)';
-                ctx.lineWidth = 8;
+                roundRectPath(ctx, avX, avY, avSize, avSize, 60);
+                ctx.strokeStyle = '#ffffff';
+                ctx.lineWidth = 12;
                 ctx.stroke();
 
-                // 5. Name & @username
-                ctx.fillStyle = '#ffffff';
-                ctx.font = '900 62px "Plus Jakarta Sans", sans-serif';
+                // 6. Name, @username & Academic Info
                 ctx.textAlign = 'center';
-                const safeName = (data.name || data.username || 'KTU Student').slice(0, 22);
-                ctx.fillText(safeName, W / 2, 755);
+                ctx.fillStyle = '#0f172a';
+                ctx.font = '900 58px "Plus Jakarta Sans", sans-serif';
+                const safeName = (data.name || data.username || 'Student').slice(0, 22);
+                ctx.fillText(safeName, W / 2, 765);
 
-                ctx.fillStyle = '#c7d2fe';
-                ctx.font = '700 38px "Plus Jakarta Sans", sans-serif';
-                ctx.fillText(`@${data.username}`, W / 2, 815);
+                ctx.fillStyle = '#4f46e5';
+                ctx.font = '800 36px "Plus Jakarta Sans", sans-serif';
+                ctx.fillText(`@${data.username}`, W / 2, 822);
 
-                // Academic subtitle
                 const acadParts = [data.scheme ? `${data.scheme} Scheme` : '', data.sem || '', data.branch || ''].filter(Boolean);
                 if (acadParts.length) {
-                    ctx.fillStyle = 'rgba(255,255,255,0.75)';
-                    ctx.font = '700 30px "Plus Jakarta Sans", sans-serif';
-                    ctx.fillText(acadParts.join('  ·  '), W / 2, 875);
+                    ctx.fillStyle = '#64748b';
+                    ctx.font = '700 28px "Plus Jakarta Sans", sans-serif';
+                    ctx.fillText(acadParts.join('  ·  '), W / 2, 876);
                 }
 
-                // 6. Rank + Streak Pill
-                const rankLabel = data.allTimeRank ? `#${data.allTimeRank} ALL-TIME` : 'KTU SCHOLAR';
+                // 7. Rank & Streak Pill
+                const rankLabel = data.allTimeRank ? `#${data.allTimeRank} ALL-TIME` : 'ACTIVE MEMBER';
                 const streakLabel = `${data.streak || 1}-DAY STREAK`;
-                roundRectPath(ctx, W / 2 - 330, 930, 660, 78, 39);
-                ctx.fillStyle = 'rgba(99, 102, 241, 0.35)';
+                const pillY = acadParts.length ? 924 : 896;
+
+                roundRectPath(ctx, W / 2 - 330, pillY, 660, 76, 38);
+                ctx.fillStyle = '#eef2ff';
                 ctx.fill();
-                ctx.strokeStyle = 'rgba(165, 180, 252, 0.55)';
+                ctx.strokeStyle = '#c7d2fe';
                 ctx.lineWidth = 2.5;
                 ctx.stroke();
 
-                ctx.fillStyle = '#fef08a';
-                ctx.font = '800 31px "Plus Jakarta Sans", sans-serif';
-                ctx.fillText(`${rankLabel}   •   ${streakLabel}`, W / 2, 980);
+                ctx.fillStyle = '#4338ca';
+                ctx.font = '800 30px "Plus Jakarta Sans", sans-serif';
+                ctx.fillText(`${rankLabel}   •   ${streakLabel}`, W / 2, pillY + 49);
 
-                // 7. 3-Bucket XP Boxes
+                // 8. 3-Bucket XP Boxes
                 const stats = [
-                    { label: 'WEEKLY XP',   val: (data.weeklyXP || 0).toLocaleString('en-IN') },
-                    { label: 'MONTHLY XP',  val: (data.monthlyXP || 0).toLocaleString('en-IN') },
-                    { label: 'LIFETIME XP', val: (data.lifetimeXP || 0).toLocaleString('en-IN') }
+                    { label: 'WEEKLY XP',   val: (data.weeklyXP || 0).toLocaleString('en-IN'),   color: '#4f46e5' },
+                    { label: 'MONTHLY XP',  val: (data.monthlyXP || 0).toLocaleString('en-IN'),  color: '#7c3aed' },
+                    { label: 'LIFETIME XP', val: (data.lifetimeXP || 0).toLocaleString('en-IN'), color: '#059669' }
                 ];
-                const boxW = 248, boxH = 185, gap = 28;
+                const boxW = 248, boxH = 185, gap = 26;
                 const startX = W / 2 - (boxW * 3 + gap * 2) / 2;
-                const boxY = 1070;
+                const boxY = pillY + 132;
 
                 stats.forEach((s, idx) => {
                     const bx = startX + idx * (boxW + gap);
                     roundRectPath(ctx, bx, boxY, boxW, boxH, 32);
-                    ctx.fillStyle = 'rgba(255,255,255,0.10)';
+                    ctx.fillStyle = '#f8fafc';
                     ctx.fill();
-                    ctx.strokeStyle = 'rgba(255,255,255,0.16)';
-                    ctx.lineWidth = 2;
+                    ctx.strokeStyle = '#e2e8f0';
+                    ctx.lineWidth = 2.5;
                     ctx.stroke();
 
-                    ctx.fillStyle = 'rgba(255,255,255,0.68)';
-                    ctx.font = '700 22px "Plus Jakarta Sans", sans-serif';
+                    ctx.fillStyle = '#64748b';
+                    ctx.font = '800 22px "Plus Jakarta Sans", sans-serif';
                     ctx.fillText(s.label, bx + boxW / 2, boxY + 62);
 
-                    ctx.fillStyle = '#ffffff';
-                    ctx.font = '900 50px "Plus Jakarta Sans", sans-serif';
-                    ctx.fillText(s.val, bx + boxW / 2, boxY + 135);
+                    ctx.fillStyle = s.color;
+                    ctx.font = '900 52px "Plus Jakarta Sans", sans-serif';
+                    ctx.fillText(s.val, bx + boxW / 2, boxY + 136);
                 });
 
-                // 8. Unlocked Badges Summary
+                // 9. Unlocked Badges Summary
                 const unlockedTitles = (data.badges || []).filter(b => b.unlocked).map(b => b.title);
-                ctx.fillStyle = 'rgba(255,255,255,0.65)';
+                const badgeY = boxY + 265;
+                ctx.fillStyle = '#94a3b8';
                 ctx.font = '800 24px "Plus Jakarta Sans", sans-serif';
-                ctx.fillText(`UNLOCKED BADGES (${unlockedTitles.length}/6)`, W / 2, 1345);
+                ctx.fillText(`UNLOCKED BADGES (${unlockedTitles.length}/6)`, W / 2, badgeY);
 
                 const badgeLine = unlockedTitles.slice(0, 3).join('  •  ') || 'Early Adopter';
-                ctx.fillStyle = '#e0e7ff';
-                ctx.font = '700 29px "Plus Jakarta Sans", sans-serif';
-                ctx.fillText(badgeLine, W / 2, 1400);
+                ctx.fillStyle = '#1e293b';
+                ctx.font = '800 30px "Plus Jakarta Sans", sans-serif';
+                ctx.fillText(badgeLine, W / 2, badgeY + 54);
 
-                // Profile URL inside card
-                ctx.fillStyle = 'rgba(255,255,255,0.55)';
+                ctx.fillStyle = '#64748b';
                 ctx.font = '700 26px "Plus Jakarta Sans", sans-serif';
-                ctx.fillText(`account.keralatimetable.in/?u=${data.username}`, W / 2, 1525);
+                ctx.fillText(`account.keralatimetable.in/?u=${data.username}`, W / 2, cardY + cardH - 64);
 
-                // 9. Bottom Footer
-                ctx.fillStyle = 'rgba(255,255,255,0.85)';
+                // 10. Clean Bottom Footer on White Canvas
+                ctx.fillStyle = '#4f46e5';
                 ctx.font = '800 32px "Plus Jakarta Sans", sans-serif';
-                ctx.fillText('keralatimetable.in', W / 2, 1750);
+                ctx.fillText('keralatimetable.in', W / 2, 1775);
 
-                // Export & Download
                 const link = document.createElement('a');
-                link.download = `KTU-Card-${data.username}.png`;
+                link.download = `KeralaTimetable-${data.username}.png`;
                 link.href = canvas.toDataURL('image/png');
                 link.click();
                 notify('success', 'Story Card downloaded!');
@@ -2291,7 +2345,6 @@
                 cardEl.classList.remove('hidden');
                 safetyEl.classList.remove('hidden');
 
-                // Load XP History + Public Badges
                 const pubHistory = await loadPublicXPHistory(handle);
                 const pubBadges = renderBadgeShelf(
                     document.getElementById('pub-badges-grid'),
@@ -2684,7 +2737,6 @@
                 await update(ref(db), updates);
                 currentProfile = profileData;
 
-                // Record referral under referrals/{referrer}/{monthKey}/{newHandle} (non-blocking)
                 if (validReferrer) {
                     set(ref(db, `referrals/${validReferrer}/${getCurrentMonthKey()}/${handle}`), {
                         joinedAt: Date.now(),
@@ -2791,7 +2843,6 @@
                 refreshDashBadges();
             }));
 
-            // Watch referrals for current month + total
             xpUnsubs.push(onValue(ref(db, `referrals/${handle}`), (snap) => {
                 let total = 0;
                 let monthCount = 0;
@@ -3004,7 +3055,7 @@
             const displayName = currentProfile.name || handle;
             const xpText = document.getElementById('dash-header-xp')?.textContent || '0 XP';
             const url = `https://account.keralatimetable.in/?u=${encodeURIComponent(handle)}`;
-            const text = `Check out ${displayName}'s (@${handle}) KTU profile (${xpText}) on Kerala Timetable:`;
+            const text = `Check out ${displayName}'s (@${handle}) profile (${xpText}) on Kerala Timetable:`;
 
             if (navigator.share) {
                 try {
@@ -3082,9 +3133,9 @@
                 }
 
                 listEl.innerHTML = notices.map(n => `
-                    <a href="https://keralatimetable.in/updates.html?id=${encodeURIComponent(n.id)}" class="block p-3.5 rounded-2xl result-glass group">
+                    <a href="https://keralatimetable.in/updates.html?id=${encodeURIComponent(n.id)}" class="p-3.5 rounded-2xl result-glass group flex flex-col justify-between gap-2">
                         <p class="text-xs font-extrabold text-slate-800 line-clamp-2 group-hover:text-indigo-600 transition">${escapeHTML(n.title || 'Update')}</p>
-                        <div class="flex items-center justify-between mt-2 text-[10px] font-bold text-slate-400">
+                        <div class="flex items-center justify-between text-[10px] font-bold text-slate-400">
                             <span>${escapeHTML(n.date || 'Latest')}</span>
                             <span class="text-indigo-500 flex items-center gap-1">Open <i class="fas fa-arrow-right text-[8px]"></i></span>
                         </div>
