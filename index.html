@@ -290,7 +290,7 @@
                 </div>
 
                 <div id="onboard-return-hint" class="hidden mb-5 px-3.5 py-2.5 rounded-2xl bg-indigo-50 dark:bg-indigo-500/15 border border-indigo-200/80 dark:border-indigo-400/25 flex items-center gap-2.5 text-xs font-bold text-indigo-700 dark:text-indigo-200">
-                    <i class="fas fa-sparkles text-indigo-500 shrink-0"></i>
+                    <i class="fas fa-star text-indigo-500 shrink-0"></i>
                     <span id="onboard-return-hint-text">Finish setting up your @username to return automatically.</span>
                 </div>
 
@@ -451,10 +451,10 @@
                 <div id="dash-cover-banner" class="h-24 sm:h-28 w-full relative overflow-hidden" style="background: linear-gradient(135deg, #6366f1, #8b5cf6);">
                     <div class="absolute inset-0 banner-pattern opacity-70"></div>
                     <div class="absolute top-3.5 right-4 flex items-center gap-2">
-                        <button type="button" id="dash-card-btn" title="Download Story Card PNG" class="px-3 py-1.5 rounded-full bg-black/25 hover:bg-black/40 backdrop-blur-md text-white text-[11px] font-extrabold flex items-center gap-1.5 border border-white/20 transition active:scale-95">
+                        <button type="button" id="dash-card-btn" title="Download Story Card PNG" class="px-3 py-1.5 rounded-full bg-black/25 hover:bg-black/40 backdrop-blur-md text-white text-[11px] font-extrabold flex items-center gap-1.5 border border-white/20 transition active:scale-95 whitespace-nowrap">
                             <i class="fas fa-id-card text-[10px]"></i> <span>Story Card</span>
                         </button>
-                        <button type="button" id="open-avatar-studio-btn" class="px-3 py-1.5 rounded-full bg-black/25 hover:bg-black/40 backdrop-blur-md text-white text-[11px] font-extrabold flex items-center gap-1.5 border border-white/20 transition active:scale-95">
+                        <button type="button" id="open-avatar-studio-btn" class="px-3 py-1.5 rounded-full bg-black/25 hover:bg-black/40 backdrop-blur-md text-white text-[11px] font-extrabold flex items-center gap-1.5 border border-white/20 transition active:scale-95 whitespace-nowrap">
                             <i class="fas fa-wand-magic-sparkles text-[10px]"></i> <span class="hidden sm:inline">Customize</span> Avatar
                         </button>
                     </div>
@@ -517,24 +517,24 @@
                 </div>
             </div>
 
-            <!-- 2. STICKY DASHBOARD SECTION TABS (Eliminates Long Scrolling) -->
+            <!-- 2. STICKY DASHBOARD SECTION TABS (Responsive 4-col on Mobile) -->
             <div class="sticky top-[66px] sm:top-[76px] z-30 flex justify-center">
-                <div id="dash-section-tabs" class="glass-pill rounded-full p-1 inline-flex items-center gap-1 max-w-full overflow-x-auto hide-scrollbar" role="tablist">
+                <div id="dash-section-tabs" class="glass-pill rounded-full p-1 grid grid-cols-4 w-full sm:w-auto sm:inline-grid gap-1" role="tablist">
                     <button type="button" role="tab" data-dash-tab="overview" data-active="true"
-                            class="studio-tab js-dash-section-tab px-4 py-2 rounded-full text-xs font-extrabold text-slate-700 dark:text-slate-200 whitespace-nowrap flex items-center gap-1.5">
-                        <i class="fas fa-bolt text-[11px]"></i><span>Overview</span>
+                            class="studio-tab js-dash-section-tab px-2 sm:px-4 py-2 rounded-full text-[11px] sm:text-xs font-extrabold text-slate-700 dark:text-slate-200 whitespace-nowrap flex items-center justify-center gap-1 sm:gap-1.5">
+                        <i class="fas fa-bolt text-[10px] sm:text-[11px]"></i><span>Overview</span>
                     </button>
                     <button type="button" role="tab" data-dash-tab="rewards" data-active="false"
-                            class="studio-tab js-dash-section-tab px-4 py-2 rounded-full text-xs font-extrabold text-slate-700 dark:text-slate-200 whitespace-nowrap flex items-center gap-1.5">
-                        <i class="fas fa-medal text-[11px]"></i><span>Rewards</span>
+                            class="studio-tab js-dash-section-tab px-2 sm:px-4 py-2 rounded-full text-[11px] sm:text-xs font-extrabold text-slate-700 dark:text-slate-200 whitespace-nowrap flex items-center justify-center gap-1 sm:gap-1.5">
+                        <i class="fas fa-medal text-[10px] sm:text-[11px]"></i><span>Rewards</span>
                     </button>
                     <button type="button" role="tab" data-dash-tab="tools" data-active="false"
-                            class="studio-tab js-dash-section-tab px-4 py-2 rounded-full text-xs font-extrabold text-slate-700 dark:text-slate-200 whitespace-nowrap flex items-center gap-1.5">
-                        <i class="fas fa-layer-group text-[11px]"></i><span>Tools</span>
+                            class="studio-tab js-dash-section-tab px-2 sm:px-4 py-2 rounded-full text-[11px] sm:text-xs font-extrabold text-slate-700 dark:text-slate-200 whitespace-nowrap flex items-center justify-center gap-1 sm:gap-1.5">
+                        <i class="fas fa-layer-group text-[10px] sm:text-[11px]"></i><span>Tools</span>
                     </button>
                     <button type="button" role="tab" data-dash-tab="privacy" data-active="false"
-                            class="studio-tab js-dash-section-tab px-4 py-2 rounded-full text-xs font-extrabold text-slate-700 dark:text-slate-200 whitespace-nowrap flex items-center gap-1.5">
-                        <i class="fas fa-shield-halved text-[11px]"></i><span>Privacy</span>
+                            class="studio-tab js-dash-section-tab px-2 sm:px-4 py-2 rounded-full text-[11px] sm:text-xs font-extrabold text-slate-700 dark:text-slate-200 whitespace-nowrap flex items-center justify-center gap-1 sm:gap-1.5">
+                        <i class="fas fa-shield-halved text-[10px] sm:text-[11px]"></i><span>Privacy</span>
                     </button>
                 </div>
             </div>
@@ -644,7 +644,7 @@
                     </div>
                 </div>
 
-                <!-- Latest KTU Updates (Compact Horizontal Grid on Desktop) -->
+                <!-- Latest KTU Updates -->
                 <div class="real-glass rounded-[2.25rem] p-5 sm:p-6">
                     <div class="flex items-center justify-between mb-3.5">
                         <div class="flex items-center gap-2">
@@ -671,16 +671,16 @@
                     <!-- Badge Shelf -->
                     <div class="lg:col-span-7 real-glass rounded-[2.25rem] p-5 sm:p-6">
                         <div class="flex items-center justify-between gap-2 mb-4">
-                            <div class="flex items-center gap-2.5">
+                            <div class="flex items-center gap-2.5 min-w-0">
                                 <span class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-sm shrink-0">
                                     <i class="fas fa-medal"></i>
                                 </span>
-                                <div>
-                                    <h2 class="text-base font-black text-slate-900 tracking-tight">Badges &amp; Milestones</h2>
-                                    <p class="text-[11px] font-medium text-slate-500">Shown on your public profile &amp; Story Card</p>
+                                <div class="min-w-0">
+                                    <h2 class="text-base font-black text-slate-900 tracking-tight truncate">Badges &amp; Milestones</h2>
+                                    <p class="text-[11px] font-medium text-slate-500 truncate">Shown on your public profile &amp; Story Card</p>
                                 </div>
                             </div>
-                            <span id="dash-badges-count" class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-600 text-[10px] font-black">0 / 6</span>
+                            <span id="dash-badges-count" class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-600 text-[10px] font-black whitespace-nowrap shrink-0">0 / 6</span>
                         </div>
 
                         <div id="dash-badges-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
@@ -693,7 +693,7 @@
                                 <span class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-sm shrink-0">
                                     <i class="fas fa-user-plus"></i>
                                 </span>
-                                <span id="dash-ref-count-pill" class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-black">0 Invites</span>
+                                <span id="dash-ref-count-pill" class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-black whitespace-nowrap">0 Invites</span>
                             </div>
 
                             <h2 class="text-base font-black text-slate-900 tracking-tight">Invite KTU Friends</h2>
@@ -714,7 +714,7 @@
                                 <i class="fab fa-whatsapp text-sm"></i>
                                 <span>Invite Now</span>
                             </button>
-                            <button type="button" id="dash-card-btn-2" class="py-2.5 px-3 rounded-xl result-glass text-slate-800 hover:text-indigo-600 text-xs font-extrabold flex items-center justify-center gap-1.5 transition active:scale-95">
+                            <button type="button" id="dash-card-btn-2" class="py-2.5 px-3 rounded-xl result-glass text-slate-800 hover:text-indigo-600 text-xs font-extrabold flex items-center justify-center gap-1.5 transition active:scale-95 whitespace-nowrap">
                                 <i class="fas fa-download text-[11px] text-indigo-500"></i>
                                 <span>Story Card</span>
                             </button>
@@ -975,18 +975,18 @@
             <!-- Top Back & Share Row -->
             <div class="flex items-center justify-between gap-2">
                 <a href="https://keralatimetable.in/leaderboard.html"
-                   class="px-4 py-2 rounded-full result-glass text-xs font-extrabold text-slate-700 flex items-center gap-2 transition active:scale-95">
+                   class="px-4 py-2 rounded-full result-glass text-xs font-extrabold text-slate-700 flex items-center gap-2 transition active:scale-95 whitespace-nowrap">
                     <i class="fas fa-arrow-left text-[11px] text-indigo-500"></i>
                     <span>Leaderboard</span>
                 </a>
                 <div class="flex items-center gap-2">
                     <button type="button" id="pub-card-btn"
-                            class="hidden px-3.5 py-2 rounded-full result-glass text-xs font-extrabold text-slate-700 flex items-center gap-1.5 transition active:scale-95">
+                            class="hidden px-3.5 py-2 rounded-full result-glass text-xs font-extrabold text-slate-700 flex items-center gap-1.5 transition active:scale-95 whitespace-nowrap">
                         <i class="fas fa-id-card text-[11px] text-indigo-500"></i>
                         <span>Story Card</span>
                     </button>
                     <button type="button" id="pub-share-btn"
-                            class="hidden px-4 py-2 rounded-full result-glass text-xs font-extrabold text-indigo-600 flex items-center gap-1.5 transition active:scale-95">
+                            class="hidden px-4 py-2 rounded-full result-glass text-xs font-extrabold text-indigo-600 flex items-center gap-1.5 transition active:scale-95 whitespace-nowrap">
                         <i class="fas fa-share-nodes text-[11px]"></i>
                         <span>Share</span>
                     </button>
@@ -1095,7 +1095,7 @@
                         <i class="fas fa-medal text-amber-500 text-xs"></i>
                         <h2 class="text-sm sm:text-base font-black text-slate-900 tracking-tight">Badges &amp; Milestones</h2>
                     </div>
-                    <span id="pub-badges-count" class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-600 text-[10px] font-black">0 / 6</span>
+                    <span id="pub-badges-count" class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-600 text-[10px] font-black whitespace-nowrap shrink-0">0 / 6</span>
                 </div>
                 <div id="pub-badges-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
             </div>
@@ -1299,11 +1299,6 @@
         if (typeof loadNavigation === 'function') {
             loadNavigation('account', '', false);
         }
-        requestAnimationFrame(() => {
-            if (window.KTULiquidGlass?.attachLiquidPill) {
-                window.KTULiquidGlass.attachLiquidPill(document.getElementById('dash-section-tabs'), 18, 18);
-            }
-        });
     </script>
 
     <!-- Firebase Auth + RTDB + Live XP + Fixed History + Streak/Freeze + Badges + Referrals + White Branded Story Card PNG -->
@@ -1311,7 +1306,15 @@
         import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
         import { getAuth, signInWithPopup, GoogleAuthProvider, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
         import { getDatabase, ref, get, set, update, remove, query, orderByChild, limitToLast, onValue } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
-        import { runAutoDailyCheckIn, getTodayISTKey, getCurrentWeekKey, getCurrentMonthKey } from "https://keralatimetable.in/kt-xp.js";
+        import {
+            runAutoDailyCheckIn,
+            getTodayISTKey,
+            getCurrentWeekKey,
+            getCurrentMonthKey,
+            getCachedStreak,
+            setCachedStreak,
+            computeStreakFromHistory
+        } from "https://keralatimetable.in/kt-xp.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyCQQdEQPqHebt9QCDzWIvZdRUk0g-2dCLs",
@@ -1573,59 +1576,6 @@
             return `${y}-${m}-${day}`;
         }
 
-        async function updateAndSyncDailyStreak(user, profile) {
-            if (!user || !profile?.username) return;
-            const today = getTodayISTKey();
-            const yesterday = getISTDateKeyOffset(-1);
-            const twoDaysAgo = getISTDateKeyOffset(-2);
-            const curMonth = getCurrentMonthKey();
-
-            const prev = profile.streak || {};
-            let count = Number(prev.count) || 0;
-            let best = Number(prev.best) || count;
-            let freezeUsedMonth = prev.freezeUsedMonth || '';
-            let changed = false;
-            let freezeTriggered = false;
-
-            if (prev.lastDate === today && count > 0) {
-                // Already recorded today
-            } else if (prev.lastDate === yesterday) {
-                count += 1;
-                best = Math.max(best, count);
-                changed = true;
-            } else if (prev.lastDate === twoDaysAgo && count > 0 && freezeUsedMonth !== curMonth) {
-                count += 1;
-                best = Math.max(best, count);
-                freezeUsedMonth = curMonth;
-                freezeTriggered = true;
-                changed = true;
-            } else {
-                count = 1;
-                best = Math.max(best, 1);
-                changed = true;
-            }
-
-            const nextStreak = {
-                count,
-                best,
-                lastDate: today,
-                freezeUsedMonth
-            };
-
-            renderStreakUI(nextStreak);
-
-            if (changed) {
-                profile.streak = nextStreak;
-                try {
-                    await update(ref(db, `users/${user.uid}`), { streak: nextStreak });
-                    syncLeaderboardMetaIfPresent(profile);
-                    if (freezeTriggered) {
-                        notify('success', `Monthly Streak Freeze saved your ${count}-day streak!`);
-                    }
-                } catch (_) {}
-            }
-        }
-
         function renderStreakUI(streakObj) {
             const count = Number(streakObj?.count) || 1;
             const curMonth = getCurrentMonthKey();
@@ -1643,6 +1593,63 @@
             }
         }
 
+        async function updateAndSyncDailyStreak(user, profile) {
+            if (!user || !profile?.username) return;
+            const handle = profile.username.toLowerCase();
+            const today = getTodayISTKey();
+            const yesterday = getISTDateKeyOffset(-1);
+            const twoDaysAgo = getISTDateKeyOffset(-2);
+            const curMonth = getCurrentMonthKey();
+
+            const prev = profile.streak || {};
+            const cached = getCachedStreak(handle);
+            let count = Math.max(Number(prev.count) || 0, cached);
+            let best = Math.max(Number(prev.best) || count, count);
+            let freezeUsedMonth = prev.freezeUsedMonth || '';
+            let changed = false;
+            let freezeTriggered = false;
+
+            if (prev.lastDate === today && count > 0) {
+                // Already recorded today
+            } else if (prev.lastDate === yesterday && count > 0) {
+                count += 1;
+                best = Math.max(best, count);
+                changed = true;
+            } else if (prev.lastDate === twoDaysAgo && count > 0 && freezeUsedMonth !== curMonth) {
+                count += 1;
+                best = Math.max(best, count);
+                freezeUsedMonth = curMonth;
+                freezeTriggered = true;
+                changed = true;
+            } else if (count === 0) {
+                count = 1;
+                best = Math.max(best, 1);
+                changed = true;
+            }
+
+            const nextStreak = {
+                count,
+                best,
+                lastDate: prev.lastDate || today,
+                freezeUsedMonth
+            };
+
+            renderStreakUI(nextStreak);
+            setCachedStreak(handle, count);
+
+            if (changed) {
+                nextStreak.lastDate = today;
+                profile.streak = nextStreak;
+                try {
+                    await update(ref(db, `users/${user.uid}`), { streak: nextStreak });
+                    syncLeaderboardMetaIfPresent(profile);
+                    if (freezeTriggered) {
+                        notify('success', `Monthly Streak Freeze saved your ${count}-day streak!`);
+                    }
+                } catch (_) {}
+            }
+        }
+
         // ======================================================================
         // UNLOCKABLE BADGE SHELF (Dashboard + Public ?u=)
         // ======================================================================
@@ -1652,7 +1659,7 @@
                 {
                     id: 'early',
                     title: 'Early Adopter',
-                    icon: 'fa-sparkles',
+                    icon: 'fa-star',
                     color: 'bg-indigo-50 text-indigo-600 border-indigo-200/80',
                     unlocked: true,
                     pct: 100,
@@ -2035,6 +2042,7 @@
         let draftAvatar = normalizeAvatar(null);
         let studioContext = 'dashboard';
         let pendingFcmToken = null;
+        let dashTabsLiquidAttached = false;
 
         let xpUnsubs = [];
         let miniLbUnsub = null;
@@ -2083,6 +2091,15 @@
 
         function showView(name) {
             Object.entries(views).forEach(([key, el]) => el.classList.toggle('hidden', key !== name));
+            if (name === 'dashboard' && !dashTabsLiquidAttached) {
+                dashTabsLiquidAttached = true;
+                requestAnimationFrame(() => {
+                    const tabEl = document.getElementById('dash-section-tabs');
+                    if (tabEl && window.KTULiquidGlass?.attachLiquidPill) {
+                        window.KTULiquidGlass.attachLiquidPill(tabEl, 18, 18);
+                    }
+                });
+            }
         }
 
         function escapeHTML(str = '') {
@@ -2193,6 +2210,22 @@
                     countEl: document.getElementById('dash-xp-history-count'),
                     items: myHistoryItems
                 });
+
+                const histStreak = computeStreakFromHistory(myHistoryItems);
+                if (currentProfile && histStreak.count > (Number(currentProfile.streak?.count) || 0)) {
+                    currentProfile.streak = {
+                        count: histStreak.count,
+                        best: Math.max(Number(currentProfile.streak?.best) || 0, histStreak.best),
+                        lastDate: getTodayISTKey(),
+                        freezeUsedMonth: histStreak.freezeUsedMonth || currentProfile.streak?.freezeUsedMonth || ''
+                    };
+                    renderStreakUI(currentProfile.streak);
+                    setCachedStreak(handle, histStreak.count);
+                    if (currentUser) {
+                        update(ref(db, `users/${currentUser.uid}`), { streak: currentProfile.streak }).catch(() => {});
+                        syncLeaderboardMetaIfPresent(currentProfile);
+                    }
+                }
                 refreshDashBadges();
             }, (err) => {
                 console.error('XP history error:', err);
@@ -2274,7 +2307,6 @@
                 const monthXP = Number(monthSnap.val()?.xp) || 0;
                 const weekXP = Number(weekSnap.val()?.xp) || 0;
                 const displayName = base.name || handle;
-                const pubStreak = Number(base.streak) || 1;
                 const pubRefCount = Number(base.refCount) || 0;
 
                 const avatarCfg = normalizeAvatar(base.avatar, handle);
@@ -2287,16 +2319,6 @@
 
                 const pubAllTimeRank = computeAllTimeRank(allLifetimeSnap.val(), handle);
                 renderAllTimeRankPill(document.getElementById('pub-alltime-rank-pill'), pubAllTimeRank);
-
-                if (pubStreak > 0) {
-                    const sp = document.getElementById('pub-streak-pill');
-                    const st = document.getElementById('pub-streak-text');
-                    if (sp && st) {
-                        st.textContent = `${pubStreak}-Day Streak`;
-                        sp.classList.remove('hidden');
-                        sp.classList.add('flex');
-                    }
-                }
 
                 const badgesEl = document.getElementById('pub-academic-badges');
                 const tags = [];
@@ -2345,13 +2367,28 @@
                 cardEl.classList.remove('hidden');
                 safetyEl.classList.remove('hidden');
 
+                // Load XP History first so existing users get accurate retroactive streaks
                 const pubHistory = await loadPublicXPHistory(handle);
+                const histStreak = computeStreakFromHistory(pubHistory);
+                const pubStreak = Math.max(Number(base.streak) || 0, histStreak.count);
+                const pubStreakBest = Math.max(pubStreak, histStreak.best);
+
+                if (pubStreak > 0) {
+                    const sp = document.getElementById('pub-streak-pill');
+                    const st = document.getElementById('pub-streak-text');
+                    if (sp && st) {
+                        st.textContent = `${pubStreak}-Day Streak`;
+                        sp.classList.remove('hidden');
+                        sp.classList.add('flex');
+                    }
+                }
+
                 const pubBadges = renderBadgeShelf(
                     document.getElementById('pub-badges-grid'),
                     document.getElementById('pub-badges-count'),
                     {
                         lifeXP,
-                        streakBest: pubStreak,
+                        streakBest: pubStreakBest,
                         allTimeRank: pubAllTimeRank,
                         historyItems: pubHistory,
                         refCount: pubRefCount
@@ -2369,7 +2406,7 @@
                     monthlyXP: monthXP,
                     lifetimeXP: lifeXP,
                     allTimeRank: pubAllTimeRank,
-                    streak: pubStreak,
+                    streak: Math.max(1, pubStreak),
                     badges: pubBadges
                 };
                 cardBtn?.classList.remove('hidden');
@@ -2799,6 +2836,15 @@
                     textEl.textContent = 'Daily Bonus (+5 XP)';
                     badgeEl.textContent = 'Claimed ✓';
                     badgeEl.className = 'px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-extrabold shrink-0';
+                    if (res.streak && currentProfile) {
+                        currentProfile.streak = {
+                            ...(currentProfile.streak || {}),
+                            count: Math.max(Number(currentProfile.streak?.count) || 0, Number(res.streak) || 0),
+                            best: Math.max(Number(currentProfile.streak?.best) || 0, Number(res.streak) || 0)
+                        };
+                        renderStreakUI(currentProfile.streak);
+                        refreshDashBadges();
+                    }
                 }
             }).catch(() => {});
         }
@@ -3030,6 +3076,7 @@
             }
 
             cleanupXPListeners();
+            renderStreakUI(profile.streak);
             updateAndSyncDailyStreak(user, profile);
             subscribeUserXP(profile);
             subscribeDashXPHistory(profile.username);
